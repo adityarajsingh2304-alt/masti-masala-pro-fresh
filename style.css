@@ -2,3 +2,52 @@
 .auth-gate{position:fixed;inset:0;z-index:50;background:linear-gradient(150deg,#f9f0f7,#f2e5f2);display:grid;place-items:center;padding:22px}.auth-gate[hidden]{display:none}.auth-card{width:min(100%,390px);background:#fffafd;border:1px solid #eee1ed;border-radius:24px;padding:27px 23px;box-shadow:0 15px 45px #cdbdce66}.auth-logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#ffd98a,#e99b4e);display:grid;place-items:center;font:32px Georgia;color:#744018;margin:0 auto 13px}.auth-kicker{text-align:center;font-size:10px;letter-spacing:2px;color:#a178a7;font-weight:700;margin:0}.auth-card h2{text-align:center;font:26px Georgia;margin:7px 0}.auth-subtitle{text-align:center;color:#918796;font-size:12px;margin:0 0 22px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f4edf5;border-radius:12px;padding:4px;margin-bottom:18px}.auth-tabs button{border:0;background:transparent;padding:10px;border-radius:9px;color:#827587;font-weight:700}.auth-tabs button.selected{background:#fff;color:#81539a;box-shadow:0 2px 7px #d8cbd866}.auth-card label{display:block;font-size:12px;font-weight:700;margin:13px 0 7px}.auth-card input{width:100%;padding:13px;border:1px solid #e7dce8;border-radius:10px;background:#fff;font:14px Arial;outline-color:#b58acb}.auth-submit{width:100%;border:0;border-radius:12px;background:linear-gradient(110deg,#f6d37d,#eea15c);padding:14px;margin-top:20px;color:#583513;font-weight:800;font-size:14px}.auth-submit:disabled{opacity:.6}.auth-message{min-height:18px;text-align:center;color:#8a559f;font-size:12px;line-height:1.5}.auth-foot{text-align:center;color:#a39aa5;font-size:10px;margin:13px 0 0}
 
 .profile-form label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}.profile-form input:not([type=file]){width:100%;padding:13px;border:1px solid #e7dce8;border-radius:10px;background:#fff;font:14px Arial}.profile-form input[type=file]{width:100%;font-size:12px;margin:8px 0}.profile-photo-preview{min-height:100px;border:1px dashed #d9c9dd;border-radius:12px;display:grid;place-items:center;color:#9b8ca0;font-size:12px;margin:12px 0;overflow:hidden}.profile-photo-preview img{width:100px;height:100px;object-fit:cover;border-radius:50%;margin:10px}.profile-head #profileAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}.profile-form p{font-size:12px;color:#81539a}
+
+/* Masti Masala Pro — luxury black & gold theme */
+:root{--bg:#090909;--card:#171513;--ink:#f5ead0;--muted:#b3a58b;--pink:#211b12;--line:#3a2d19;--orange:#c58a2b;--gold:#f0c66b;--purple:#9b783c;--blue:#7b6b4d;--green:#8e9b62}
+body{background:#080808;color:#f5ead0}
+.phone-app{background:linear-gradient(180deg,#0c0b09,#15110b 70%,#090909);color:#f5ead0}
+.topbar{background:rgba(12,11,9,.97);color:#f5ead0;border-bottom:1px solid #382b18}
+.topbar button,.edit{color:#e8c16b}
+.avatar{border:3px solid #d5aa50;box-shadow:0 2px 14px #000;background:linear-gradient(145deg,#8c672a,#242018)}
+.stats,.shortcut-grid,.settings,.page-card{background:#171512;border:1px solid #3a2c18;color:#f5ead0}
+.stats span,.uid,.page-card p,.list-main small,.setting .sicon{color:#b8a98e}
+.bean-banner{background:linear-gradient(105deg,#f0cf7b,#a66a1d);color:#241707}
+.wallet-card.gems{background:linear-gradient(120deg,#60471d,#bd913c);color:#fff0c2}
+.wallet-card.beans{background:linear-gradient(120deg,#34302a,#65533a);color:#f7e8c5}
+.wallet-card b,.wallet-card strong{color:#fff0c2}
+.promo{background:linear-gradient(100deg,#9c6c25,#e0b85c);color:#211506}
+.shortcut{color:#f0dfb9}
+.shortcut .ico{box-shadow:0 2px 9px #000;border:1px solid #8c692d}
+.ico.orange,.ico.gold{background:linear-gradient(145deg,#f3d17a,#93621d)}
+.ico.purple{background:linear-gradient(145deg,#8f6b3c,#4b321d)}
+.ico.blue{background:linear-gradient(145deg,#82704d,#403522)}
+.ico.green{background:linear-gradient(145deg,#a69b5d,#4b542c)}
+.setting{color:#f0dfc0;border-color:#332818}
+.bottom-nav{background:#100e0b;border-color:#3a2b17}
+.bottom-nav button{color:#98896f}
+.bottom-nav button.active{color:#efc66b}
+.list-row{border-color:#382d1c}
+.list-avatar{background:linear-gradient(145deg,#b58a3b,#4c3820)}
+.pill-btn{background:linear-gradient(110deg,#f1d17c,#b27b2c);color:#261707}
+.feed-placeholder{background:linear-gradient(145deg,#332512,#080808);border:1px solid #725222}
+.feed-tabs{color:#c6b58e}
+.feed-tabs span:first-child{color:#edc66b;border-color:#edc66b}
+.game-tile,.game-tile:nth-child(2),.game-tile:nth-child(3),.game-tile:nth-child(4){background:linear-gradient(135deg,#6b4b1d,#bd913d);color:#fff0c8;border:1px solid #a77c32}
+.support{border-color:#4c3718;background:linear-gradient(145deg,#d2a64c,#55340e);color:#fff0c5}
+.support-label{background:#e3bb60;color:#2a1a08}
+.toast{background:#d5ad58;color:#1c1306}
+.auth-gate{background:radial-gradient(ellipse at center,#292014,#080808)}
+.auth-card{background:#171410;border:1px solid #735522;box-shadow:0 15px 45px #000}
+.auth-logo{background:linear-gradient(145deg,#f5d47e,#a66d20);color:#301c08}
+.auth-kicker,.auth-message,.profile-form p{color:#d8b968}
+.auth-card h2{color:#f7e7c4}
+.auth-subtitle,.auth-foot{color:#b7a98d}
+.auth-tabs{background:#282116}
+.auth-tabs button{color:#c3b28e}
+.auth-tabs button.selected{background:#d5ad58;color:#241707;box-shadow:0 2px 7px #000}
+.auth-card label,.profile-form label{color:#f0dfbd}
+.auth-card input,.profile-form input:not([type=file]){background:#0d0c0a;border:1px solid #594522;color:#f6e8c7}
+.auth-submit{background:linear-gradient(110deg,#f2d17a,#b47a28);color:#281907}
+.profile-photo-preview{border-color:#70572c;color:#c4b28c}
+@media(min-width:521px){.phone-app{box-shadow:0 0 35px #000}}
