@@ -22,3 +22,49 @@ function detail(key){const labels={svip:'SVIP · Exclusive Event',bag:'My Bag',g
 document.querySelector('.bottom-nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)render(b.dataset.tab)});
 screen.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;if(a==='back'){render(previous);return}previous=current;render(a);});
 back.addEventListener('click',()=>render(previous));document.getElementById('searchBtn').addEventListener('click',()=>say('Search is coming soon'));document.getElementById('topCoin').addEventListener('click',()=>{previous=current;render('gems')});render('me');
+/* Supabase authentication */
+(function(){
+ const gate=document.getElementById('authGate');
+ const form=document.getElementById('authForm');
+ if(!gate||!form)return;
+ const message=document.getElementById('authMessage');
+ const submit=document.getElementById('authSubmit');
+ const loginTab=document.getElementById('loginTab');
+ const signupTab=document.getElementById('signupTab');
+ let mode='login';
+ let client=null;
+ const cfg=window.MASTI_SUPABASE_CONFIG||{};
+ if(window.supabase&&cfg.url&&cfg.anonKey&&!cfg.url.includes('YOUR_')&&!cfg.anonKey.includes('YOUR_')){
+   client=window.supabase.createClient(cfg.url,cfg.anonKey);
+ }
+ function setMode(next){
+   mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');
+   submit.textContent=mode==='login'?'Log In':'Create Account';
+   document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
+   message.textContent='';
+ }
+ loginTab.addEventListener('click',()=>setMode('login'));
+ signupTab.addEventListener('click',()=>setMode('signup'));
+ async function checkSession(){
+   if(!client){gate.hidden=false;message.textContent='Backend setup is pending. Add your Supabase project URL and anon key to enable accounts.';return;}
+   try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){gate.hidden=true;const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else gate.hidden=false;}
+   catch(e){gate.hidden=false;message.textContent=e.message||'Unable to check your session.';}
+ }
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();if(!client){message.textContent='Supabase is not configured yet. The app owner must add the project URL and anon key.';return;}
+   const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;
+   submit.disabled=true;message.textContent=mode==='login'?'Signing in…':'Creating your account…';
+   try{
+     if(mode==='signup'){
+       const {data,error}=await client.auth.signUp({email,password});if(error)throw error;
+       if(data.session){gate.hidden=true;message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
+     }else{
+       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;gate.hidden=true;const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
+     }
+   }catch(err){message.textContent=err.message||'Authentication failed. Please try again.';}
+   finally{submit.disabled=false;}
+ });
+ if(client){client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||!session)gate.hidden=false;});}
+ checkSession();
+ window.mastiSignOut=async()=>{if(client){const {error}=await client.auth.signOut();if(error)say(error.message);else say('You have signed out.');}};
+})();
