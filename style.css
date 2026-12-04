@@ -51,3 +51,15 @@ body{background:#080808;color:#f5ead0}
 .auth-submit{background:linear-gradient(110deg,#f2d17a,#b47a28);color:#281907}
 .profile-photo-preview{border-color:#70572c;color:#c4b28c}
 @media(min-width:521px){.phone-app{box-shadow:0 0 35px #000}}
+
+/* Host application form */
+.host-apply-card{padding:20px 17px}
+.host-apply-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f3d17a,#98651f);color:#261707;font-size:25px;margin-bottom:13px}
+.host-steps{display:grid;gap:9px;margin:18px 0 20px}
+.host-steps>div{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #493719;border-radius:11px;background:#211b12}
+.host-steps b{color:#efc66b;font-size:13px}
+.host-steps span{font-size:12px;color:#f0dfbd}
+.profile-form .host-check{display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-size:12px;font-weight:500}
+.profile-form .host-check input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#d5ad58}
+.host-submit{width:100%;padding:13px;margin-top:14px;font-size:14px}
+.profile-form .host-privacy{font-size:11px;line-height:1.55;color:#b8a98e;margin-top:14px}
