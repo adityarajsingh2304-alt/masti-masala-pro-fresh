@@ -63,3 +63,6 @@ body{background:#080808;color:#f5ead0}
 .profile-form .host-check input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#d5ad58}
 .host-submit{width:100%;padding:13px;margin-top:14px;font-size:14px}
 .profile-form .host-privacy{font-size:11px;line-height:1.55;color:#b8a98e;margin-top:14px}
+
+/* Admin host review panel */
+.admin-panel>p{line-height:1.55}.admin-application{border:1px solid #594522;background:#201a11;border-radius:13px;padding:14px;margin:13px 0}.admin-application h3{margin:0 0 10px;color:#f2d17a;font-size:16px}.admin-application p{margin:7px 0;font-size:12px;overflow-wrap:anywhere}.admin-application .admin-id{font-size:10px;color:#a99a7e}.admin-application label{display:block;color:#e8d7b2;font-size:12px;margin-top:12px}.admin-application textarea{display:block;width:100%;min-height:68px;margin-top:7px;padding:10px;border:1px solid #594522;border-radius:9px;background:#0d0c0a;color:#f6e8c7;resize:vertical;font:13px Arial}.admin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.admin-actions .pill-btn{border-radius:10px;padding:10px 7px;font-size:11px;min-height:42px}
