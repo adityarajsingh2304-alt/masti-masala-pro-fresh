@@ -37,7 +37,7 @@ back.addEventListener('click',()=>render(previous));document.getElementById('sea
  let client=null;
  const cfg=window.MASTI_SUPABASE_CONFIG||{};
  if(window.supabase&&cfg.url&&cfg.anonKey&&!cfg.url.includes('YOUR_')&&!cfg.anonKey.includes('YOUR_')){
-   client=window.supabase.createClient(cfg.url,cfg.anonKey);window.mastiSupabase=client;
+   client=window.supabase.createClient(cfg.url,cfg.anonKey);window.mastiSupabase=client;client.auth.onAuthStateChange(()=>{setTimeout(()=>{if(current==='me')refreshProfileCard();},0);});
  }
  function setMode(next){
    mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');
