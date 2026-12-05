@@ -173,6 +173,7 @@ back.addEventListener('click',()=>render(previous));document.getElementById('sea
  }
  loginTab.addEventListener('click',()=>setMode('login'));
  signupTab.addEventListener('click',()=>setMode('signup'));
+ setMode('login');
  async function checkSession(){
    if(!client){gate.hidden=false;message.textContent='Backend setup is pending. Add your Supabase project URL and anon key to enable accounts.';return;}
    try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){gate.hidden=true;const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else gate.hidden=false;}
