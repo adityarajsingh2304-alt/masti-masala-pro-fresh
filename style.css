@@ -556,3 +556,7 @@ input,select,textarea{background:#100d19!important;color:#fff!important;border:1
 .creator-grid .live-discovery-row .pill-btn{width:100%;padding:7px}
 #homePartyRooms .list-row{border-radius:13px;margin-bottom:8px}
 @media(max-width:380px){.discover-banner h2{font-size:22px}.creator-grid{gap:7px}}
+
+
+/* Reference app layout pass v69 */
+.reference-home-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 15px}.reference-top-tabs{display:flex;align-items:center;gap:21px;min-width:0}.reference-top-tabs .ref-tab{border:0;background:transparent;color:#a99db9;font-size:17px;font-weight:700;padding:8px 0;white-space:nowrap}.reference-top-tabs .ref-tab.active{color:#f5cc69;position:relative}.reference-top-tabs .ref-tab.active:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#f3c45b,#b66be8)}.reference-top-actions{display:flex;gap:8px}.reference-top-actions .discover-search{width:36px;height:36px;font-size:20px}.discover-categories{padding-top:2px;padding-bottom:14px}.discover-categories button{padding:7px 13px;font-size:12px}.discover-section{margin:10px 0 21px}.discover-section .section-head h2{font-size:18px}.creator-grid .live-discovery-row{min-height:148px;border-radius:13px;padding:10px;background:linear-gradient(155deg,#211832,#100d19);border:1px solid #39294d}.bottom-nav button[data-tab="partyrooms"] span{font-size:19px}.bottom-nav button[data-tab="partyrooms"].active{color:#f5cc69}
