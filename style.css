@@ -795,3 +795,15 @@ hr{border:0;border-top:1px solid #392b47}
 .reference-bag-empty span{font-size:40px;opacity:.8}
 .reference-bag-empty b{font-size:13px;color:#e7d9ed}
 .reference-bag-empty small{max-width:240px;font-size:10px;line-height:1.5}
+
+/* Live gift delivery and host activity */
+.gift-gallery-page .gift-send-bar{position:sticky;bottom:0;z-index:3;background:#100d17;border-top:1px solid #463653;padding:12px;margin:12px -4px 0}
+#sendLiveGiftButton:disabled{opacity:.48;filter:saturate(.5)}
+.gift-notice{min-height:34px;color:#c7b8d2;font-size:11px;line-height:1.5}
+#hostGiftFeed{margin-top:12px}
+#hostGiftEvents{display:flex;flex-direction:column;gap:8px}
+.host-gift-event{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px;background:#21182a;border:1px solid #44324f}
+.host-gift-event>span{font-size:25px}
+.host-gift-event>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.host-gift-event b{font-size:11px;color:#f2dfc5}
+.host-gift-event small{font-size:10px;color:#b9a9c6}
