@@ -774,3 +774,24 @@ hr{border:0;border-top:1px solid #392b47}
 .creator-call{flex:1;border:0;border-radius:28px;background:linear-gradient(90deg,#e75bd2,#a52de4);color:#fff;font-size:13px;font-weight:900}
 .creator-call:disabled{background:#504a5a;color:#b8afc3}
 @media(max-width:360px){.reference-top-tabs{gap:10px}.reference-top-tabs .ref-tab{font-size:14px}.reference-creator-photo{height:155px}}
+
+
+/* Reference settings and bag pages v74 */
+.reference-settings-page{padding:4px 2px 25px}
+.reference-settings-page h2,.reference-bag-page h2{margin:4px 0 18px;text-align:center;color:#fff1d4;font-size:16px}
+.reference-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:0 8px;border:0;border-bottom:1px solid #302737;background:transparent;color:#eee7f5;text-align:left;font-size:12px}
+.reference-setting-row b{color:#a99bb8;font-size:11px;font-weight:500}
+.setting-switch{position:relative;width:36px;height:20px;border:0;border-radius:20px;background:#514858;padding:2px}
+.setting-switch i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .16s ease}
+.setting-switch[aria-pressed="true"]{background:#12c7a1}
+.setting-switch[aria-pressed="true"] i{transform:translateX(16px)}
+.reference-setting-wide{display:block;width:100%;min-height:42px;margin-top:10px;border:0;border-top:1px solid #302737;border-bottom:1px solid #302737;background:transparent;color:#eee7f5;font-size:12px}
+.reference-setting-wide.danger{color:#e98b8b}
+.reference-bag-page{min-height:70vh;padding:4px 2px}
+.reference-bag-tabs{display:flex;justify-content:space-around;gap:8px;padding:10px 0;border-bottom:1px solid #33263e}
+.reference-bag-tabs button{padding:8px 12px;border:0;border-radius:17px;background:transparent;color:#b4a7c2;font-size:11px}
+.reference-bag-tabs button.selected{background:linear-gradient(110deg,#f3d27b,#bd873b);color:#1a1010}
+.reference-bag-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;min-height:48vh;color:#a99bb8;text-align:center}
+.reference-bag-empty span{font-size:40px;opacity:.8}
+.reference-bag-empty b{font-size:13px;color:#e7d9ed}
+.reference-bag-empty small{max-width:240px;font-size:10px;line-height:1.5}
