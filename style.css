@@ -125,3 +125,7 @@ body{background:#080808;color:#f5ead0}
 .private-call-video{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .private-call-video video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#080706;border-radius:12px}
 #privateCallStatus{font-size:12px;color:#cbb77f}
+
+/* Ensure hidden overlays and panels stay hidden even with ID styling */
+#hostLiveOverlay[hidden],.incoming-call-panel[hidden],#privateCallPanel[hidden],#stopLiveButton[hidden],#goLiveButton[hidden]{display:none!important}
+.host-live-stage video{object-fit:cover;transform:scaleX(-1)}
