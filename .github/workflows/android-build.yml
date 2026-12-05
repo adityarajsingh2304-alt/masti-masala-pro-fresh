@@ -35,6 +35,10 @@ jobs:
           java-version: '21'
       - name: Install Capacitor
         run: npm install
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html app.js style.css supabase-config.js brand-logo.svg manifest.webmanifest sw.js www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web app
