@@ -1,0 +1,9 @@
+{
+  "appId": "com.mastimasala.pro",
+  "appName": "Masti Masala Pro",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
