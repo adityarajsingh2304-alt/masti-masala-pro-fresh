@@ -34,7 +34,7 @@ async function joinSelectedPublicLive(){
  if(!selectedPublicLive||!msg||!video)return;
  try{msg.textContent='Connecting to public Live…';const data=await callLiveApi({action:'join_live',live_room_id:selectedPublicLive.id});
   const LK=await getLiveKit();const room=new LK.Room({adaptiveStream:true,dynacast:true});
-  room.on('trackSubscribed',track=>{if(track.kind==='video'){track.attach(video);video.autoplay=true;video.playsInline=true;video.play?.().catch(()=>{});}});
+  room.on('trackSubscribed',track=>{if(track.kind==='video'){track.attach(video);video.autoplay=true;video.playsInline=true;video.play?.().catch(()=>{});}else if(track.kind==='audio'){const audio=track.attach();audio.autoplay=true;audio.play?.().catch(()=>{});}});
   room.on('trackUnsubscribed',track=>track.detach());
   await room.connect(data.livekit_url,data.participant_token);viewerPublicRoom=room;
   msg.textContent='Watching '+(selectedPublicLive.host?.display_name||'host')+'. Public viewers cannot see private calls.';
@@ -48,7 +48,7 @@ async function requestViewerPrivateCall(){
   viewerPollTimer=setInterval(async()=>{try{const st=await callLiveApi({action:'call_status',session_id:viewerCallId});
    if(st.status==='accepted'){clearInterval(viewerPollTimer);viewerPollTimer=null;if(viewerPublicRoom){await viewerPublicRoom.disconnect();viewerPublicRoom=null;}
     const join=await callLiveApi({action:'join_private',session_id:viewerCallId});const LK=await getLiveKit();const room=new LK.Room({adaptiveStream:true,dynacast:true});
-    const remote=document.getElementById('viewerPrivateRemoteVideo');room.on('trackSubscribed',track=>{if(track.kind==='video'&&remote){track.attach(remote);remote.autoplay=true;remote.playsInline=true;remote.play?.().catch(()=>{});}});room.on('trackUnsubscribed',track=>track.detach());
+    const remote=document.getElementById('viewerPrivateRemoteVideo');room.on('trackSubscribed',track=>{if(track.kind==='video'&&remote){track.attach(remote);remote.autoplay=true;remote.playsInline=true;remote.play?.().catch(()=>{});}else if(track.kind==='audio'){const audio=track.attach();audio.autoplay=true;audio.play?.().catch(()=>{});}});room.on('trackUnsubscribed',track=>track.detach());
     await room.connect(join.livekit_url,join.participant_token);viewerPrivateRoom=room;
     const panel=document.getElementById('viewerPrivateCallPanel');if(panel)panel.hidden=false;msg.textContent='Private call connected. Only you and the host are in this room.';
    }else if(['rejected','ended'].includes(st.status)){clearInterval(viewerPollTimer);viewerPollTimer=null;msg.textContent=st.status==='rejected'?'Host declined the call.':'Call ended.';if(button){button.disabled=false;button.textContent='Request Private Call';}}
