@@ -158,7 +158,7 @@ body{background:#080808;color:#f5ead0}
 
 /* Slightly wider selfie framing: reduce apparent camera zoom */
 .host-live-stage video{
-  transform:scaleX(-1) scale(.86) !important;
+  transform:scaleX(-1) scale(.72) !important;
   object-fit:contain;
   background:#080706;
 }
