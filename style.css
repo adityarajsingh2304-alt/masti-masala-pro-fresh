@@ -278,3 +278,11 @@ input,select,textarea{background:#100d14!important;color:#fff4df!important;borde
 input::placeholder,textarea::placeholder{color:#a999a8}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f1cf73;outline-offset:2px}
 @media(max-width:380px){.topbar h1{font-size:16px}.brand-mark{width:30px;height:30px}}
+
+.follow-search{display:flex;gap:8px;margin:12px 0}.follow-search input{min-width:0;flex:1}
+.chat-messages{display:flex;flex-direction:column;gap:9px;max-height:55vh;overflow:auto;padding:10px 2px}
+.chat-bubble{max-width:84%;padding:10px 13px;border-radius:15px;background:#251a2b;color:#fff1d6;align-self:flex-start;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-end;background:linear-gradient(120deg,#6f3b72,#3b2449)}
+.chat-bubble small{display:block;font-size:10px;opacity:.7;margin-top:5px;text-align:right}
+.chat-send-form{display:flex;gap:8px;position:sticky;bottom:0;padding-top:10px;background:#120e16}
+.chat-send-form input{flex:1;min-width:0}
