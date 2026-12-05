@@ -124,11 +124,11 @@ back.addEventListener('click',()=>render(previous));document.getElementById('sea
  }
  form.addEventListener('submit',async e=>{
    e.preventDefault();if(!client){message.textContent='Supabase is not configured yet. The app owner must add the project URL and anon key.';return;}
-   const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
+   const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const dob=document.getElementById('signupDob')?.value||'';if(mode==='signup'&&!dob){message.textContent='Please select your date of birth.';return;}if(mode==='signup'&&new Date(dob+'T00:00:00')>new Date()){message.textContent='Date of birth cannot be in the future.';return;}if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
    submit.disabled=true;message.textContent=mode==='login'?'Signing in…':'Creating your account…';
    try{
      if(mode==='signup'){
-       const {data,error}=await client.auth.signUp({email,password,options:{data:{account_type:'user',gender:document.getElementById('signupGender')?.value||''}}});if(error)throw error;
+       const {data,error}=await client.auth.signUp({email,password,options:{data:{account_type:'user',dob:document.getElementById('signupDob')?.value||'',gender:document.getElementById('signupGender')?.value||''}}});if(error)throw error;
        if(data.session){gate.hidden=true;message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
      }else{
        const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;gate.hidden=true;const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
