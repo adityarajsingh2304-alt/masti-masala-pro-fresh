@@ -560,3 +560,61 @@ input,select,textarea{background:#100d19!important;color:#fff!important;border:1
 
 /* Reference app layout pass v69 */
 .reference-home-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 15px}.reference-top-tabs{display:flex;align-items:center;gap:21px;min-width:0}.reference-top-tabs .ref-tab{border:0;background:transparent;color:#a99db9;font-size:17px;font-weight:700;padding:8px 0;white-space:nowrap}.reference-top-tabs .ref-tab.active{color:#f5cc69;position:relative}.reference-top-tabs .ref-tab.active:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#f3c45b,#b66be8)}.reference-top-actions{display:flex;gap:8px}.reference-top-actions .discover-search{width:36px;height:36px;font-size:20px}.discover-categories{padding-top:2px;padding-bottom:14px}.discover-categories button{padding:7px 13px;font-size:12px}.discover-section{margin:10px 0 21px}.discover-section .section-head h2{font-size:18px}.creator-grid .live-discovery-row{min-height:148px;border-radius:13px;padding:10px;background:linear-gradient(155deg,#211832,#100d19);border:1px solid #39294d}.bottom-nav button[data-tab="partyrooms"] span{font-size:19px}.bottom-nav button[data-tab="partyrooms"].active{color:#f5cc69}
+
+
+/* Masti Masala Pro · premium dark UI polish v70 */
+:root{color-scheme:dark;--bg:#08070d;--card:#15111d;--ink:#f7f1ff;--muted:#a99db7;--pink:#21172b;--line:#33263f;--orange:#f0ad55;--gold:#f5cf72;--purple:#a978e8;--blue:#83b9ef;--green:#72d5a0}
+html,body{background:#07060b!important;color:#f7f1ff!important}
+body{background:radial-gradient(ellipse at 50% -10%,#2a173d 0%,#100c18 42%,#07060b 78%)!important}
+.phone-app{background:linear-gradient(180deg,#100b18 0%,#0b0911 42%,#09070e 100%)!important;color:#f7f1ff!important;box-shadow:0 0 55px #0009}
+.topbar{background:rgba(13,10,19,.96)!important;border-bottom:1px solid #2c2037;backdrop-filter:blur(16px)}
+.topbar h1{color:#fff5dc!important;letter-spacing:.15px}
+.topbar button{color:#f2d58e!important}
+.brand-mark{filter:drop-shadow(0 0 9px #d6a64b55)}
+.screen{color:#f5efff}
+.page-card,.profile-section,.settings,.chat-messages,.level-benefits,.level-thresholds{background:linear-gradient(155deg,#1a1423,#100d17)!important;border:1px solid #352640!important;color:#f7f1ff!important;box-shadow:0 12px 30px #0003}
+.page-card{border-radius:18px!important;padding:17px!important}
+.page-card h2,.page-card h3,.profile-section-title b,.section-head h2{color:#fff2d1!important}
+.page-card p,.owner-muted,.profile-section-title small{color:#b7a9c7!important}
+input,select,textarea{background:#0c0912!important;border:1px solid #493653!important;color:#fff!important;border-radius:11px!important}
+input::placeholder,textarea::placeholder{color:#81758e!important}
+button{transition:transform .16s ease,filter .16s ease}
+button:active,.shortcut:active,.setting:active{transform:scale(.975)}
+.pill-btn,.auth-submit,.exchange{background:linear-gradient(110deg,#f3d27b,#bd873b)!important;color:#1a1010!important;border:0!important;font-weight:800!important;box-shadow:0 5px 18px #d6a64b22}
+.pill-btn:disabled{opacity:.55;filter:grayscale(.4)}
+.bottom-nav{background:rgba(13,10,19,.97)!important;border-top:1px solid #33253e!important;box-shadow:0 -8px 28px #0005;backdrop-filter:blur(18px)}
+.bottom-nav button{color:#9e91ae!important}
+.bottom-nav button.active{color:#f5cf72!important}
+.bottom-nav button.active span{filter:drop-shadow(0 0 8px #f5cf7266)}
+.profile-head{background:linear-gradient(120deg,#1c1427,#100d18);border:1px solid #352640;border-radius:18px;padding:14px!important;margin:4px 0 12px}
+.profile-head .avatar,.account-avatar{border:2px solid #d6ad5c!important;box-shadow:0 0 0 4px #d6ad5c18,0 8px 22px #0006!important}
+.user-name,.profile-ident{color:#fff!important}
+.tags .tag{background:#2b2037!important;color:#e8d9f7!important;border:1px solid #493653}
+.stats,.wallet-grid,.shortcut-grid{gap:10px}
+.stats>div,.wallet-card,.promo,.shortcut,.setting,.bean-banner{background:linear-gradient(145deg,#1d1628,#110e18)!important;border:1px solid #3a2a48!important;color:#f7f1ff!important;border-radius:14px!important}
+.wallet-card strong,.wallet-card b,.shortcut,.setting{color:#f8efff!important}
+.promo{box-shadow:inset 0 1px #ffffff08,0 10px 25px #0003}
+.shortcut .ico,.sicon{color:#f3ca70!important}
+.setting .chev{color:#c8a45f!important}
+.reference-top-tabs .ref-tab{color:#9e91b0!important}
+.reference-top-tabs .ref-tab.active{color:#f5cf72!important}
+.discover-categories button{background:#1c1526!important;border:1px solid #392a49!important;color:#c4b4d2!important;border-radius:999px!important}
+.discover-categories button.selected,.discover-categories button.active{background:linear-gradient(110deg,#e8c36e,#a978e8)!important;color:#1a111d!important;border-color:transparent!important}
+.creator-grid .live-discovery-row,.list-row,#homePartyRooms .list-row{background:linear-gradient(145deg,#1c1526,#100d17)!important;border:1px solid #382a46!important;color:#f6efff!important}
+.list-main b,.creator-grid .list-main b{color:#fff1d4!important}
+.list-main small{color:#b5a7c5!important}
+.game-tile,.level-hero,.host-live-stage,.payment-method-note{background:linear-gradient(145deg,#241832,#120e1a)!important;border:1px solid #443050!important;color:#f8f1ff!important;border-radius:16px!important}
+.level-hero{box-shadow:inset 0 1px #fff1,0 12px 30px #0004}
+.gem-history-row{background:#17121f!important;border:1px solid #382a45!important;border-radius:12px!important}
+.gem-history-main b{color:#f6d47d!important}
+.auth-gate{background:radial-gradient(ellipse at 50% 0%,#321b46,#09070e 65%)!important}
+.auth-card{background:linear-gradient(150deg,#1c1427,#100d17)!important;border:1px solid #493552!important;color:#fff!important;box-shadow:0 25px 70px #0009}
+.auth-card h2{color:#f5d17b!important}
+.auth-subtitle,.auth-foot,.auth-kicker{color:#b9a9c9!important}
+.auth-tabs{background:#100c16!important}
+.auth-tabs button{color:#b7a9c7!important}
+.auth-tabs button.selected{background:#332341!important;color:#f6d47d!important}
+.toast{background:#241a30!important;border:1px solid #634778!important;color:#fff!important;box-shadow:0 10px 30px #0008}
+hr{border:0;border-top:1px solid #392b47}
+@media(min-width:600px){.phone-app{border-left:1px solid #2b2035;border-right:1px solid #2b2035}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
