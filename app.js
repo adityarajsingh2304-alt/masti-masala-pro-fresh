@@ -86,7 +86,7 @@ async function loadPartyRooms(){
 }
 async function createPartyRoom(){
  const title=document.getElementById('partyRoomTitle')?.value.trim();if(!title||title.length<3){say('Enter a room name (at least 3 characters).');return;}
- try{const data=await callLiveApi({action:'create_party_room',title,max_participants:Number(document.getElementById('partyRoomLimit')?.value||8)});say('Party room created.');render('partyroomlive');activePartyRoom={id:data.room_id,title};}catch(e){say(e.message);}
+ try{const data=await callLiveApi({action:'create_party_room',title,max_participants:Number(document.getElementById('partyRoomLimit')?.value||8)});say('Party room created.');activePartyRoom={id:data.room_id,title};render('partyroomlive');}catch(e){say(e.message);}
 }
 async function joinPartyRoom(){
  const status=document.getElementById('partyRoomStatus');if(!status||!activePartyRoom)return;
