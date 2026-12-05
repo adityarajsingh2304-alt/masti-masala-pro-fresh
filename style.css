@@ -97,3 +97,16 @@ body{background:#080808;color:#f5ead0}
 .level-progress-head,.level-progress-foot{display:flex;justify-content:space-between;gap:10px;margin-top:17px;font-size:12px;color:#e8d8b5}.level-progress-head strong{color:#f3ce6e}.level-progress-track{height:11px;border-radius:20px;background:#090806;border:1px solid #6a5128;overflow:hidden;margin-top:8px}.level-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a66b1d,#ffe28a);box-shadow:0 0 12px #d6a84988}.level-progress-foot{margin-top:7px;font-size:10px;color:#b9a77e}
 .level-benefits{margin:18px 0}.level-benefits h3,.level-thresholds h3{font-size:15px;color:#f0d184;margin:0 0 10px}.level-benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level-benefit-grid>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid #4d3b20;border-radius:11px;background:#211a10}.level-benefit-grid span{font-size:20px;color:#eac66d}.level-benefit-grid b{font-size:11px;color:#f2e1bd}.level-benefit-grid small{font-size:10px;color:#b7a681}
 .level-thresholds{margin:16px 0}.level-milestone{display:flex;align-items:center;gap:10px;padding:10px 3px;border-bottom:1px solid #382d1c}.milestone-icon{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#302514;color:#d8b968;font-size:13px}.level-milestone.completed .milestone-icon{background:#d4aa4f;color:#241707}.level-milestone div{flex:1;display:flex;flex-direction:column;gap:3px}.level-milestone b{font-size:12px;color:#f0dfbd}.level-milestone small{font-size:10px;color:#b7a681}.level-milestone>strong{font-size:10px;color:#b9a77e}.level-milestone.completed>strong{color:#e6c46e}
+
+/* Secure Gems payment history */
+.gem-history{margin:22px 0 8px;padding-top:15px;border-top:1px solid #493719}
+.gem-history h3{margin:0 0 10px;color:#f0d184;font-size:15px}
+.gem-history-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 3px;border-bottom:1px solid #382d1c}
+.gem-history-main{min-width:0;display:flex;flex-direction:column;gap:5px}
+.gem-history-main b{font-size:14px;color:#f4dfb4}
+.gem-history-main small{font-size:10px;color:#b7a681;line-height:1.4}
+.gem-history-status{flex:0 0 auto;border:1px solid #665126;border-radius:20px;padding:5px 8px;font-size:10px;color:#e9d18b}
+.gem-history-status.paid{border-color:#557044;color:#b7d18a}
+.gem-history-status.failed{border-color:#8b4937;color:#e6a08c}
+.gem-history-status.refunded{border-color:#6d5c85;color:#c4a8e8}
+.gem-history-status.created{border-color:#8a6b30;color:#e8c77b}
