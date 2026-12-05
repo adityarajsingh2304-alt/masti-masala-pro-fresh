@@ -166,7 +166,7 @@ back.addEventListener('click',()=>render(previous));document.getElementById('sea
    client=window.supabase.createClient(cfg.url,cfg.anonKey);window.mastiSupabase=client;client.auth.onAuthStateChange(()=>{setTimeout(()=>{if(current==='me')refreshProfileCard();},0);});
  }
  function setMode(next){
-   mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox)roleBox.hidden=mode!=='signup';
+   mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox){roleBox.hidden=mode!=='signup';const dobField=document.getElementById('signupDob'),genderField=document.getElementById('signupGender');if(dobField){dobField.required=mode==='signup';dobField.disabled=mode!=='signup';}if(genderField){genderField.required=mode==='signup';genderField.disabled=mode!=='signup';}}
    submit.textContent=mode==='login'?'Log In':'Create Account';
    document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
    message.textContent='';
