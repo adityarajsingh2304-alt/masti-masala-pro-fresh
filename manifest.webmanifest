@@ -1,0 +1,14 @@
+{
+  "name": "Masti Masala Pro",
+  "short_name": "Masti Masala",
+  "description": "Meet creators, join live rooms, party rooms and chat.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09070d",
+  "theme_color": "#09070d",
+  "icons": [
+    {"src":"brand-logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
