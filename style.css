@@ -838,3 +838,29 @@ hr{border:0;border-top:1px solid #392b47}
 .search-empty b{color:#fff0d2;font-family:Georgia,serif;font-size:15px}
 .search-empty small{color:#a99bb8;font-size:11px}
 @media(max-width:380px){.search-reference-card{padding:18px 12px}.search-reference-card h2{font-size:19px}.search-person-row{gap:8px;padding:9px 7px}.search-person-avatar{flex-basis:58px;width:58px;height:58px}.search-person-actions{gap:5px}.search-person-actions button{min-height:38px;padding:0 10px;font-size:11px}.search-person-info b{font-size:12px}}
+
+
+/* Search screen compact proportions to match supplied in-app reference */
+.search-reference-page{padding-top:12px}
+.search-reference-card{padding:16px 12px 12px;border-radius:21px}
+.search-reference-card h2{gap:8px;margin-bottom:14px;font-size:19px;line-height:1.2}
+.search-reference-card h2 span{font-size:21px}
+.search-reference-card>p{margin-bottom:16px;font-size:13px;line-height:1.45}
+.search-reference-form{gap:8px;margin-bottom:12px}
+.search-reference-form input{height:32px;padding:0 8px;border-radius:13px;font-size:12px}
+.search-reference-form button{min-height:32px;padding:0 14px;font-size:12px}
+.search-reference-results{gap:6px}
+.search-person-row{gap:9px;padding:8px 6px;border-radius:17px}
+.search-person-avatar{flex:0 0 48px;width:48px;height:48px;border-width:2px;box-shadow:0 0 0 2px #d8b45e22}
+.search-person-avatar span{font-size:20px}
+.search-person-info{gap:4px}
+.search-person-info b{font-size:12px}
+.search-person-info small{font-size:10px}
+.search-person-actions{gap:7px}
+.search-person-actions button{min-height:31px;padding:0 12px;font-size:11px}
+.search-loading,.search-empty{padding:18px 8px}
+@media(max-width:380px){
+ .search-reference-card{padding:16px 12px 12px}
+ .search-person-avatar{flex-basis:48px;width:48px;height:48px}
+ .search-person-actions button{min-height:31px;padding:0 11px;font-size:11px}
+}
