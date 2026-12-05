@@ -807,3 +807,34 @@ hr{border:0;border-top:1px solid #392b47}
 .host-gift-event>div{display:flex;flex-direction:column;gap:3px;min-width:0}
 .host-gift-event b{font-size:11px;color:#f2dfc5}
 .host-gift-event small{font-size:10px;color:#b9a9c6}
+
+
+/* Search people reference screen v79 */
+.phone-app:has(.search-reference-page) .topbar h1{font-family:Georgia,serif;font-size:25px;letter-spacing:.2px;color:#fff0d1}
+.search-reference-page{min-height:calc(100vh - 190px);padding:18px 0 30px}
+.search-reference-card{padding:22px 18px 18px;border:1px solid #40334c;border-radius:25px;background:linear-gradient(145deg,#191321 0%,#120e19 68%,#17111d 100%);box-shadow:0 12px 30px #0004,inset 0 1px #ffffff08}
+.search-reference-card h2{display:flex;align-items:center;gap:10px;margin:0 0 20px;color:#fff0d2;font-family:Georgia,serif;font-size:22px;line-height:1.25}
+.search-reference-card h2 span{font-family:Arial,sans-serif;font-size:25px}
+.search-reference-card>p{margin:0 0 22px;color:#b9adc5;font-family:Georgia,serif;font-size:15px;line-height:1.55}
+.search-reference-form{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.search-reference-form input{flex:1;min-width:0;height:46px;padding:0 12px;border:1px solid #4b3c55;border-radius:17px;background:#0e0a14;color:#fff0d5;font-family:Georgia,serif;font-size:14px;outline:none}
+.search-reference-form input:focus{border-color:#d8b45e;box-shadow:0 0 0 2px #d8b45e20}
+.search-reference-form button,.search-person-actions button{min-height:44px;padding:0 18px;border:0;border-radius:24px;background:linear-gradient(110deg,#f6d77c,#c99138);color:#1b1112;font-family:Georgia,serif;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px #0003}
+.search-reference-results{display:flex;flex-direction:column;gap:9px}
+.search-person-row{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 9px;border:1px solid #3c3047;border-radius:22px;background:linear-gradient(110deg,#1b1522,#120e18)}
+.search-person-avatar{flex:0 0 72px;width:72px;height:72px;border:3px solid #d5ae5b;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 30%,#95658c,#52384f 58%,#292033);box-shadow:0 0 0 3px #d8b45e22}
+.search-person-avatar img{width:100%;height:100%;object-fit:cover}
+.search-person-avatar span{display:grid;place-items:center;width:100%;height:100%;color:#fff0d4;font-family:Georgia,serif;font-size:27px}
+.search-person-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.search-person-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff0d2;font-family:Georgia,serif;font-size:14px}
+.search-person-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b9adc5;font-family:Georgia,serif;font-size:12px}
+.search-person-actions{display:flex;align-items:center;gap:8px}
+.search-person-actions button{min-height:42px;padding:0 14px;font-size:13px}
+.search-person-actions .search-message-btn{background:linear-gradient(110deg,#f4d27a,#c28a3a)}
+.search-person-actions .search-follow-btn{background:linear-gradient(110deg,#f4d27a,#c28a3a)}
+.search-person-actions .search-follow-btn[data-followed="yes"]{border:1px solid #9a7840;background:#292032;color:#f4d27a;box-shadow:none}
+.search-loading,.search-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:24px 10px;color:#b9adc5;text-align:center;font-size:12px}
+.search-loading span,.search-empty span{font-size:27px;color:#f4d27a}
+.search-empty b{color:#fff0d2;font-family:Georgia,serif;font-size:15px}
+.search-empty small{color:#a99bb8;font-size:11px}
+@media(max-width:380px){.search-reference-card{padding:18px 12px}.search-reference-card h2{font-size:19px}.search-person-row{gap:8px;padding:9px 7px}.search-person-avatar{flex-basis:58px;width:58px;height:58px}.search-person-actions{gap:5px}.search-person-actions button{min-height:38px;padding:0 10px;font-size:11px}.search-person-info b{font-size:12px}}
