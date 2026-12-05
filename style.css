@@ -289,3 +289,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* Keep authenticated app visible above the auth overlay */
 .auth-gate.auth-hidden,.auth-gate[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+/* Popular / Follow / New live discovery and party rooms */
+.feed-tabs{display:flex;gap:10px;padding:10px 2px 14px;position:sticky;top:0;z-index:3;background:#0b0710}
+.feed-tabs button{border:0;background:transparent;color:#b9a9bd;padding:9px 16px;border-radius:22px;font-weight:700}
+.feed-tabs button.active{background:linear-gradient(135deg,#ffe39b,#d9a83d);color:#211506;box-shadow:0 3px 12px #d7a33c33}
+.feed-placeholder{min-height:0;height:auto;padding:18px 16px;border:1px solid #80612b;background:linear-gradient(145deg,#24190d,#110c12);border-radius:20px;margin:12px 0 16px}
+.feed-placeholder>p{color:#cbbdca;font-size:13px;margin:7px 0 14px}
+.feed-placeholder #homeLiveList{display:grid;gap:8px}
+.feed-placeholder .live-discovery-row{background:#17101b;border:1px solid #3c2b35;border-radius:13px;padding:10px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.section-head h2{margin:0}
+#homePartyRooms{display:grid;gap:8px}
+#homePartyRooms .list-row{border-bottom:1px solid #332635;padding:10px 0}
+#createPartyRoomForm{display:grid;gap:10px}
+#createPartyRoomForm input,#createPartyRoomForm select{width:100%;padding:12px;border:1px solid #6b5129;border-radius:12px;background:#130e16;color:#fff}
+#partyRoomPeople .list-row{padding:9px;border-bottom:1px solid #382a3b}
+#partyRoomAudio audio{display:none}
