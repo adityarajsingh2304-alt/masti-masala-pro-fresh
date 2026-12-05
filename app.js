@@ -75,7 +75,7 @@ screen.addEventListener('click',async e=>{
 });
 screen.addEventListener('submit',async e=>{if(e.target.id==='chatSendForm'){e.preventDefault();await sendDirectMessage();}if(e.target.id==='createPartyRoomForm'){e.preventDefault();await createPartyRoom();}if(e.target.id==='searchPeopleForm'){e.preventDefault();await loadSearchPeople(document.getElementById('globalPeopleSearch')?.value||'');}});
 
-let selectedPublicLive=null,viewerPublicRoom=null,viewerPrivateRoom=null,viewerCallId=null,viewerPollTimer=null,selectedGiftIndex=-1;
+let selectedPublicLive=null,viewerPublicRoom=null,viewerPrivateRoom=null,viewerCallId=null,viewerPollTimer=null,selectedGiftIndex=-1,pendingGiftRequest=null;
 function escapeLiveText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 let homeLiveFilter='popular',partyRoomInstance=null,activePartyRoom=null;
 async function loadHomeFeed(filter='popular'){
@@ -171,8 +171,9 @@ async function sendSelectedLiveGift(){
  if(!gift||!selectedPublicLive){if(status)status.textContent='Open a live room first, then choose a gift.';return;}
  if(button){button.disabled=true;button.textContent='Sending…';}
  try{
-  const c=window.mastiSupabase,key='gift-'+crypto.randomUUID();
-  const {data,error}=await c.rpc('send_live_gift',{p_live_room_id:selectedPublicLive.id,p_gift_id:gift.id,p_idempotency_key:key});
+  const c=window.mastiSupabase,requestKey=selectedPublicLive.id+':'+gift.id;
+  if(!pendingGiftRequest||pendingGiftRequest.requestKey!==requestKey)pendingGiftRequest={requestKey,key:'gift-'+crypto.randomUUID()};
+  const {data,error}=await c.rpc('send_live_gift',{p_live_room_id:selectedPublicLive.id,p_gift_id:gift.id,p_idempotency_key:pendingGiftRequest.key});
   if(error)throw error;
   const result=Array.isArray(data)?data[0]:data;
   if(!result?.event_id)throw new Error('Gift delivery could not be confirmed.');
@@ -180,7 +181,7 @@ async function sendSelectedLiveGift(){
   if(balance)balance.textContent=(result.owner_unlimited?'Unlimited':Number(result.sender_balance).toLocaleString('en-IN')+' Gems');
   if(status)status.textContent='Sent '+result.gift_emoji+' '+result.gift_name+' to '+(selectedPublicLive.host?.display_name||'the creator')+'. '+Number(result.gems_spent).toLocaleString('en-IN')+' Gems spent.';
   say('Gift sent successfully');
-  selectedGiftIndex=-1;
+  pendingGiftRequest=null;selectedGiftIndex=-1;
   await loadGiftCatalog();
  }catch(e){if(status)status.textContent=e.message||'Gift could not be sent.';say(e.message||'Gift could not be sent');}
  finally{if(button){button.textContent='Send Gift';button.disabled=!window.mastiGiftCatalog?.[selectedGiftIndex]||!selectedPublicLive;}}
