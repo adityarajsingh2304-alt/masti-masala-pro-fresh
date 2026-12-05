@@ -618,3 +618,27 @@ button:active,.shortcut:active,.setting:active{transform:scale(.975)}
 hr{border:0;border-top:1px solid #392b47}
 @media(min-width:600px){.phone-app{border-left:1px solid #2b2035;border-right:1px solid #2b2035}}
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
+
+/* Creator discovery and richer home cards v71 */
+.creator-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.creator-profile-card{min-width:0;overflow:hidden;border:1px solid #3a2a48;border-radius:16px;background:linear-gradient(155deg,#21172e,#100d17);box-shadow:0 9px 22px #0004}
+.creator-profile-open{position:relative;display:block;width:100%;height:142px;padding:0;border:0;background:linear-gradient(145deg,#3a2450,#15101e);overflow:hidden}
+.creator-profile-open img{display:block;width:100%;height:100%;object-fit:cover}
+.creator-profile-initial{display:grid;place-items:center;width:100%;height:100%;font-size:48px;font-weight:800;color:#f4d27d;background:radial-gradient(circle at 50% 35%,#604477,#21172f 72%)}
+.creator-live-pill{position:absolute;left:9px;top:9px;padding:5px 8px;border-radius:20px;background:#31263c;color:#e9d8ff;font-size:9px;font-weight:800;letter-spacing:.5px}
+.creator-live-pill.is-live{background:#d84b64;color:#fff;box-shadow:0 0 14px #d84b6466}
+.creator-profile-meta{padding:10px}
+.creator-profile-meta>b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff1d4;font-size:14px}
+.creator-profile-meta>small{display:block;margin-top:4px;color:#b6a7c6;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.creator-profile-actions{display:flex;gap:6px;margin-top:10px}
+.creator-profile-actions button{flex:1;min-width:0;padding:7px 5px;border:1px solid #5b456c;border-radius:9px;background:#21182c;color:#f3d17a;font-size:11px;font-weight:700}
+.creator-profile-actions button:first-child{background:linear-gradient(110deg,#f3d27b,#bd873b);color:#1a1010;border:0}
+.home-create-room{display:block;width:100%;margin-top:12px;padding:13px;border:1px dashed #8c6b9f;border-radius:13px;background:#1b1424;color:#f4d27d;font-weight:800}
+.creator-detail-card{text-align:center;overflow:hidden}
+.creator-detail-cover{height:112px;margin:-17px -17px 0;background:radial-gradient(ellipse at 50% 0%,#8054a3,#251735 70%,#100d17)}
+.creator-detail-avatar{width:88px;height:88px;margin:-45px auto 12px;position:relative;border:3px solid #e0b95f;border-radius:50%;overflow:hidden;background:#2b1e39;display:grid;place-items:center;color:#f5d17b;font-size:34px;font-weight:800}
+.creator-detail-avatar img{width:100%;height:100%;object-fit:cover}
+.creator-detail-actions{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.creator-detail-actions .pill-btn{min-width:112px}
+@media(max-width:360px){.creator-profile-open{height:120px}.creator-profile-actions button{font-size:10px}}
