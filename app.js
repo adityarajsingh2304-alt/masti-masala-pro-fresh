@@ -376,3 +376,8 @@ async function buyGemPackage(packageId,button){
   checkout.open();
  }catch(err){say(err.message||'Could not start payment.');button.disabled=false;button.textContent=originalText;}
 }
+
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=false;});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=true;say('Masti Masala Pro installed successfully.');});
+document.getElementById('installAppBtn')?.addEventListener('click',async()=>{if(!deferredInstallPrompt){say('Open browser menu and choose Add to Home screen.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=true;});
