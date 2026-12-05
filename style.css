@@ -471,3 +471,31 @@ button.pill-btn,.pill-btn,.auth-submit{background:linear-gradient(100deg,#8651d5
 .level-hero{background:linear-gradient(145deg,#211532,#090710);border:1px solid #63418c;color:#fff}
 .owner-tabs button{background:#20172d;color:#e9dcf6}.owner-tabs button.active{background:#9a65e5}
 .support{background:linear-gradient(145deg,#d4a247,#714314);border-color:#4a3218;color:#fff0c7}
+
+
+/* Masti Masala Pro v67 — dark luxury visual refresh */
+:root{--bg:#090812;--card:#171326;--ink:#f8f3ff;--muted:#aaa0bd;--pink:#211633;--line:#342747;--orange:#f0a64b;--gold:#f5cc69;--purple:#9865e8;--blue:#6b9ce8;--green:#55c69b}
+body{background:#090812!important;color:#f8f3ff!important}
+.phone-app{background:radial-gradient(ellipse at 50% -15%,#382052 0%,#130e20 42%,#090812 78%)!important;color:#f8f3ff!important}
+.topbar,.bottom-nav{background:rgba(15,11,25,.97)!important;border-color:#332443!important;color:#f8f3ff!important}
+.topbar h1,.topbar button{color:#f8f3ff!important}
+.screen{color:#f8f3ff}
+.page-card,.stats,.shortcut-grid,.settings,.feed-placeholder,.profile-card,.room-card,.message-card,.game-card{background:linear-gradient(145deg,#211831,#151020)!important;border:1px solid #3b2b50!important;color:#f8f3ff!important;box-shadow:0 8px 24px #0005}
+.page-card p,.screen small,.stats span,.uid,.profile-section-title small{color:#b9aecb!important}
+.bottom-nav button{color:#a99db9!important}
+.bottom-nav button.active{color:#f5cc69!important}
+.bottom-nav button.active span{filter:drop-shadow(0 0 8px #f5cc69)}
+.shortcut,.setting,.setting .chev,.edit{color:#f6efff!important}
+.setting{border-color:#352744!important}
+.avatar{border-color:#f5cc69!important;box-shadow:0 0 0 2px #7e4eb5,0 5px 20px #0008}
+.bean-banner{background:linear-gradient(110deg,#68401d,#a96c2d)!important;color:#fff1d4!important}
+.wallet-card.gems{background:linear-gradient(120deg,#684d1b,#b17a28)!important;color:#fff3cc!important}
+.wallet-card.beans{background:linear-gradient(120deg,#34265b,#60428e)!important;color:#f5eaff!important}
+.promo{background:linear-gradient(100deg,#533a1c,#946126)!important;color:#fff1d4!important}
+.shortcut .ico{box-shadow:0 4px 14px #0008;border:1px solid #ffffff25}
+button,.pill-btn,.auth-submit{transition:transform .15s ease,filter .15s ease}
+button:active,.pill-btn:active{transform:scale(.97)}
+input,select,textarea{background:#120d1c!important;color:#f8f3ff!important;border:1px solid #49365f!important}
+.auth-gate{background:#090812!important}
+.auth-card{background:#1b1428!important;color:#fff!important;border:1px solid #57406d!important}
+.auth-card label,.auth-card p,.auth-card small{color:#d4c7e5!important}
