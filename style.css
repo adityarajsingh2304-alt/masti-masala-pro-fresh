@@ -286,3 +286,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .chat-bubble small{display:block;font-size:10px;opacity:.7;margin-top:5px;text-align:right}
 .chat-send-form{display:flex;gap:8px;position:sticky;bottom:0;padding-top:10px;background:#120e16}
 .chat-send-form input{flex:1;min-width:0}
+
+/* Keep authenticated app visible above the auth overlay */
+.auth-gate.auth-hidden,.auth-gate[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
