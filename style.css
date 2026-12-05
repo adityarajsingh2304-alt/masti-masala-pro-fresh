@@ -881,3 +881,6 @@ hr{border:0;border-top:1px solid #392b47}
 .call-history-status.accepted{color:#7ce2bd;background:#14352d}
 .call-history-status.rejected,.call-history-status.expired{color:#f0a0a9;background:#3a2029}
 .reference-list-page .list-row{margin:7px 0}
+
+.profile-activity-links{display:flex;gap:7px;margin:9px 0 12px}
+.profile-activity-links button{flex:1;min-width:0;padding:9px 5px;border:1px solid #40334c;border-radius:10px;background:#17111f;color:#e8d5a5;font-size:10px;font-weight:700}
