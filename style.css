@@ -162,3 +162,23 @@ body{background:#080808;color:#f5ead0}
   object-fit:contain;
   background:#080706;
 }
+
+/* Final camera framing: fill the portrait call window at normal 1x */
+.host-live-stage{
+  width:min(100%,390px)!important;
+  aspect-ratio:9/16!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:min(72svh,680px)!important;
+  overflow:hidden!important;
+  background:#050505!important;
+}
+.host-live-stage video#hostLiveVideo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  transform:scaleX(-1)!important;
+  background:#050505!important;
+}
