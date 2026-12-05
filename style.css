@@ -927,3 +927,30 @@ hr{border:0;border-top:1px solid #392b47}
 .monthly-basic{border-color:#6a7e91;background:linear-gradient(110deg,#263343,#14111b 70%)}
 .monthly-basic .monthly-plan-art{background:radial-gradient(circle,#52768d,#1a2633)}
 @media(max-width:380px){.monthly-plan-card{gap:7px;padding:9px}.monthly-plan-art{flex-basis:48px;width:48px;height:60px}.monthly-plan-card>button{padding:6px 7px}}
+
+
+/* Party room layout from video reference */
+.party-reference-room{min-height:calc(100vh - 170px);margin:-8px -10px 0;padding:10px 12px 18px;background:radial-gradient(ellipse at 50% 0%,#4134a0,#211a62 38%,#0d0a24 100%);color:#fff}
+.party-room-top{display:flex;align-items:center;gap:10px;padding:4px 0 13px;border-bottom:1px solid #ffffff24}
+.party-room-top>button{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff18;color:#fff;font-size:23px}
+.party-room-top>div{flex:1;display:flex;flex-direction:column;gap:3px}.party-room-top b{font-size:13px}.party-room-top small{color:#c5bdf3;font-size:9px}
+.party-room-live{color:#ff8aa7;font-size:9px;font-weight:900;letter-spacing:1px}
+.party-room-hostline{display:flex;align-items:center;gap:10px;padding:13px 0}
+.party-room-hostline>span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffffff1c;font-size:19px}
+.party-room-hostline>div{flex:1;display:flex;flex-direction:column;gap:3px}.party-room-hostline b{font-size:12px}.party-room-hostline small{font-size:9px;color:#c8c1ef}
+.party-room-hostline button{padding:7px 12px;border:1px solid #b4a8ff;border-radius:17px;background:#ffffff14;color:#fff;font-size:10px}
+.party-seat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 9px;padding:18px 2px 20px}
+.party-seat{display:flex;min-width:0;min-height:88px;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #aaa0ff66;border-radius:15px;background:linear-gradient(145deg,#5043a8aa,#1e1957cc);color:#d8d0ff}
+.party-seat>span{display:grid;place-items:center;width:43px;height:43px;border:1px dashed #d5ceff8c;border-radius:50%;font-size:22px}
+.party-seat>small{font-size:9px;color:#c7c0f0}
+.party-seat.occupied{border-color:#f0ce7c;background:linear-gradient(145deg,#57437e,#211849)}
+.party-seat.occupied>span{border:2px solid #edcf7c;background:#3d2d62}
+.party-seat.occupied>b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;color:#fff}
+.party-room-chat-preview{min-height:95px;padding:12px;border:1px solid #ffffff24;border-radius:13px;background:#0d092b70}
+.party-room-chat-preview>b{font-size:11px;color:#fff}.party-room-chat-preview p{margin:10px 0;color:#c6bdef;font-size:10px}
+.party-room-giftbar{display:flex;justify-content:space-around;align-items:center;margin:12px 0;padding:10px 6px;border:1px solid #ffffff22;border-radius:13px;background:#100c3a88;font-size:21px}
+.party-room-controls{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 4px;background:#0d0a28eF;border-top:1px solid #ffffff24}
+.party-room-controls button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 3px;border:1px solid #ffffff2c;border-radius:12px;background:#ffffff12;color:#fff;font-size:19px}
+.party-room-controls small{font-size:9px;color:#ded8ff}
+.party-room-controls .leave-party-control{border-color:#e58a9c;background:#682c55}
+@media(max-width:360px){.party-seat-grid{gap:9px 6px}.party-seat{min-height:78px}.party-seat>span{width:36px;height:36px}}
