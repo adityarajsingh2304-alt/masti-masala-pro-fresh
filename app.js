@@ -156,6 +156,7 @@ back.addEventListener('click',()=>render(previous));document.getElementById('sea
  const form=document.getElementById('authForm');
  if(!gate||!form)return;
  const message=document.getElementById('authMessage');
+ function showAuthGate(show){gate.hidden=!show;gate.classList.toggle('auth-hidden',!show);gate.setAttribute('aria-hidden',String(!show));}
  const submit=document.getElementById('authSubmit');
  const loginTab=document.getElementById('loginTab');
  const signupTab=document.getElementById('signupTab');
@@ -175,9 +176,9 @@ back.addEventListener('click',()=>render(previous));document.getElementById('sea
  signupTab.addEventListener('click',()=>setMode('signup'));
  setMode('login');
  async function checkSession(){
-   if(!client){gate.hidden=false;message.textContent='Backend setup is pending. Add your Supabase project URL and anon key to enable accounts.';return;}
-   try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){gate.hidden=true;const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else gate.hidden=false;}
-   catch(e){gate.hidden=false;message.textContent=e.message||'Unable to check your session.';}
+   if(!client){showAuthGate(true);message.textContent='Backend setup is pending. Add your Supabase project URL and anon key to enable accounts.';return;}
+   try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){showAuthGate(false);const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else showAuthGate(true);}
+   catch(e){showAuthGate(true);message.textContent=e.message||'Unable to check your session.';}
  }
  form.addEventListener('submit',async e=>{
    e.preventDefault();if(!client){message.textContent='Supabase is not configured yet. The app owner must add the project URL and anon key.';return;}
@@ -186,14 +187,14 @@ back.addEventListener('click',()=>render(previous));document.getElementById('sea
    try{
      if(mode==='signup'){
        const {data,error}=await client.auth.signUp({email,password,options:{data:{account_type:'user',dob:document.getElementById('signupDob')?.value||'',gender:document.getElementById('signupGender')?.value||''}}});if(error)throw error;
-       if(data.session){gate.hidden=true;message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
+       if(data.session){showAuthGate(false);message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
      }else{
-       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;gate.hidden=true;const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
+       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;showAuthGate(false);const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
      }
    }catch(err){message.textContent=err.message||'Authentication failed. Please try again.';}
    finally{submit.disabled=false;}
  });
- if(client){client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||!session)gate.hidden=false;});}
+ if(client){client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')showAuthGate(true);});}
  checkSession();
  window.mastiSignOut=async()=>{if(client){const {error}=await client.auth.signOut();if(error)say(error.message);else say('You have signed out.');}};
 })();
