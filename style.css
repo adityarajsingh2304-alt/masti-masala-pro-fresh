@@ -435,3 +435,39 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .settings{padding:5px 13px;border-radius:16px}
 .setting{min-height:48px}
 @media(max-width:370px){.shortcut-grid{gap:12px 2px;padding:13px 4px}.shortcut .ico{width:40px;height:40px}.shortcut{font-size:9px}}
+
+
+/* Video-reference redesign: dark violet + gold luxury UI */
+:root{--bg:#090710;--card:#171322;--ink:#f7f1ff;--muted:#aaa0b8;--pink:#251a35;--line:#332744;--orange:#f0b84d;--gold:#f4cb69;--purple:#9c63f5;--blue:#6f8cff;--green:#5acb9b}
+body{background:#08060d;color:#f7f1ff}
+.phone-app{background:radial-gradient(ellipse at 50% -10%,#35204e 0,#110d1c 38%,#08060d 100%);color:#f7f1ff}
+.topbar{background:rgba(12,9,19,.97);border-bottom:1px solid #30233f;color:#f7f1ff}
+.topbar h1{color:#f7f1ff}.topbar button{color:#e9d9ff}
+.screen{color:#f7f1ff}
+.page-card,.stats,.shortcut-grid,.settings,.feed-placeholder,.level-benefits,.gem-history{background:linear-gradient(145deg,#1d1729,#120f1b);border:1px solid #382949;color:#f7f1ff;box-shadow:0 8px 24px #0005}
+.page-card p,.owner-muted,.stats span,.uid,.setting,.profile-section-title small{color:#b9aec7}
+.profile-head .avatar{border-color:#4c3863;box-shadow:0 2px 12px #000}
+.user-name,.profile-section-title b,.page-card h2,.page-card h3{color:#fff}
+.stats{background:#1a1424}.bean-banner{background:linear-gradient(110deg,#8d5b1d,#d49b3d);color:#fff1cf}
+.wallet-card.gems{background:linear-gradient(120deg,#684b9b,#a87ae7);color:white}
+.wallet-card.beans{background:linear-gradient(120deg,#263c70,#526fba);color:white}
+.wallet-card b,.wallet-card strong{color:#fff}
+.promo{background:linear-gradient(100deg,#4d351b,#a66d24);color:#ffe7b5}
+.shortcut{color:#f1e8fb}.shortcut .ico{box-shadow:0 3px 12px #0008}
+.settings{background:#171222}.setting{color:#f0e8fa;border-bottom-color:#30243d}
+.bottom-nav{background:rgba(16,12,24,.98);border-top:1px solid #382949}
+.bottom-nav button{color:#a99bb9}.bottom-nav button.active{color:#f4c96a}
+.feed-tabs{background:#171222;border:1px solid #382949;border-radius:14px;padding:7px}
+.feed-tabs button{background:transparent;color:#c7b9d6;border:0;border-radius:18px;padding:9px 12px}
+.feed-tabs button.active{background:linear-gradient(100deg,#8d5ce2,#c58aef);color:white}
+.list-row{background:#1a1424;border:1px solid #352644;border-radius:13px;color:#f7f1ff}
+.list-main b{color:#fff}.list-main small{color:#b9aec7}
+input,select,textarea{background:#100c18!important;color:#fff!important;border:1px solid #49365d!important;border-radius:10px!important}
+input::placeholder,textarea::placeholder{color:#887b98}
+button.pill-btn,.pill-btn,.auth-submit{background:linear-gradient(100deg,#8651d5,#b47be9);color:white;border:0;border-radius:20px}
+.game-tile{background:linear-gradient(145deg,#251b37,#171020);border:1px solid #4a3563;color:#f8eaff;border-radius:14px}
+.auth-gate{background:#08060d}.auth-card{background:#171222;border:1px solid #49345d;color:#fff}
+.auth-card label,.auth-foot,.auth-subtitle{color:#c2b4d1}
+.level-hero{background:linear-gradient(145deg,#211532,#090710);border:1px solid #63418c;color:#fff}
+.owner-tabs button{background:#20172d;color:#e9dcf6}.owner-tabs button.active{background:#9a65e5}
+.support{background:linear-gradient(145deg,#d4a247,#714314);border-color:#4a3218;color:#fff0c7}
