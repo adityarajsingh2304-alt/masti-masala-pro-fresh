@@ -499,3 +499,60 @@ input,select,textarea{background:#120d1c!important;color:#f8f3ff!important;borde
 .auth-gate{background:#090812!important}
 .auth-card{background:#1b1428!important;color:#fff!important;border:1px solid #57406d!important}
 .auth-card label,.auth-card p,.auth-card small{color:#d4c7e5!important}
+
+
+/* Reference-inspired dark violet/gold experience */
+:root{--bg:#080710;--card:#151222;--ink:#f8f4ff;--muted:#aaa1bd;--pink:#211a35;--line:#302744;--orange:#f2b64b;--gold:#eac45f;--purple:#8657ed;--blue:#6b9dff;--green:#55c99b}
+body{background:#07060d;color:#f8f4ff}
+.phone-app{background:radial-gradient(ellipse at 50% -12%,#38205d 0%,#151024 34%,#090811 72%);color:#f8f4ff}
+.topbar{background:rgba(12,10,20,.96);border-bottom:1px solid #2d2340;color:#fff}
+.topbar h1{color:#f7e7b4}.topbar button{color:#f4d88d}
+.screen{color:#f8f4ff}
+.page-card,.stats,.shortcut-grid,.settings,.feed-placeholder,.page-card .settings{background:#171324;color:#f8f4ff;border:1px solid #302744;box-shadow:0 10px 28px #0005}
+.page-card p,.owner-muted,.stats span,.uid,.profile-section-title small{color:#aaa1bd}
+.profile-head .avatar{border-color:#3b2b54;box-shadow:0 2px 14px #0008}
+.user-name,.setting,.profile-section-title b,.page-card h2,.page-card h3{color:#fff}
+.tag{background:#5c43a2}.tag.green{background:#176c58}.tag.purple{background:#6243a5}
+.bean-banner{background:linear-gradient(110deg,#68421b,#a16b29);color:#ffe9b0}
+.wallet-card.gems{background:linear-gradient(125deg,#5b421b,#9a702b);color:#fff1c8}
+.wallet-card.beans{background:linear-gradient(125deg,#252b52,#414a88);color:#e4e8ff}
+.promo{background:linear-gradient(110deg,#513719,#8b5c24);color:#ffe8b3}
+.shortcut-grid{background:#171324}
+.shortcut{color:#f5efff}
+.settings{background:#171324}
+.setting{border-bottom-color:#302744}
+.bottom-nav{background:#100d19;border-top:1px solid #302744}
+.bottom-nav button{color:#8d849e}.bottom-nav button.active{color:#f2c65e}
+.pill-btn,.auth-submit{background:linear-gradient(100deg,#7544d8,#c04fa7);color:#fff;border:1px solid #9e6be9;box-shadow:0 5px 16px #713acb44}
+input,select,textarea{background:#100d19!important;color:#fff!important;border:1px solid #46365d!important}
+.auth-gate{background:#090711}.auth-card{background:#171324;color:#fff;border:1px solid #49345f}
+.feed-tabs{background:#151122}
+.feed-tabs button{color:#b8aec9}.feed-tabs button.active{color:#f6d77f;border-bottom:2px solid #e9bd55}
+.list-row,.game-tile,.gem-history-row{background:#1b1729;color:#fff;border:1px solid #35294b}
+.support{border-color:#3b2b54}
+.discover-head{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 15px}
+.discover-head small,.discover-section small{letter-spacing:2px;color:#b79bdc;font-size:9px;font-weight:800}
+.discover-head h2{font-size:27px;margin:4px 0;color:#fff}
+.discover-search{width:42px;height:42px;border-radius:50%;border:1px solid #49345f;background:#211832;color:#f8d982;font-size:25px}
+.discover-categories{display:flex;gap:9px;overflow:auto;padding:3px 0 15px;scrollbar-width:none}
+.discover-categories button{white-space:nowrap;border:1px solid #392b50;border-radius:22px;padding:9px 15px;background:#171324;color:#c7badb}
+.discover-categories button.selected,.discover-categories button.active{background:linear-gradient(100deg,#7141c6,#a347a7);color:white;border-color:#a56ee4}
+.discover-banner{min-height:160px;border-radius:20px;padding:20px;background:linear-gradient(115deg,#3b1f68,#7a347f 62%,#b05b72);display:flex;justify-content:space-between;overflow:hidden;position:relative;margin-bottom:22px}
+.discover-banner span{font-size:9px;letter-spacing:2px;color:#f8d987;font-weight:800}
+.discover-banner h2{font-size:25px;line-height:1.08;margin:9px 0;color:#fff}
+.discover-banner p{font-size:12px;color:#eadcf5;margin:0 0 13px}
+.discover-banner button{border:0;border-radius:18px;padding:9px 13px;background:#f2c766;color:#332044;font-weight:800}
+.banner-orbit{font-size:88px;color:#f9d77d;opacity:.8;align-self:center;text-shadow:0 0 30px #ffd66d}
+.discover-section{margin:18px 0 22px}
+.discover-section .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.discover-section .section-head h2{margin:4px 0;font-size:20px;color:#fff}
+.text-link{border:0;background:none;color:#eac45f;font-size:12px}
+.creator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.creator-grid .live-discovery-row{min-height:118px;border-radius:15px;padding:12px;display:flex;flex-wrap:wrap;align-content:space-between;gap:7px;background:linear-gradient(145deg,#261b3d,#171324)}
+.creator-grid .live-discovery-row .list-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#4d2d77}
+.creator-grid .live-discovery-row .list-main{min-width:0;flex:1}
+.creator-grid .live-discovery-row .list-main b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.creator-grid .live-discovery-row .list-main small{color:#b9a9d0}
+.creator-grid .live-discovery-row .pill-btn{width:100%;padding:7px}
+#homePartyRooms .list-row{border-radius:13px;margin-bottom:8px}
+@media(max-width:380px){.discover-banner h2{font-size:22px}.creator-grid{gap:7px}}
