@@ -239,3 +239,12 @@ body{background:#080808;color:#f5ead0}
 .live-discovery-row{border:1px solid rgba(213,166,59,.28);border-radius:14px;padding:12px;margin:10px 0}
 #viewerLiveVideo,#viewerPrivateRemoteVideo{width:100%;height:100%;object-fit:cover;background:#000;border-radius:18px}
 #viewerPrivateCallPanel[hidden]{display:none!important}
+
+/* Matched private-call framing for host and caller */
+.private-call-video{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.private-call-video video,#viewerPrivateRemoteVideo{
+ display:block;width:100%;aspect-ratio:3/4;height:auto;min-height:0;
+ object-fit:cover;object-position:50% 42%;background:#080706;border-radius:12px
+}
+#privateLocalVideo{transform:scaleX(-1)}
+#privateRemoteVideo,#viewerPrivateRemoteVideo{transform:none}
