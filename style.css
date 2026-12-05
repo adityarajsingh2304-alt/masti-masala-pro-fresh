@@ -72,3 +72,14 @@ body{background:#080808;color:#f5ead0}
 .owner-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.owner-stats>div{padding:13px;border:1px solid #554321;border-radius:12px;background:#211a10}.owner-stats small{display:block;color:#bba77e;font-size:11px}.owner-stats b{display:block;color:#f4d27a;font-size:22px;margin-top:5px}
 .owner-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:18px 0;border-bottom:1px solid #554321;padding-bottom:10px}.owner-tabs button{background:#211a10;border:1px solid #554321;color:#ead8b3;border-radius:9px;padding:10px 3px;font-size:11px}.owner-tabs button.active{background:linear-gradient(145deg,#f5d47a,#b87818);color:#241707;border-color:#d5aa4f;font-weight:700}
 .admin-panel [data-admin-section] h3{color:#f2d17a;margin:12px 0}.owner-muted{font-size:11px;line-height:1.5;color:#b5a487}.owner-metric{display:flex;justify-content:space-between;align-items:center;padding:13px;margin:9px 0;border:1px solid #554321;border-radius:10px;background:#211a10;gap:12px}.owner-metric span{font-size:12px;color:#e9d9b7}.owner-metric b{color:#f2d17a}.owner-user{display:flex;flex-direction:column;gap:5px;padding:12px;margin:8px 0;border:1px solid #554321;border-radius:10px;background:#211a10}.owner-user b{font-size:13px;color:#f2d17a}.owner-user small{font-size:11px;color:#d6c6a7;overflow-wrap:anywhere}
+
+/* Host management controls */
+.owner-warning{padding:10px;border:1px solid #9b6c23;border-radius:9px;background:#33220e;color:#f3d38a;font-size:12px;line-height:1.45}
+.owner-id-confirm{display:flex!important;align-items:flex-start;gap:8px;padding:10px;border:1px solid #72572c;border-radius:9px;background:#211a10;margin:12px 0!important;line-height:1.4}
+.owner-id-confirm input{width:18px;height:18px;accent-color:#d9ad51;flex:0 0 auto;margin-top:1px}
+.owner-danger{background:#4a2118!important;color:#ffe1d8!important;border:1px solid #9c4936!important}
+.owner-rate-editor{margin-top:14px;padding:12px;border:1px solid #72572c;border-radius:10px;background:#17120c}
+.owner-rate-editor label{display:block;font-size:12px;color:#e9d9b7}
+.owner-rate-editor input{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;border:1px solid #72572c;border-radius:8px;background:#0d0b08;color:#f7e6c3;font-size:16px}
+.owner-rate-editor button{width:100%;margin:5px 0}
+.owner-rate-editor small{display:block;color:#c4b28e;font-size:11px;margin-top:7px}
