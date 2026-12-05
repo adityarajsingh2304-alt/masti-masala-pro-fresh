@@ -110,3 +110,18 @@ body{background:#080808;color:#f5ead0}
 .gem-history-status.failed{border-color:#8b4937;color:#e6a08c}
 .gem-history-status.refunded{border-color:#6d5c85;color:#c4a8e8}
 .gem-history-status.created{border-color:#8a6b30;color:#e8c77b}
+
+/* LiveKit host studio */
+.host-live-stage{position:relative;min-height:230px;aspect-ratio:16/9;background:#090807;border:1px solid #755a27;border-radius:18px;overflow:hidden;margin:16px 0}
+.host-live-stage video{width:100%;height:100%;object-fit:cover;display:block}
+#hostLiveOverlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#cbb77f;font-size:13px;background:linear-gradient(135deg,#1a150d,#090807)}
+.host-live-actions{display:flex;gap:10px;flex-wrap:wrap}
+.host-live-actions button{flex:1}
+.incoming-call-panel{margin:18px 0;padding:14px;border:1px solid #755a27;border-radius:14px;background:#171109}
+.incoming-call-panel h3{margin:0 0 12px;color:#f0d184}
+.incoming-call-row{padding:12px 0;border-top:1px solid #493719;display:flex;flex-direction:column;gap:8px}
+.incoming-call-row small{color:#b7a681}
+.incoming-call-row>div{display:flex;gap:8px}
+.private-call-video{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.private-call-video video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#080706;border-radius:12px}
+#privateCallStatus{font-size:12px;color:#cbb77f}
