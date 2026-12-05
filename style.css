@@ -206,3 +206,27 @@ body{background:#080808;color:#f5ead0}
  transform:scaleX(-1)!important;
  background:#000!important;
 }
+
+/* Natural 3:4 selfie framing to show head through waist */
+.host-live-stage{
+ width:min(100%,390px)!important;
+ aspect-ratio:3/4!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:min(72svh,760px)!important;
+ overflow:hidden!important;
+ background:#000!important;
+}
+.host-live-stage video#hostLiveVideo{
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center 42%!important;
+ transform:scaleX(-1)!important;
+ background:#000!important;
+}
