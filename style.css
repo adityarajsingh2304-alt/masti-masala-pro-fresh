@@ -405,3 +405,33 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(prefers-reduced-motion:no-preference){.page-card,.wallet-card,.promo,.feed-placeholder{animation:softRise .35s ease both}@keyframes softRise{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
 
 #installAppBtn:not([hidden]){display:inline-grid;place-items:center;background:linear-gradient(135deg,#f6d477,#bd8430);color:#241607;font-size:22px;font-weight:900;border-radius:12px;width:36px;height:36px}
+
+/* Reference-inspired profile dashboard */
+.profile-section-title{display:flex;align-items:baseline;justify-content:space-between;margin:18px 4px 9px;color:#f5d783}
+.profile-section-title b{font:700 16px Georgia,serif}
+.profile-section-title small{font-size:10px;color:#a99bac}
+.profile-head{display:flex;align-items:center;gap:12px;padding:14px 5px 17px}
+.profile-ident{min-width:0;flex:1}
+.profile-ident .user-name{font:700 20px Georgia,serif;overflow-wrap:anywhere}
+.profile-head .edit{border:1px solid #98733d;border-radius:18px;padding:7px 13px;background:#211827;color:#f4d27a}
+.stats{display:grid;grid-template-columns:1fr 1fr;padding:13px 10px;margin:4px 0 10px}
+.stats>div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.stats>div+div{border-left:1px solid #ffffff18}
+.stats strong{font-size:19px;color:#ffe1a0}
+.stats span{font-size:11px;color:#ad9fb3}
+.bean-banner{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:16px}
+.bean-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.bean-copy b{font-size:12px}.bean-copy strong{font-size:11px;opacity:.9}
+.bean-banner .exchange{white-space:nowrap}
+.wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.wallet-card{min-width:0;min-height:92px;border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.wallet-card strong{font-size:20px;display:block;margin-top:8px}
+.promo{border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px}
+.promo>div{flex:1;min-width:0}.promo small{display:block;margin-top:3px}
+.shortcut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 5px;padding:16px 8px}
+.shortcut{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center;background:transparent;border:0}
+.shortcut .ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,#32223b,#17111e);border:1px solid #70543c}
+.shortcut{font-size:10px;color:#eee1d6}
+.settings{padding:5px 13px;border-radius:16px}
+.setting{min-height:48px}
+@media(max-width:370px){.shortcut-grid{gap:12px 2px;padding:13px 4px}.shortcut .ico{width:40px;height:40px}.shortcut{font-size:9px}}
