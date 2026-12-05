@@ -83,3 +83,17 @@ body{background:#080808;color:#f5ead0}
 .owner-rate-editor input{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;border:1px solid #72572c;border-radius:8px;background:#0d0b08;color:#f7e6c3;font-size:16px}
 .owner-rate-editor button{width:100%;margin:5px 0}
 .owner-rate-editor small{display:block;color:#c4b28e;font-size:11px;margin-top:7px}
+
+/* Level-up screen */
+.level-page{padding:16px;background:linear-gradient(180deg,#17130d,#100e0b)}
+.level-hero{text-align:center;padding:18px 10px 20px;border:1px solid #72572d;border-radius:16px;background:radial-gradient(circle at 50% 0,#493318,#21190f 60%,#17130d)}
+.level-emblem{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:38px;color:#2b1b08;background:linear-gradient(145deg,#ffedaa,#b67a24);box-shadow:0 0 25px #c8953d55;border:4px solid #76551e}
+.level-kicker{font-size:10px;letter-spacing:2px;color:#d8b968;font-weight:800}
+.level-hero h2{margin:6px 0 14px;color:#f5dfaa}
+.level-badge-wrap{display:flex;justify-content:center;align-items:center;gap:14px;text-align:left}
+.level-badge{width:76px;height:82px;clip-path:polygon(50% 0,92% 18%,84% 72%,50% 100%,16% 72%,8% 18%);background:linear-gradient(145deg,#ffe7a0,#a96d1b);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#291906;text-shadow:none}
+.level-badge span{font-size:12px}.level-badge b{font-size:10px;letter-spacing:2px}.level-badge strong{font-size:27px;line-height:1}
+.level-numbers{display:flex;flex-direction:column;gap:4px}.level-numbers small{font-size:9px;letter-spacing:1px;color:#c7ad76}.level-numbers strong{font-size:22px;color:#f5d77f}.level-numbers span{font-size:12px;color:#cbbd9f}
+.level-progress-head,.level-progress-foot{display:flex;justify-content:space-between;gap:10px;margin-top:17px;font-size:12px;color:#e8d8b5}.level-progress-head strong{color:#f3ce6e}.level-progress-track{height:11px;border-radius:20px;background:#090806;border:1px solid #6a5128;overflow:hidden;margin-top:8px}.level-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#a66b1d,#ffe28a);box-shadow:0 0 12px #d6a84988}.level-progress-foot{margin-top:7px;font-size:10px;color:#b9a77e}
+.level-benefits{margin:18px 0}.level-benefits h3,.level-thresholds h3{font-size:15px;color:#f0d184;margin:0 0 10px}.level-benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level-benefit-grid>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid #4d3b20;border-radius:11px;background:#211a10}.level-benefit-grid span{font-size:20px;color:#eac66d}.level-benefit-grid b{font-size:11px;color:#f2e1bd}.level-benefit-grid small{font-size:10px;color:#b7a681}
+.level-thresholds{margin:16px 0}.level-milestone{display:flex;align-items:center;gap:10px;padding:10px 3px;border-bottom:1px solid #382d1c}.milestone-icon{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#302514;color:#d8b968;font-size:13px}.level-milestone.completed .milestone-icon{background:#d4aa4f;color:#241707}.level-milestone div{flex:1;display:flex;flex-direction:column;gap:3px}.level-milestone b{font-size:12px;color:#f0dfbd}.level-milestone small{font-size:10px;color:#b7a681}.level-milestone>strong{font-size:10px;color:#b9a77e}.level-milestone.completed>strong{color:#e6c46e}
