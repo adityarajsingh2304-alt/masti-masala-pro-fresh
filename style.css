@@ -248,3 +248,33 @@ body{background:#080808;color:#f5ead0}
 }
 #privateLocalVideo{transform:scaleX(-1)}
 #privateRemoteVideo,#viewerPrivateRemoteVideo{transform:none}
+
+/* Masti Masala Pro final luxury finish */
+:root{--bg:#09070d;--card:#17121c;--ink:#fff8e8;--muted:#b8aab9;--pink:#281324;--line:#39283a;--orange:#e6a04d;--gold:#e8c05b;--purple:#9b65c9;--blue:#648eb5;--green:#59b88a}
+body{background:#050408;color:var(--ink)}
+.phone-app{background:radial-gradient(ellipse at 50% -15%,#39203b 0%,#120d17 43%,#08070b 78%);color:var(--ink)}
+.topbar{background:rgba(10,8,14,.96);border-bottom:1px solid rgba(232,192,91,.22);color:var(--ink)}
+.topbar h1{color:#f3d477;font-family:Georgia,serif;font-size:19px;letter-spacing:.2px}
+.topbar button{color:#e8c05b}
+.brand-mark{width:35px;height:35px;object-fit:contain;flex:0 0 auto}
+.screen{color:var(--ink)}
+.page-card,.stats,.auth-card,.shortcut,.setting,.list-row,.game-tile,.owner-user,.admin-application,.gem-history-row{background:linear-gradient(145deg,#1d1622,#100d14)!important;color:var(--ink)!important;border:1px solid rgba(232,192,91,.18);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.page-card p,.owner-muted,.list-main small,.stats span,.uid,.auth-subtitle,.auth-foot{color:#b8aab9}
+.bottom-nav{background:rgba(9,7,13,.98);border-top:1px solid rgba(232,192,91,.28)}
+.bottom-nav button{color:#a99cac}
+.bottom-nav button.active,.bottom-nav button.active small{color:#f0ce70}
+.shortcut,.setting{color:#fff4df}
+.shortcut .ico,.sicon{color:#e8c05b}
+.wallet-card.gems,.wallet-card.beans,.bean-banner,.promo{background:linear-gradient(120deg,#4a2b3d,#251522)!important;color:#ffe6a0}
+.wallet-card b,.wallet-card strong,.bean-copy b,.bean-copy strong,.promo b,.promo small{color:#ffe9b5}
+.tag{background:#8e3f79}.tag.green{background:#277e63}.tag.purple{background:#6944a1}
+.avatar{border-color:#e8c05b;box-shadow:0 0 0 3px rgba(232,192,91,.15)}
+.auth-gate{background:rgba(5,4,8,.96)}
+.auth-card{border-color:rgba(232,192,91,.42)}
+.auth-logo-image{display:block;width:82px;height:82px;object-fit:contain;margin:0 auto 12px}
+.auth-card h2{color:#f3d477}
+.auth-submit,.pill-btn,.exchange{background:linear-gradient(110deg,#f4d77c,#b77b27)!important;color:#1b1010!important;border:0}
+input,select,textarea{background:#100d14!important;color:#fff4df!important;border:1px solid #59434e!important}
+input::placeholder,textarea::placeholder{color:#a999a8}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f1cf73;outline-offset:2px}
+@media(max-width:380px){.topbar h1{font-size:16px}.brand-mark{width:30px;height:30px}}
