@@ -1005,3 +1005,37 @@ hr{border:0;border-top:1px solid #392b47}
 .bottom-nav button.active{color:#f4d17b}
 .topbar{background:#0e0913!important;border-bottom:1px solid #302538!important}
 .topbar h1{font-family:Georgia,serif;color:#fff0d2}
+
+
+/* Full-screen vertical live room reconstructed from reference video */
+.video-reference-live{position:relative;min-height:calc(100dvh - 148px);height:calc(100dvh - 148px);margin:-10px -10px 0;overflow:hidden;background:#07070c;color:#fff;font-family:Arial,sans-serif}
+.video-reference-stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#183b58,#080d19 62%,#05050a)}
+.video-reference-stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05050a}
+.video-live-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050611a8 0%,transparent 22%,transparent 57%,#05040bcc 100%)}
+.video-live-top{position:absolute;top:12px;left:10px;right:10px;display:flex;align-items:center;gap:8px;z-index:2}
+.video-live-top button{border:0;color:#fff;background:#10132299}
+.video-live-back,.video-live-close{width:34px;height:34px;border-radius:50%;font-size:24px}
+.video-live-host-avatar{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:2px solid #f1cb73;border-radius:50%;background:#49315c;overflow:hidden;color:#f7d781}
+.video-live-host-avatar img{width:100%;height:100%;object-fit:cover}
+.video-live-host-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px;text-shadow:0 1px 4px #000}
+.video-live-host-copy b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.video-live-host-copy small{font-size:9px;color:#e2d8e8}
+.video-live-viewers{padding:7px 9px;border-radius:18px;background:#171322aa;font-size:10px;color:#ffcf7a}
+.video-live-rank{position:absolute;top:62px;left:12px;display:flex;gap:7px;z-index:2}
+.video-live-rank span{padding:6px 9px;border-radius:15px;background:#171322b8;color:#f7e5bc;font-size:9px}
+.video-live-safety{position:absolute;left:12px;bottom:160px;max-width:74%;padding:8px 10px;border-radius:10px;background:#171a36c9;color:#f4df9a;font-size:9px;line-height:1.35}
+.video-live-comments{position:absolute;left:12px;right:82px;bottom:72px;display:flex;flex-direction:column;gap:6px;max-height:135px;overflow:hidden;z-index:2}
+.video-live-comment{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:6px 9px;border:1px solid #ffffff1b;border-radius:14px;background:#18152ab8;font-size:10px}
+.video-live-comment b{color:#f4d27b;white-space:nowrap}.video-live-comment span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.video-live-side-actions{position:absolute;right:10px;bottom:78px;display:flex;flex-direction:column;gap:13px;z-index:3}
+.video-live-side-actions button{display:flex;align-items:center;flex-direction:column;gap:3px;width:48px;height:48px;border:1px solid #ffffff2a;border-radius:50%;background:#19152a9c;color:#fff;font-size:21px}
+.video-live-side-actions small{font-size:8px;color:#fff}
+.video-live-bottom{position:absolute;left:10px;right:10px;bottom:12px;display:flex;align-items:center;gap:7px;z-index:4}
+.video-live-chat-open{flex:1;min-width:0;height:38px;padding:0 12px;border:1px solid #ffffff32;border-radius:22px;background:#171322a8;color:#fff;text-align:left;font-size:11px}
+.video-live-price{color:#ffe3a0;font-size:9px;white-space:nowrap}
+.video-live-gift-button{width:38px;height:38px;border:0;border-radius:50%;background:linear-gradient(135deg,#8e4bd1,#e24caa);color:#fff;font-size:18px}
+.video-live-call-button{height:38px;padding:0 13px;border:0;border-radius:22px;background:linear-gradient(100deg,#bd43e8,#f044a7);color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
+.video-live-status{position:absolute;left:12px;right:12px;bottom:56px;z-index:3;margin:0;color:#f3e5ca;font-size:9px;text-shadow:0 1px 3px #000}
+.video-private-call{position:absolute;inset:18% 8px 18%;z-index:8;background:#15101fef;border:1px solid #b08b54}
+.video-private-call .private-call-video{height:70%}
+@media(max-width:380px){.video-live-bottom{gap:5px}.video-live-chat-open{padding:0 8px;font-size:10px}.video-live-price{font-size:8px}.video-live-call-button{padding:0 9px;font-size:9px}.video-live-side-actions button{width:43px;height:43px}}
