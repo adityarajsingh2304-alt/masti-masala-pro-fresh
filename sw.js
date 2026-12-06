@@ -1,5 +1,5 @@
-const CACHE='masti-masala-shell-v90';
-const SHELL=['./','./index.html','./style.css?v90','./app.js?v90','./supabase-config.js','./brand-logo.svg','./manifest.webmanifest'];
+const CACHE='masti-masala-shell-v91';
+const SHELL=['./','./index.html','./style.css?v91','./app.js?v91','./supabase-config.js','./brand-logo.svg','./manifest.webmanifest'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).catch(()=>{}));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('masti-masala-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{
