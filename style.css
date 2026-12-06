@@ -1387,3 +1387,5 @@ button:disabled{opacity:.55}
 .party-room-hostline>button{border:1px solid rgba(235,202,137,.35);border-radius:999px;padding:8px 14px;background:#25182d;color:#f8df9d}
 
 .party-room-giftbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px}.party-room-giftbar button{min-width:58px;border:1px solid rgba(212,175,55,.3);border-radius:14px;background:#211a0b;color:#f7d77b;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:22px}.party-room-giftbar button small{font-size:10px;color:#f7d77b}.party-room-giftbar button:disabled{opacity:.5}.party-room-giftbar button:active{transform:scale(.96)}
+
+#feedbackCategory{width:100%;padding:12px;margin:8px 0 14px;border-radius:12px;border:1px solid rgba(212,175,55,.28);background:#17130b;color:#f8e7b0}#submitFeedbackButton{margin-top:12px}[data-block-user],[data-unblock-user]{white-space:nowrap}
