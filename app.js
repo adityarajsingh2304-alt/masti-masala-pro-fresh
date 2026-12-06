@@ -267,9 +267,13 @@ async function loadMyBag(){
  const node=document.getElementById('myBagContent');if(!node)return;
  try{
   const c=window.mastiSupabase,u=await getCurrentUser();
-  const {data:events,error}=await c.from('live_gift_events').select('id,gift_id,gems_spent,created_at').eq('host_user_id',u.id).order('created_at',{ascending:false}).limit(50);
-  if(error)throw error;
-  if(!events?.length){node.innerHTML='<div class="reference-bag-empty"><span>🎁</span><b>No received gifts yet</b><small>Gifts sent by viewers during your Live sessions will appear here.</small></div>';return;}
+  const [{data:liveEvents,error:liveError},{data:partyEvents,error:partyError}]=await Promise.all([
+   c.from('live_gift_events').select('id,gift_id,gems_spent,created_at').eq('host_user_id',u.id).order('created_at',{ascending:false}).limit(50),
+   c.from('party_room_gift_events').select('id,gift_id,gems_spent,created_at').eq('creator_user_id',u.id).order('created_at',{ascending:false}).limit(50)
+  ]);
+  if(liveError)throw liveError;if(partyError)throw partyError;
+  const events=[...(liveEvents||[]).map(x=>({...x,source:'Live'})),...(partyEvents||[]).map(x=>({...x,source:'Party Room'}))].sort((x,y)=>new Date(y.created_at)-new Date(x.created_at)).slice(0,50);
+  if(!events.length){node.innerHTML='<div class="reference-bag-empty"><span>🎁</span><b>No received gifts yet</b><small>Gifts sent during your public Live sessions and Party Rooms will appear here.</small></div>';return;}
   const ids=[...new Set(events.map(x=>x.gift_id))];
   const {data:gifts,error:giftError}=await c.from('gift_catalog').select('id,name,emoji').in('id',ids);
   if(giftError)throw giftError;
