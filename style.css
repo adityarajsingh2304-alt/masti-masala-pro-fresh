@@ -1163,3 +1163,79 @@ hr{border:0;border-top:1px solid #392b47}
 
 /* Dedicated host live screen with active viewer list and chat */
 .host-live-page{padding:10px 0 24px}.host-live-stage-full{position:relative;min-height:68vh;overflow:hidden;border:1px solid #4a3654;border-radius:22px;background:#100b16}.host-live-stage-full>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;background:#09070c}.host-live-topline{position:absolute;z-index:3;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 5px #000}.host-live-topline #hostLiveViewerCount{margin-left:auto;font-size:12px}.host-live-topline button{border:0;border-radius:20px;padding:8px 13px;background:#8d2635;color:white;font-weight:700}.live-pill{padding:6px 10px;border-radius:18px;background:#d9274f;color:white;font-size:11px;font-weight:800}.host-live-hostlabel{position:absolute;z-index:2;top:56px;left:14px;display:flex;flex-direction:column;color:#fff;text-shadow:0 1px 5px #000}.host-live-hostlabel small{font-size:11px;opacity:.85}.host-live-chat-list{position:absolute;z-index:2;left:12px;right:12px;bottom:74px;max-height:35%;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:10px 8px;background:linear-gradient(transparent,#08060bb8);border-radius:12px}.live-chat-line{display:flex;align-items:flex-start;gap:7px;max-width:100%;color:#fff;font-size:12px;line-height:1.35;text-shadow:0 1px 3px #000}.live-chat-line b{color:#ffdb83;white-space:nowrap}.live-chat-line span{overflow-wrap:anywhere}.live-chat-line.ai b{color:#9de7ff}.host-live-bottom{position:absolute;z-index:3;left:8px;right:8px;bottom:9px;display:flex;align-items:center;gap:5px}.host-live-bottom button{border:0;border-radius:20px;padding:9px 10px;background:#2b1d34;color:#f8d87e;font-size:11px;white-space:nowrap}.host-live-bottom input{min-width:0;flex:1;height:36px;border:1px solid #8a6d55;border-radius:20px;padding:0 10px;background:#180f20;color:white;font-size:11px}.host-live-bottom #hostLiveChatSend{background:linear-gradient(110deg,#f6d77c,#c99138);color:#1b1112;font-weight:800}.host-live-viewers-panel,.host-live-page>.incoming-call-panel{margin-top:12px;padding:14px;border:1px solid #43334d;border-radius:18px;background:#17111f;color:#f7e9cc}.host-live-viewers-panel h3{margin:0 0 10px;color:#ffedc9;font-family:Georgia,serif}.host-viewer-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #ffffff12}.host-viewer-row b{color:#fff0d2;font-size:13px}.host-viewer-row small{margin-left:auto;color:#a99bb8;font-size:10px}.video-live-chat-compose{position:absolute;z-index:5;left:12px;right:12px;bottom:62px;display:flex;gap:6px}.video-live-chat-compose input{min-width:0;flex:1;height:36px;border:1px solid #ffffff55;border-radius:20px;padding:0 12px;background:#130e1bbd;color:white}.video-live-chat-compose button{border:0;border-radius:20px;padding:0 15px;background:linear-gradient(110deg,#f6d77c,#c99138);color:#1b1112;font-weight:800}.video-live-comments{bottom:110px}@media(max-width:380px){.host-live-bottom{gap:4px}.host-live-bottom button{padding:8px 7px;font-size:10px}.host-live-stage-full{min-height:64vh}}
+
+
+/* v92 — unified premium black & gold design system */
+:root{
+ --bg:#08070b;--card:#15111a;--card-2:#1d1722;--ink:#fff4dc;--muted:#b7a9bd;
+ --line:#3b2e40;--gold:#e9c46a;--gold-bright:#ffe39a;--gold-deep:#a9782d;
+ --purple:#a46ae4;--pink:#f5eaf3;--blue:#82b8ef;--green:#72c889;
+ color-scheme:dark;
+}
+html,body{background:#07060a!important;color:var(--ink)!important}
+body{font-family:Inter,Arial,Helvetica,sans-serif}
+.phone-app{background:radial-gradient(ellipse at 50% -15%,#24182b 0%,#0c0a10 48%,#07060a 100%)!important;color:var(--ink)!important}
+.screen{color:var(--ink)}
+.topbar{background:rgba(12,9,15,.97)!important;border-bottom:1px solid #3b2e40!important;color:var(--ink)!important;backdrop-filter:blur(16px)}
+.topbar h1,.topbar button{color:var(--gold-bright)!important}
+.topbar .brand-mark{filter:drop-shadow(0 0 8px #d9ad5544)}
+.bottom-nav{background:rgba(12,9,15,.98)!important;border-top:1px solid #3b2e40!important;backdrop-filter:blur(16px)}
+.bottom-nav button{color:#a99aaf!important}
+.bottom-nav button.active{color:var(--gold-bright)!important}
+.bottom-nav button.active span{filter:drop-shadow(0 0 7px #e9c46a88)}
+button,input,select,textarea{font:inherit}
+input,select,textarea{background:#100d15!important;color:var(--ink)!important;border-color:#514052!important}
+input::placeholder,textarea::placeholder{color:#918397!important}
+button{ -webkit-tap-highlight-color:transparent}
+.page-card,.card,.panel,.settings-card,.list-row,.game-tile,.reference-creator-card,
+.search-person-row,.call-history-row,.gem-history-row,.host-live-viewers-panel,
+.incoming-call-panel,.video-messages-empty{
+ background:linear-gradient(145deg,#1b1521,#100d15)!important;
+ color:var(--ink)!important;border:1px solid #3c3043!important;
+ box-shadow:0 8px 22px #0003;
+}
+h1,h2,h3,h4,b,strong{color:inherit}
+p,.muted,small{color:var(--muted)}
+a{color:var(--gold-bright)}
+.pill-btn,.auth-submit,.primary-btn,.action-btn,.search-message-btn,.search-follow-btn{
+ background:linear-gradient(110deg,#ffe39a,#d3a34d)!important;color:#21170b!important;
+ border:1px solid #f4d17d!important;font-weight:800!important;
+}
+button:disabled{opacity:.55}
+.auth-gate{background:radial-gradient(ellipse at top,#2b1b31,#08070b 68%)!important}
+.auth-card{background:linear-gradient(155deg,#211829,#100d15)!important;border:1px solid #5c4932!important;color:var(--ink)!important;box-shadow:0 18px 55px #0008}
+.auth-kicker,.auth-card h2{color:var(--gold-bright)!important}
+.auth-tabs button.selected{background:linear-gradient(110deg,#ffe39a,#d3a34d)!important;color:#21170b!important}
+.toast{background:#211829!important;border:1px solid #8c6b39!important;color:#fff1cf!important}
+.reference-home-head,.home-filter-panel,.home-live-strip,.home-creator-heading{color:var(--ink)!important}
+.ref-tab,.home-chip{background:#17111d!important;border:1px solid #49394d!important;color:#d9c9df!important}
+.ref-tab.active,.home-chip.selected{background:linear-gradient(110deg,#ffe39a,#d3a34d)!important;color:#21170b!important;border-color:#f4d17d!important}
+.reference-creator-card{overflow:hidden;border-radius:16px!important}
+.reference-creator-meta,.reference-creator-meta b{color:var(--ink)!important}
+.video-me-page,.video-messages-page{background:#08070b!important;color:var(--ink)!important}
+.video-me-hero,.video-me-stats,.video-me-services,.video-me-menu,
+.video-me-beans,.video-me-monthly,.video-me-activity button,
+.video-messages-page .video-messages-empty{
+ background:linear-gradient(145deg,#1d1722,#100d15)!important;border-color:#49394b!important
+}
+.video-me-heading>b,.video-me-services-heading b,.video-messages-heading>b,
+.video-me-user>.user-name,.video-me-bean-copy b,.video-me-monthly b{color:var(--gold-bright)!important}
+.video-me-stats strong,.video-me-wallet strong,.video-me-beans>strong{color:var(--gold-bright)!important}
+.video-me-wallet.gems{background:linear-gradient(120deg,#4c3517,#a8782c)!important}
+.video-me-wallet.beans{background:linear-gradient(120deg,#2b2034,#58402a)!important}
+.video-me-services>button{background:#100d15!important;border-color:#46374a!important}
+.video-me-services .service-icon{background:#2b211d!important;border-color:#72552e!important;color:var(--gold-bright)!important}
+.video-me-menu>button>span{color:var(--gold)!important}
+.video-messages-tabs button.selected{color:var(--gold-bright)!important}
+.video-messages-tabs button.selected:after{background:linear-gradient(90deg,#ffe39a,#b98a3d)!important}
+.video-live-gift-button,.video-live-call-button{background:linear-gradient(110deg,#ffe39a,#c48b35)!important;color:#201509!important}
+.video-live-price{color:var(--gold-bright)!important}
+.host-live-topline button,.live-pill{background:linear-gradient(110deg,#ffe39a,#c48b35)!important;color:#21170b!important}
+.host-live-bottom button{background:#241b29!important;border:1px solid #66502f!important;color:var(--gold-bright)!important}
+.host-live-bottom #hostLiveChatSend,.video-live-chat-compose button{background:linear-gradient(110deg,#ffe39a,#c48b35)!important;color:#21170b!important}
+.host-live-viewers-panel,.host-live-page>.incoming-call-panel{border-color:#59462d!important}
+.gem-package,.gem-package-card,.vip-card,.membership-card,.level-card{border-color:#6b532e!important}
+@media(prefers-reduced-motion:no-preference){
+ .pill-btn,.auth-submit,.bottom-nav button,.video-me-services>button{transition:transform .16s ease,filter .16s ease}
+ .pill-btn:active,.auth-submit:active,.video-me-services>button:active{transform:scale(.97)}
+}
