@@ -1150,3 +1150,13 @@ hr{border:0;border-top:1px solid #392b47}
 .video-messages-empty>span{font-size:28px;color:#f4d27a}
 .video-messages-empty>b{font-size:14px;color:#f4e9d5}
 .video-messages-empty>small{max-width:260px;color:#aaa0b8;font-size:11px;line-height:1.5}
+
+
+/* Creator discovery refinements: real profile language filters */
+.profile-field-help{display:block;margin:-5px 0 12px;color:#a99bb8;font-size:11px;line-height:1.45}
+.home-filter-row [data-home-language].selected{border-color:#f0ce78;background:linear-gradient(110deg,#f4d47b,#d7a34a);color:#1b1117;box-shadow:0 3px 10px #0004}
+.reference-creator-photo{height:clamp(190px,66vw,285px)}
+.reference-creator-card{border-radius:13px;background:linear-gradient(155deg,#21152a,#100c17)}
+.reference-creator-photo>img{object-position:center 25%}
+.reference-creator-meta{padding:8px}
+.home-no-creators{min-height:135px;justify-content:center}
