@@ -1127,3 +1127,26 @@ hr{border:0;border-top:1px solid #392b47}
 .video-me-menu>button{min-height:45px}
 .video-me-menu>button>b{font-family:Georgia,serif}
 @media(max-width:360px){.video-me-activity button{font-size:9px}.video-me-services{gap:5px}.video-me-services>button{min-height:82px}.video-me-services .service-icon{width:40px;height:40px}}
+
+
+/* Messages / Intimacy / Notifications navigation from reference video */
+.video-messages-page{min-height:calc(100dvh - 170px);margin:-10px -10px 0;padding:0 12px 25px;background:#08070e;color:#f6f0ff;font-family:Arial,sans-serif}
+.video-messages-heading{display:flex;align-items:center;justify-content:space-between;padding:14px 4px 12px}
+.video-messages-heading>b{font-size:20px;color:#fff;font-weight:800}
+.video-messages-heading>button{width:35px;height:35px;border:1px solid #453254;border-radius:50%;background:#1b1428;color:#f5d37d;font-size:18px}
+.video-messages-tabs{display:flex;align-items:center;gap:18px;border-bottom:1px solid #3b3047;padding:0 4px}
+.video-messages-tabs button{position:relative;padding:10px 2px;border:0;background:transparent;color:#a99bb8;font-size:13px;font-weight:700}
+.video-messages-tabs button.selected{color:#f7d77c}
+.video-messages-tabs button.selected:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:4px;background:linear-gradient(90deg,#e5c46e,#bd4bd8)}
+.video-inbox-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 4px 10px;color:#d9cfe8;font-size:11px}
+.video-inbox-toolbar button{padding:6px 11px;border:1px solid #493b55;border-radius:16px;background:#191322;color:#f5d37d;font-size:10px}
+.video-messages-page #inboxList{display:flex;flex-direction:column;gap:2px}
+.video-messages-page #inboxList .list-row{border:0!important;border-bottom:1px solid #292333!important;border-radius:0!important;background:transparent!important;padding:11px 3px!important}
+.video-messages-page #inboxList .account-avatar{width:43px;height:43px;flex-basis:43px}
+.video-messages-page #inboxList .list-main b{font-size:12px;color:#fff}
+.video-messages-page #inboxList .list-main small{font-size:10px;color:#aaa0b8}
+.video-messages-page #inboxList .pill-btn{min-height:30px;padding:0 13px;font-size:10px}
+.video-messages-empty{display:flex;align-items:center;flex-direction:column;gap:9px;margin-top:22px;padding:35px 18px;border:1px solid #32283c;border-radius:18px;background:#14101b;text-align:center}
+.video-messages-empty>span{font-size:28px;color:#f4d27a}
+.video-messages-empty>b{font-size:14px;color:#f4e9d5}
+.video-messages-empty>small{max-width:260px;color:#aaa0b8;font-size:11px;line-height:1.5}
