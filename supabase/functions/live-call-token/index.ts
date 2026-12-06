@@ -270,7 +270,7 @@ Deno.serve(async (req: Request) => {
         .update({ status: "live", updated_at: new Date().toISOString() }).eq("id", call.public_live_room_id)
         .eq("host_user_id", call.host_user_id).eq("status", "paused_for_private_call").select("id").maybeSingle();
       if (resumeError) throw resumeError;
-      return json({ ended: true, public_live_resumed: !!resumed });
+      return json({ ended: true, ...(settlement ?? {}), public_live_resumed: !!resumed });
     }
 
 
