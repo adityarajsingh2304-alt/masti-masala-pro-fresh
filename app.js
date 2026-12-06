@@ -278,7 +278,7 @@ async function loadMyBag(){
   const {data:gifts,error:giftError}=await c.from('gift_catalog').select('id,name,emoji').in('id',ids);
   if(giftError)throw giftError;
   const catalog=new Map((gifts||[]).map(g=>[g.id,g]));
-  node.innerHTML='<div class="bag-gift-history">'+events.map(e=>{const g=catalog.get(e.gift_id)||{};const date=e.created_at?new Date(e.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Date unavailable';return '<article class="bag-gift-row"><span class="bag-gift-art">'+escapeLiveText(g.emoji||'🎁')+'</span><div><b>'+escapeLiveText(g.name||'Gift')+'</b><small>'+date+'</small></div><strong>+'+Number(e.gems_spent||0).toLocaleString('en-IN')+' 🫘</strong></article>';}).join('')+'</div>';
+  node.innerHTML='<div class="bag-gift-history">'+events.map(e=>{const g=catalog.get(e.gift_id)||{};const date=e.created_at?new Date(e.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Date unavailable';return '<article class="bag-gift-row"><span class="bag-gift-art">'+escapeLiveText(g.emoji||'🎁')+'</span><div><b>'+escapeLiveText(g.name||'Gift')+'</b><small>'+escapeLiveText(e.source||'Live')+' · '+date+'</small></div><strong>+'+Number(e.gems_spent||0).toLocaleString('en-IN')+' 🫘</strong></article>';}).join('')+'</div>';
  }catch(e){node.innerHTML='<div class="reference-bag-empty"><span>⚠️</span><b>Could not load gifts</b><small>'+escapeLiveText(e.message||'Please try again later.')+'</small></div>';}
 }
 async function loadGiftCatalog(){
