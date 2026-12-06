@@ -1321,3 +1321,53 @@ button:disabled{opacity:.55}
 .membership-current-status b{font-weight:800}.membership-current-status b.vip{color:#f5cf72}.membership-current-status b.svip{color:#d8b5ff}
 .membership-current-status span,.membership-current-status small{font-size:12px;color:#d7c9dc;line-height:1.5}
 .monthly-plan-card>button,.membership-buy{min-height:42px;padding:10px 16px;border:1px solid #e0b64e;border-radius:12px;background:linear-gradient(135deg,#f8dc8d,#bd8425);color:#241707;font-weight:800;white-space:nowrap}
+
+
+/* v98 mobile fit: follow/message rows and gem package cards */
+#peopleList .list-row,
+#followingList .list-row{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ gap:8px!important;
+ min-width:0!important;
+ overflow:hidden!important;
+}
+#peopleList .list-row .account-avatar,
+#followingList .list-row .account-avatar{
+ flex:0 0 42px!important;
+ width:42px!important;
+ height:42px!important;
+}
+#peopleList .list-row .list-main,
+#followingList .list-row .list-main{
+ flex:1 1 calc(100% - 58px)!important;
+ min-width:0!important;
+ overflow:hidden!important;
+}
+#peopleList .list-row .list-main b,
+#followingList .list-row .list-main b{
+ display:block!important;
+ max-width:100%!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ white-space:nowrap!important;
+ font-size:clamp(11px,3.2vw,14px)!important;
+}
+#peopleList .list-row .pill-btn,
+#followingList .list-row .pill-btn{
+ flex:1 1 calc(50% - 8px)!important;
+ min-width:0!important;
+ max-width:100%!important;
+ min-height:36px!important;
+ padding:7px 9px!important;
+ font-size:clamp(11px,3vw,13px)!important;
+ line-height:1.15!important;
+ white-space:nowrap!important;
+}
+.gem-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.gem-package-card{min-width:0!important;padding:10px 7px!important;overflow:hidden!important}
+.gem-package-card>strong{max-width:100%!important;font-size:clamp(13px,3.8vw,17px)!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.gem-package-card>b{font-size:clamp(13px,3.6vw,15px)!important}
+.gem-package-card>button{font-size:clamp(10px,2.9vw,12px)!important;padding:7px 5px!important;white-space:normal!important}
+.monthly-plan-perks{overflow-wrap:anywhere}
