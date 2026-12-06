@@ -1313,3 +1313,11 @@ button:disabled{opacity:.55}
  .reference-top-actions .discover-search{width:32px;height:32px;flex-basis:32px;font-size:19px}
  .home-chip{padding:8px 12px;font-size:12px}
 }
+
+.membership-profile-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:14px;font-size:11px;font-weight:800;letter-spacing:.3px;border:1px solid #d6ae51}
+.membership-profile-badge.vip{color:#ffe29a;background:linear-gradient(135deg,#4a3210,#21170a)}
+.membership-profile-badge.svip{color:#e8d5ff;background:linear-gradient(135deg,#42265f,#171020);border-color:#c29af0}
+.membership-current-status{display:flex;flex-direction:column;gap:7px;margin:12px 0 18px;padding:14px;border:1px solid rgba(224,184,83,.35);border-radius:14px;background:linear-gradient(135deg,rgba(65,45,20,.55),rgba(25,17,34,.8));color:#f4e7c5}
+.membership-current-status b{font-weight:800}.membership-current-status b.vip{color:#f5cf72}.membership-current-status b.svip{color:#d8b5ff}
+.membership-current-status span,.membership-current-status small{font-size:12px;color:#d7c9dc;line-height:1.5}
+.monthly-plan-card>button,.membership-buy{min-height:42px;padding:10px 16px;border:1px solid #e0b64e;border-radius:12px;background:linear-gradient(135deg,#f8dc8d,#bd8425);color:#241707;font-weight:800;white-space:nowrap}
