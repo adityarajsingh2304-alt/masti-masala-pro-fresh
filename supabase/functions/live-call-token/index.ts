@@ -53,6 +53,30 @@ Deno.serve(async (req: Request) => {
       token.addGrant({ roomJoin: true, room, canPublish: publish, canSubscribe: true, canPublishData: true });
       return await token.toJwt();
     };
+    const billCall = async (sessionId: string, actorId: string) => {
+      const { data, error } = await db.rpc("bill_private_call_minute", {
+        p_call_id: sessionId, p_actor_user_id: actorId,
+      });
+      if (error) throw error;
+      const billing = data ?? {};
+      if (billing.should_end) {
+        const { data: settled, error: settleError } = await db.rpc("settle_private_call", {
+          p_call_id: sessionId, p_actor_user_id: actorId,
+        });
+        if (settleError) throw settleError;
+        const { data: callRow } = await db.from("live_call_sessions")
+          .select("public_live_room_id,host_user_id").eq("id", sessionId).maybeSingle();
+        if (callRow?.public_live_room_id) {
+          const { error: resumeError } = await db.from("public_live_rooms")
+            .update({ status: "live", updated_at: new Date().toISOString() })
+            .eq("id", callRow.public_live_room_id).eq("host_user_id", callRow.host_user_id)
+            .eq("status", "paused_for_private_call");
+          if (resumeError) throw resumeError;
+        }
+        return { ...billing, ...(settled ?? {}), status: "ended", should_end: true };
+      }
+      return billing;
+    };
 
     if (action === "start_live") {
       if (!await verifiedHost(user.id)) return json({ error: "Host approval and verification required" }, 403);
@@ -163,6 +187,12 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       if (!call || (call.caller_user_id !== user.id && call.host_user_id !== user.id))
         return json({ error: "Call session not found" }, 404);
+      if (call.status === "accepted") {
+        const billing = await billCall(sessionId, user.id);
+        return json({ session_id: call.id, status: billing.status ?? call.status,
+          billed_minutes: billing.billed_minutes ?? 0, billed_gems: billing.billed_gems ?? 0,
+          balance_gems: billing.balance_gems ?? null, should_end: !!billing.should_end });
+      }
       return json({ session_id: call.id, status: call.status });
     }
 
@@ -174,6 +204,10 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       if (!live || live.status !== "live") return json({ error: "This public live is not currently available" }, 404);
       if (live.host_user_id === user.id) return json({ error: "Host should use the host live token" }, 400);
+      const { data: joinBlock, error: joinBlockError } = await db.from("user_blocks").select("blocker_user_id")
+        .or("and(blocker_user_id.eq."+user.id+",blocked_user_id.eq."+live.host_user_id+"),and(blocker_user_id.eq."+live.host_user_id+",blocked_user_id.eq."+user.id+")").limit(1);
+      if (joinBlockError) throw joinBlockError;
+      if (joinBlock?.length) return json({ error: "This Live is unavailable because one account has blocked the other." }, 403);
       return json({ live_room_id: live.id, room_name: live.room_name, status: live.status,
         livekit_url: livekitUrl, participant_token: await makeToken(live.room_name, "public_viewer", live.id, false) });
     }
@@ -183,6 +217,10 @@ Deno.serve(async (req: Request) => {
       const liveId = String(body?.live_room_id ?? "");
       if (!isUuid(hostId) || !isUuid(liveId)) return json({ error: "Valid host_user_id and live_room_id required" }, 400);
       if (hostId === user.id) return json({ error: "You cannot call your own account" }, 400);
+      const { data: callBlock, error: callBlockError } = await db.from("user_blocks").select("blocker_user_id")
+        .or("and(blocker_user_id.eq."+user.id+",blocked_user_id.eq."+hostId+"),and(blocker_user_id.eq."+hostId+",blocked_user_id.eq."+user.id+")").limit(1);
+      if (callBlockError) throw callBlockError;
+      if (callBlock?.length) return json({ error: "Private calls are unavailable because one account has blocked the other." }, 403);
       const { data: callerProfile, error: callerProfileError } = await db.from("profiles").select("is_owner").eq("id", user.id).maybeSingle();
       if (callerProfileError) throw callerProfileError;
       const { data: rateRow, error: rateError } = await db.from("host_rate_settings").select("rate_gems_per_minute").eq("host_user_id", hostId).maybeSingle();
@@ -248,6 +286,8 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       if (!call || call.status !== "accepted") return json({ error: "Private call has not been accepted" }, 409);
       if (call.caller_user_id !== user.id && call.host_user_id !== user.id) return json({ error: "Not a participant in this call" }, 403);
+      const billing = await billCall(sessionId, user.id);
+      if (billing.should_end) return json({ error: "Gem balance is exhausted. The call has ended.", billed_gems: billing.billed_gems }, 402);
       return json({ session_id: call.id, status: call.status, room_name: call.room_name,
         livekit_url: livekitUrl, participant_token: await makeToken(call.room_name,
           call.host_user_id === user.id ? "private_host" : "private_caller", call.id, true) });
@@ -261,6 +301,7 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       if (!call) return json({ error: "Call not found" }, 404);
       if (call.caller_user_id !== user.id && call.host_user_id !== user.id) return json({ error: "Not a participant" }, 403);
+      if (call.status === "accepted") await billCall(sessionId, user.id);
       const { data: settlement, error: settlementError } = await db.rpc("settle_private_call", {
         p_call_id: sessionId,
         p_actor_user_id: user.id,
@@ -335,10 +376,14 @@ Deno.serve(async (req: Request) => {
     if (action === "join_party_room") {
       const roomId = String(body?.room_id ?? "");
       if (!isUuid(roomId)) return json({ error: "Valid room_id required" }, 400);
-      const { data: party, error } = await db.from("party_rooms").select("id,title,room_name,status,max_participants")
+      const { data: party, error } = await db.from("party_rooms").select("id,title,room_name,status,max_participants,creator_user_id")
         .eq("id", roomId).maybeSingle();
       if (error) throw error;
       if (!party || party.status !== "open") return json({ error: "Party room is closed" }, 404);
+      const { data: partyBlock, error: partyBlockError } = await db.from("user_blocks").select("blocker_user_id")
+        .or("and(blocker_user_id.eq."+user.id+",blocked_user_id.eq."+party.creator_user_id+"),and(blocker_user_id.eq."+party.creator_user_id+",blocked_user_id.eq."+user.id+")").limit(1);
+      if (partyBlockError) throw partyBlockError;
+      if (partyBlock?.length) return json({ error: "This Party Room is unavailable because one account has blocked the other." }, 403);
       const token = new AccessToken(livekitKey, livekitSecret, { identity: user.id, ttl: "2h", metadata: JSON.stringify({ role: "party_member", room_id: party.id }) });
       token.addGrant({ roomJoin: true, room: party.room_name, canPublish: true, canSubscribe: true, canPublishData: true });
       return json({ room_id: party.id, title: party.title, livekit_url: livekitUrl, participant_token: await token.toJwt() });
