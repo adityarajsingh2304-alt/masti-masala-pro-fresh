@@ -8,6 +8,7 @@ on:
       - 'app.js'
       - 'style.css'
       - 'brand-logo.svg'
+      - 'brand-logo.jpg'
       - 'manifest.webmanifest'
       - 'supabase-config.js'
       - 'package.json'
@@ -38,11 +39,20 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html app.js style.css supabase-config.js brand-logo.svg manifest.webmanifest sw.js www/
+          cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web app
         run: npx cap sync android
+      - name: Apply original Masti Masala launcher icon
+        run: |
+          mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi
+          convert brand-logo.jpg -resize 48x48^ -gravity center -extent 48x48 android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          convert brand-logo.jpg -resize 72x72^ -gravity center -extent 72x72 android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          convert brand-logo.jpg -resize 96x96^ -gravity center -extent 96x96 android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          convert brand-logo.jpg -resize 144x144^ -gravity center -extent 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          convert brand-logo.jpg -resize 192x192^ -gravity center -extent 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp android/app/src/main/res/mipmap-$density/ic_launcher.png android/app/src/main/res/mipmap-$density/ic_launcher_round.png; done
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
