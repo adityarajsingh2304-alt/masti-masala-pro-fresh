@@ -44,6 +44,8 @@ jobs:
         run: npx cap add android
       - name: Sync web app
         run: npx cap sync android
+      - name: Install image conversion tools
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Apply original Masti Masala launcher icon
         run: |
           mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi
