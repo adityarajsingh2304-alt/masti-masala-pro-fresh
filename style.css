@@ -1410,3 +1410,17 @@ button:disabled{opacity:.55}
 .cosmetic-inventory-status{font-size:11px;color:#d9bd77}
 .cosmetic-inventory-card .pill-btn{width:100%;min-height:34px}
 .cosmetic-inventory-card .pill-btn:disabled{opacity:.6}
+
+/* Community challenges v112 */
+.challenge-list{display:grid;gap:14px;margin-top:18px}
+.challenge-card{padding:16px;border:1px solid rgba(213,166,59,.25);border-radius:16px;background:linear-gradient(145deg,rgba(213,166,59,.09),rgba(20,16,24,.88))}
+.challenge-card-top,.challenge-progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.challenge-card-top b{color:#e5bd62;font-size:13px}
+.challenge-period{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b7a9c0}
+.challenge-card h3{margin:12px 0 5px;color:#fff;font-size:17px}
+.challenge-card p{margin:0 0 14px;color:#bdb5c5;font-size:13px;line-height:1.45}
+.challenge-progress-track{height:8px;border-radius:99px;background:#29232d;overflow:hidden}
+.challenge-progress-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a87920,#f0ce78)}
+.challenge-progress-meta{margin-top:7px;color:#a99eae;font-size:11px}
+.challenge-claim{width:100%;margin-top:14px}
+.challenge-claim:disabled{opacity:.62;cursor:not-allowed}
