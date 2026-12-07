@@ -128,7 +128,7 @@ async function loadChatThread(){
   const profileMap=new Map((chatProfiles||[]).map(p=>[p.id,p]));
   const {data,error}=await c.from('direct_messages').select('id,sender_id,recipient_id,body,created_at').or('and(sender_id.eq.'+u.id+',recipient_id.eq.'+activeChatUser+'),and(sender_id.eq.'+activeChatUser+',recipient_id.eq.'+u.id+')').order('created_at',{ascending:true}).limit(200);if(error)throw error;
   const rows=data||[];
-  node.innerHTML=await Promise.all(rows.map(async m=>{
+  node.innerHTML=(await Promise.all(rows.map(async m=>{
    const mine=m.sender_id===u.id;
    const sender=profileMap.get(m.sender_id)||{display_name:mine?'You':activeChatName};
    const time=new Date(m.created_at).toLocaleString('en-IN',{hour:'2-digit',minute:'2-digit'});
@@ -141,7 +141,7 @@ async function loadChatThread(){
     else content='<video class="direct-chat-media-video" controls playsinline preload="metadata"><source src="'+escapeUi(signed.signedUrl)+'" type="'+escapeUi(media.type)+'"></video>';
    }else content='<span>'+escapeUi(m.body)+'</span>';
    return '<div class="direct-chat-message '+(mine?'mine':'theirs')+'">'+(mine?'':'<div class="direct-chat-avatar">'+avatarMarkup(sender,'chat-avatar')+'</div>')+'<div class="direct-chat-bubble '+(mine?'mine':'theirs')+(media?' has-media':'')+'">'+content+'<small>'+time+'</small></div></div>';
-  })).join('')||'<div class="direct-chat-empty"><span>✉</span><b>Start your conversation</b><small>Send a message or share a photo.</small></div>';
+  }))).join('')||'<div class="direct-chat-empty"><span>✉</span><b>Start your conversation</b><small>Send a message or share a photo.</small></div>';
   node.scrollTop=node.scrollHeight;
  }catch(e){node.innerHTML='<p class="owner-muted">'+escapeUi(e.message||'Could not load messages.')+'</p>';}
 }
