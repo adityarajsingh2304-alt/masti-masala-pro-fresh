@@ -141,7 +141,7 @@ async function loadChatThread(){
     else content='<video class="direct-chat-media-video" controls playsinline preload="metadata"><source src="'+escapeUi(signed.signedUrl)+'" type="'+escapeUi(media.type)+'"></video>';
    }else content='<span>'+escapeUi(m.body)+'</span>';
    return '<div class="direct-chat-message '+(mine?'mine':'theirs')+'">'+(mine?'':'<div class="direct-chat-avatar">'+avatarMarkup(sender,'chat-avatar')+'</div>')+'<div class="direct-chat-bubble '+(mine?'mine':'theirs')+(media?' has-media':'')+'">'+content+'<small>'+time+'</small></div></div>';
-  }))).join('')||'<div class="direct-chat-empty"><span>✉</span><b>Start your conversation</b><small>Send a message or share a photo.</small></div>';
+  })).join('')||'<div class="direct-chat-empty"><span>✉</span><b>Start your conversation</b><small>Send a message or share a photo.</small></div>';
   node.scrollTop=node.scrollHeight;
  }catch(e){node.innerHTML='<p class="owner-muted">'+escapeUi(e.message||'Could not load messages.')+'</p>';}
 }
