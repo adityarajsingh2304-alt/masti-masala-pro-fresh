@@ -1466,3 +1466,14 @@ button:disabled{opacity:.55}
 .direct-chat-compose button{flex:0 0 auto;min-width:76px;height:45px;padding:0 17px;border:1px solid #f5d27a;border-radius:24px;background:linear-gradient(120deg,#ffe39a,#d5a34d);color:#241707;font-weight:900}
 .video-messages-page #inboxList .list-row{gap:10px;align-items:center}.video-messages-page #inboxList .list-main{min-width:0;flex:1}.video-messages-page #inboxList .list-main small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media(max-width:380px){.reference-direct-chat{padding-left:10px;padding-right:10px}.direct-chat-heading h2{font-size:16px}.direct-chat-compose input{height:45px;font-size:12px}.direct-chat-compose button{min-width:66px;padding:0 13px}}
+
+/* Private direct-chat media attachments */
+.direct-chat-compose{display:flex;align-items:center;gap:9px}
+.direct-chat-compose #chatMessageInput{min-width:0;flex:1}
+.chat-attach-button{flex:0 0 44px;width:44px;height:44px;border:1px solid #8d6a31;border-radius:50%;background:linear-gradient(145deg,#f1d17a,#b27b2c);color:#241707;font-size:27px;line-height:1;display:grid;place-items:center}
+.chat-attach-button:disabled{opacity:.6}
+.direct-chat-bubble.has-media{max-width:min(78%,300px);padding:7px}
+.direct-chat-media-image,.direct-chat-media-video{display:block;width:100%;max-width:280px;max-height:340px;object-fit:contain;border-radius:12px;background:#080706}
+.direct-chat-media-link{display:block;line-height:0}
+.direct-chat-media-error{display:block;padding:12px;color:#d9bd80;font-size:12px}
+.direct-chat-bubble.has-media small{display:block;padding:5px 5px 1px}
