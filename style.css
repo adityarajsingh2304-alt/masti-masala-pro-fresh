@@ -1389,3 +1389,14 @@ button:disabled{opacity:.55}
 .party-room-giftbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px}.party-room-giftbar button{min-width:58px;border:1px solid rgba(212,175,55,.3);border-radius:14px;background:#211a0b;color:#f7d77b;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:22px}.party-room-giftbar button small{font-size:10px;color:#f7d77b}.party-room-giftbar button:disabled{opacity:.5}.party-room-giftbar button:active{transform:scale(.96)}
 
 #feedbackCategory{width:100%;padding:12px;margin:8px 0 14px;border-radius:12px;border:1px solid rgba(212,175,55,.28);background:#17130b;color:#f8e7b0}#submitFeedbackButton{margin-top:12px}[data-block-user],[data-unblock-user]{white-space:nowrap}
+
+.daily-reward-page{border:1px solid rgba(213,166,59,.28);background:linear-gradient(145deg,rgba(213,166,59,.08),rgba(20,16,25,.96))}
+.daily-reward-streak{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:14px;background:rgba(213,166,59,.12);color:#f3d78d;margin:16px 0}
+.daily-reward-streak span{font-size:13px;color:#e8dfc7}
+.daily-reward-week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.daily-reward-day{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.035);font-size:12px;color:#bdb6c4}
+.daily-reward-day b{color:#f4d98f;font-size:13px}
+.daily-reward-day.earned{border-color:rgba(66,190,130,.55);background:rgba(66,190,130,.10);color:#8fe0b2}
+.daily-reward-day.next{border-color:#d5a63b;box-shadow:0 0 0 1px rgba(213,166,59,.2)}
+.daily-reward-claim{width:100%;margin:8px 0 2px;background:linear-gradient(90deg,#b8892d,#e7c66d);color:#17110a;font-weight:800}
+.daily-reward-claim:disabled{opacity:.6}
