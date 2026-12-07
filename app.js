@@ -174,7 +174,7 @@ async function sendChatAttachment(file){
   say('Attachment not sent: '+(e.message||'Please try again.'));
  }finally{
   const input=document.getElementById('chatAttachmentInput');if(input)input.value='';
-  if(button){button.disabled=false;button.textContent='＋';}
+  if(button){button.disabled=false;button.textContent='▧';}
  }
 }
  
@@ -240,7 +240,8 @@ screen.addEventListener('click',async e=>{
  if(e.target.closest('#chatEndCallButton')){await endChatVideoCall();return;}
  if(e.target.closest('[data-close-chat-feature]')){if(e.target.closest('#chatCallOverlay')&&chatCallSessionId){await endChatVideoCall();}else closeChatFeatureOverlays();return;}
 });
-\nasync function sendDirectMessage(){
+
+async function sendDirectMessage(){
  const input=document.getElementById('chatMessageInput');if(!input||!activeChatUser)return;const body=input.value.trim();if(!body)return;
  try{const c=window.mastiSupabase,u=await getCurrentUser();const {error}=await c.from('direct_messages').insert({sender_id:u.id,recipient_id:activeChatUser,body});if(error)throw error;input.value='';await loadChatThread();}catch(e){say('Message not sent: '+e.message);}
 }
