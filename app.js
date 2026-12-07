@@ -238,7 +238,7 @@ screen.addEventListener('click',async e=>{
  const pick=e.target.closest('[data-chat-gift-pick]');if(pick){chatSelectedGiftId=pick.dataset.chatGiftPick;document.querySelectorAll('[data-chat-gift-pick]').forEach(x=>x.classList.toggle('selected',x===pick));const send=document.getElementById('chatSendGiftButton');if(send)send.disabled=false;return;}
  if(e.target.closest('#chatSendGiftButton')){await sendChatGift();return;}
  if(e.target.closest('#chatEndCallButton')){await endChatVideoCall();return;}
- if(e.target.closest('[data-close-chat-feature]')){closeChatFeatureOverlays();return;}
+ if(e.target.closest('[data-close-chat-feature]')){if(e.target.closest('#chatCallOverlay')&&chatCallSessionId){await endChatVideoCall();}else closeChatFeatureOverlays();return;}
 });
 \nasync function sendDirectMessage(){
  const input=document.getElementById('chatMessageInput');if(!input||!activeChatUser)return;const body=input.value.trim();if(!body)return;
@@ -257,7 +257,7 @@ screen.addEventListener('click',async e=>{
  const partyJoin=e.target.closest('[data-join-party]');if(partyJoin){activePartyRoom={id:partyJoin.dataset.joinParty,title:partyJoin.closest('.list-row')?.querySelector('b')?.textContent||'Party Room'};render('partyroomlive');return;}
  const partyGift=e.target.closest('[data-party-gift]');if(partyGift){await sendPartyRoomGift(partyGift.dataset.partyGift);return;}if(e.target.closest('#leavePartyRoomButton')){await leavePartyRoom();return;}if(e.target.closest('#partyRoomShareButton')){await sharePartyRoom();return;}if(e.target.closest('[data-party-chat-focus]')){document.getElementById('partyRoomChatInput')?.focus();return;}
 });
-screen.addEventListener('click',e=>{if(e.target.closest('#chatAttachButton'))document.getElementById('chatAttachmentInput')?.click();});
+
 screen.addEventListener('change',async e=>{if(e.target.id==='chatAttachmentInput'&&e.target.files?.[0])await sendChatAttachment(e.target.files[0]);});
 screen.addEventListener('submit',async e=>{if(e.target.id==='chatSendForm'){e.preventDefault();await sendDirectMessage();}if(e.target.id==='createPartyRoomForm'){e.preventDefault();await createPartyRoom();}if(e.target.id==='partyRoomChatForm'){e.preventDefault();await sendPartyRoomMessage();}if(e.target.id==='searchPeopleForm'){e.preventDefault();await loadSearchPeople(document.getElementById('globalPeopleSearch')?.value||'');}});
 
