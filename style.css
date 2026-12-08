@@ -1886,3 +1886,15 @@ body.fish-arena-open .screen{padding:0!important;margin:0!important;overflow:vis
  .fish-arena-shell{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;max-height:100vw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;padding:6px 12px;gap:5px}
  .fish-arena-top{height:31px;flex-basis:31px}.fish-arena-hud{height:28px;flex-basis:28px}.fish-arena-help{height:13px;flex-basis:13px}
 }
+
+
+/* Full-screen live room layout */
+body.live-room-open{overflow:hidden;background:#05050a}
+body.live-room-open .phone-app{max-width:none;min-height:100dvh;padding:0;overflow:visible;background:#05050a}
+body.live-room-open .topbar,body.live-room-open .bottom-nav{display:none!important}
+body.live-room-open .screen{padding:0!important;margin:0!important;overflow:visible}
+body.live-room-open .video-reference-live{position:fixed;z-index:100;inset:0;width:100vw;height:100dvh;min-height:100dvh;margin:0;overflow:hidden}
+body.live-room-open .video-reference-stage{position:absolute;inset:0}
+body.live-room-open .host-live-page{position:fixed;z-index:100;inset:0;width:100vw;height:100dvh;overflow:auto;margin:0;padding:0;background:#05050a}
+body.live-room-open .host-live-stage-full{position:relative;width:100%;height:100dvh;min-height:100dvh;border-radius:0}
+body.live-room-open .host-live-viewers-panel,body.live-room-open .host-live-page>.incoming-call-panel{position:relative;z-index:102}
