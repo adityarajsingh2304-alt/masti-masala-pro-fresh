@@ -175,7 +175,28 @@ Deno.serve(async (req: Request) => {
           }
         } catch (e) { console.warn("AI welcome fallback", e); }
       }
-      return json({ message, ai_enabled: aiEnabled, display_name: displayName });
+      const { data: viewerPresence, error: presenceError } = await db.from("live_viewers")
+        .select("viewer_user_id").eq("live_room_id", liveId).eq("viewer_user_id", user.id)
+        .gt("last_seen_at", new Date(Date.now() - 45_000).toISOString()).maybeSingle();
+      if (presenceError) throw presenceError;
+      if (!viewerPresence) return json({ error: "Join the live room before requesting an AI welcome" }, 403);
+
+      // live_join_room_presence creates the first welcome row. Update that row rather
+      // than inserting a second message; repeated requests therefore stay idempotent.
+      const { data: existingWelcome, error: welcomeReadError } = await db.from("live_chat_messages")
+        .select("id").eq("live_room_id", liveId).eq("sender_user_id", user.id)
+        .eq("message_type", "ai_welcome").order("created_at", { ascending: false }).limit(1).maybeSingle();
+      if (welcomeReadError) throw welcomeReadError;
+      if (existingWelcome?.id) {
+        const { error: welcomeUpdateError } = await db.from("live_chat_messages")
+          .update({ message, created_at: new Date().toISOString() }).eq("id", existingWelcome.id);
+        if (welcomeUpdateError) throw welcomeUpdateError;
+      } else {
+        const { error: welcomeInsertError } = await db.from("live_chat_messages")
+          .insert({ live_room_id: liveId, sender_user_id: user.id, message, message_type: "ai_welcome" });
+        if (welcomeInsertError) throw welcomeInsertError;
+      }
+      return json({ message, ai_enabled: aiEnabled, display_name: displayName, persisted: true });
     }
 
     if (action === "call_status") {
