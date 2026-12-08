@@ -2352,3 +2352,67 @@ body.live-room-open #privateCallPanel:not([hidden]) #privateLocalVideo{
   object-fit:contain!important;
   transform:scale(.86)!important;
 }
+
+
+/* v177 — final immersive host-live viewport fix. The app shell clips fixed
+   descendants, so release its overflow and hide the shell chrome while live. */
+html:has(body.live-room-open),body.live-room-open{
+  width:100%!important;height:100%!important;min-height:100dvh!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  background:#050505!important;
+}
+body.live-room-open .phone-app{
+  position:static!important;display:block!important;width:100vw!important;
+  max-width:none!important;height:100dvh!important;min-height:100dvh!important;
+  max-height:100dvh!important;margin:0!important;padding:0!important;
+  overflow:visible!important;transform:none!important;contain:none!important;
+  background:#050505!important;
+}
+body.live-room-open .topbar,
+body.live-room-open .bottom-nav{display:none!important}
+body.live-room-open #screen{
+  position:static!important;display:block!important;width:100vw!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+}
+body.live-room-open .host-live-page{
+  position:fixed!important;display:block!important;z-index:2147483000!important;
+  inset:0!important;width:100vw!important;height:100dvh!important;
+  min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:0!important;background:#050505!important;
+}
+body.live-room-open .host-live-page>.host-live-stage-full{
+  position:absolute!important;display:block!important;inset:0!important;
+  width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+  max-height:100dvh!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;
+}
+body.live-room-open .host-live-page>.host-live-viewers-panel,
+body.live-room-open .host-live-page>section.incoming-call-panel:not(#privateCallPanel),
+body.live-room-open .host-live-page>#hostLiveMessage{display:none!important}
+body.live-room-open .host-live-stage-full>video#hostLiveVideo{
+  object-fit:contain!important;object-position:center center!important;
+  transform:scaleX(-1)!important;background:#050505!important;
+}
+body.live-room-open .host-live-bottom{
+  position:absolute!important;left:10px!important;right:10px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
+  z-index:30!important;
+}
+body.live-room-open #privateCallPanel:not([hidden]){
+  position:fixed!important;z-index:2147483640!important;inset:0!important;
+  display:flex!important;flex-direction:column!important;
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 12px)!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;
+  background:#050505!important;
+}
+body.live-room-open #privateCallPanel .private-call-video{
+  position:relative!important;flex:1 1 auto!important;min-height:0!important;
+  width:100%!important;margin:8px 0!important;overflow:hidden!important;
+}
+body.live-room-open #privateCallPanel .private-call-video video{
+  object-fit:contain!important;object-position:center!important;
+  background:#050505!important;border-radius:0!important;
+}
