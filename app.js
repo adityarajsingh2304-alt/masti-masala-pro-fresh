@@ -1,3 +1,6 @@
+import { Capacitor } from '@capacitor/core';
+import { NativePurchases, PURCHASE_TYPE } from '@capgo/native-purchases';
+
 const screen=document.getElementById('screen'),title=document.getElementById('pageTitle'),back=document.getElementById('backBtn'),toast=document.getElementById('toast');let current='feed',previous='me',timer;function say(s){toast.textContent=s;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2200)}function profile(){return `
 <div class="video-me-page">
  <section class="video-me-hero">
@@ -1592,6 +1595,26 @@ async function loadLevelProgress(){
 
 async function loadMembershipPage(){const client=window.mastiSupabase,status=document.getElementById('membershipCurrentStatus');if(!client||!status)return;const {data:{user}}=await client.auth.getUser();if(!user){status.textContent='Please sign in to view membership.';return;}const {data,error}=await client.rpc('get_my_membership');if(error){status.textContent='Membership status unavailable.';return;}const tier=Number(data?.tier||0);status.innerHTML=tier?'<b class="'+(tier===2?'svip':'vip')+'">'+(tier===2?'♛ SVIP ACTIVE':'👑 VIP ACTIVE')+'</b><span>Valid until '+new Date(data.expires_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'</span><small>'+((data.benefits||[]).map(escapeHostText).join(' · '))+'</small>':'<b>No active membership</b><span>Choose VIP or SVIP below.</span>';}
 async function buyMembership(planId,button){if(isNativeAndroidAppForBillingGuard()){say('Google Play Billing setup is not complete yet. Membership purchases are temporarily unavailable in this Android build.');return;}const client=window.mastiSupabase,original=button.textContent;if(!client){say('Please log in first.');return;}const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user){say('Please log in again.');return;}if(!await ensureRazorpayCheckout()){say('Razorpay Checkout could not load.');return;}button.disabled=true;button.textContent='Creating secure order…';try{const {data:order,error}=await client.functions.invoke('razorpay-create-order',{body:{type:'membership',plan_id:planId}});if(error){let detail=error.message||'Could not create order.';try{const payload=await error.context?.json();if(payload?.error)detail=payload.error;}catch{}throw new Error(detail);}if(!order?.order_id||!order?.key_id||!order?.internal_order_id||order.currency!=='INR')throw new Error(order?.error||'Incomplete payment order.');const tier=planId==='svip_30d'?'SVIP':'VIP';const checkout=new window.Razorpay({key:order.key_id,amount:Number(order.amount),currency:'INR',name:'Masti Masala Pro',description:tier+' Membership · 30 days',order_id:order.order_id,prefill:{email:user.email||''},method:{upi:true,card:true,netbanking:true,wallet:true},theme:{color:'#d5a63b'},modal:{ondismiss:()=>{button.disabled=false;button.textContent=original;}},handler:async response=>{if(response.razorpay_order_id!==order.order_id){say('Payment order mismatch. Contact support; do not pay again.');return;}button.textContent='Verifying membership…';say('Payment received. Waiting for server verification…');for(let i=0;i<30;i++){const {data:row,error:statusError}=await client.from('membership_orders').select('status,bonus_gems').eq('id',order.internal_order_id).maybeSingle();if(!statusError&&row?.status==='paid'){say(tier+' activated! '+Number(row.bonus_gems||0).toLocaleString('en-IN')+' bonus Gems credited.');await refreshProfileCard();await loadMembershipPage();button.disabled=false;button.textContent=original;return;}await new Promise(resolve=>setTimeout(resolve,2000));}button.disabled=false;button.textContent='Check membership status';button.dataset.checkMembershipOrder=order.internal_order_id;say('Payment confirmation is pending. Do not pay again; check status shortly.');}});checkout.on('payment.failed',response=>{button.disabled=false;button.textContent=original;say(response?.error?.description||'Payment was not completed.');});checkout.open();}catch(err){say(err.message||'Could not start membership payment.');button.disabled=false;button.textContent=original;}}
+async function verifyAndConsumeGoogleGemPurchase(client, transaction){
+ const productId=transaction?.productIdentifier;
+ const purchaseToken=transaction?.purchaseToken;
+ if(!productId||!purchaseToken)throw new Error('Google Play did not return a valid purchase token. Keep this screen open and contact support.');
+ const {data,error}=await client.functions.invoke('google-play-verify-purchase',{body:{product_id:productId,purchase_token:purchaseToken}});
+ if(error)throw new Error(error.message||'Google Play verification is pending. Do not purchase again.');
+ if(!data?.success)throw new Error(data?.error||'Google Play could not verify this purchase. Do not purchase again.');
+ await NativePurchases.consumePurchase({purchaseToken});
+ return data;
+}
+async function recoverPendingGoogleGemPurchases(client){
+ try{
+  const {purchases=[]}=await NativePurchases.getPurchases({productType:PURCHASE_TYPE.INAPP});
+  for(const transaction of purchases){
+   if(!transaction?.purchaseToken||!transaction?.productIdentifier)continue;
+   if(!/^gems_(200|400|800|1599|4000|8000)$/.test(transaction.productIdentifier))continue;
+   await verifyAndConsumeGoogleGemPurchase(client,transaction);
+  }
+ }catch(error){console.warn('Google Play pending purchase recovery:',error);}
+}
 async function loadGemPackages(){
  const msg=document.getElementById('gemPackageMessage'),list=document.getElementById('gemPackageList'),client=window.mastiSupabase;
  if(!msg||!list)return;
@@ -1599,33 +1622,66 @@ async function loadGemPackages(){
  msg.textContent='Loading secure recharge options…';list.innerHTML='';
  const {data:{user},error:userError}=await client.auth.getUser();
  if(userError||!user){msg.textContent='Please log in again to recharge Gems.';return;}
- const [{data:packages,error},{data:wallet},{data:history,error:historyError}]=await Promise.all([
-  client.from('gem_packages').select('id,price_inr,gems,display_order,available_from_day').eq('is_active',true).order('display_order'),
-  client.from('gem_wallets').select('balance_gems').eq('user_id',user.id).maybeSingle(),
-  client.from('gem_payment_orders').select('id,amount_paise,gems,status,created_at,paid_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10)
- ]);
+ const {data:packages,error}=await client.from('gem_packages').select('id,price_inr,gems,display_order,available_from_day').eq('is_active',true).order('display_order');
  if(error){msg.textContent='Unable to load packages. '+error.message;return;}
  if(!packages?.length){msg.textContent='No recharge packages are available right now.';return;}
- msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Payments temporarily unavailable';
- list.innerHTML='<div class="page-card"><h3>Payments temporarily unavailable</h3><p>Masti Masala Pro is awaiting Razorpay business-model approval. Gems recharge and paid membership purchases are disabled until written approval is received.</p></div>';
- const historyNode=document.getElementById('gemPaymentHistory');
- if(historyNode){
-  if(historyError){historyNode.textContent='Payment history is temporarily unavailable.';}
-  else if(!history?.length){historyNode.innerHTML='<p class="owner-muted">No payment transactions yet.</p>';}
-  else{
-   const labels={paid:'Successful',created:'Pending',failed:'Failed',refunded:'Refunded'};
-   historyNode.innerHTML=history.map(row=>{
-    const status=['paid','created','failed','refunded'].includes(row.status)?row.status:'pending';
-    const date=row.created_at?new Date(row.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Date unavailable';
-    return '<article class="gem-history-row"><div class="gem-history-main"><b>₹'+(Number(row.amount_paise||0)/100).toLocaleString('en-IN',{maximumFractionDigits:2})+'</b><small>'+Number(row.gems||0).toLocaleString('en-IN')+' Gems · '+date+'</small></div><span class="gem-history-status '+status+'">'+labels[status]+'</span></article>';
+ if(isNativeAndroidAppForBillingGuard()){
+  try{
+   const {isBillingSupported}=await NativePurchases.isBillingSupported();
+   if(!isBillingSupported)throw new Error('Google Play Billing is unavailable on this device.');
+   await recoverPendingGoogleGemPurchases(client);
+   const {products=[]}=await NativePurchases.getProducts({productIdentifiers:packages.map(p=>p.id),productType:PURCHASE_TYPE.INAPP});
+   const productMap=new Map(products.map(p=>[p.productIdentifier||p.identifier||p.id,p]));
+   const {data:wallet}=await client.from('gem_wallets').select('balance_gems').eq('user_id',user.id).maybeSingle();
+   msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Secure Google Play checkout';
+   list.innerHTML=packages.map(pack=>{
+    const product=productMap.get(pack.id);
+    const price=product?.priceString||product?.localizedPrice||product?.displayPrice||'Not available in Play Console';
+    return '<article class="gem-package-card"><strong>'+Number(pack.gems).toLocaleString('en-IN')+' Gems</strong><b>'+escapeHostText(price)+'</b><button type="button" data-buy-gem="'+escapeHostText(pack.id)+'" '+(product?'':'disabled')+'>'+(product?'Buy with Google Play':'Product not configured')+'</button></article>';
    }).join('');
+  }catch(error){
+   msg.textContent=error.message||'Google Play Billing could not be initialized.';
+   list.innerHTML='<div class="page-card"><p>Gem purchases are temporarily unavailable. Your existing Gem balance is safe.</p></div>';
+  }
+ }else{
+  const [{data:wallet},{data:history,error:historyError}]=await Promise.all([
+   client.from('gem_wallets').select('balance_gems').eq('user_id',user.id).maybeSingle(),
+   client.from('gem_payment_orders').select('id,amount_paise,gems,status,created_at,paid_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10)
+  ]);
+  msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Website payments temporarily unavailable';
+  list.innerHTML='<div class="page-card"><h3>Payments temporarily unavailable</h3><p>Google Play Billing is available only in the Android Play Store build. Website Gem purchases remain disabled until a compliant website payment flow is configured.</p></div>';
+  const historyNode=document.getElementById('gemPaymentHistory');
+  if(historyNode){
+   if(historyError){historyNode.textContent='Payment history is temporarily unavailable.';}
+   else if(!history?.length){historyNode.innerHTML='<p class="owner-muted">No payment transactions yet.</p>';}
+   else{
+    const labels={paid:'Successful',created:'Pending',failed:'Failed',refunded:'Refunded'};
+    historyNode.innerHTML=history.map(row=>{
+     const status=['paid','created','failed','refunded'].includes(row.status)?row.status:'pending';
+     const date=row.created_at?new Date(row.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Date unavailable';
+     return '<article class="gem-history-row"><div class="gem-history-main"><b>₹'+(Number(row.amount_paise||0)/100).toLocaleString('en-IN',{maximumFractionDigits:2})+'</b><small>'+Number(row.gems||0).toLocaleString('en-IN')+' Gems · '+date+'</small></div><span class="gem-history-status '+status+'">'+labels[status]+'</span></article>';
+    }).join('');
+   }
   }
  }
 }
-function isNativeAndroidAppForBillingGuard(){try{return !!(window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.getPlatform?.()==='android');}catch{return false;}}
+function isNativeAndroidAppForBillingGuard(){try{return Capacitor.isNativePlatform()&&Capacitor.getPlatform()==='android';}catch{return false;}}
 async function ensureRazorpayCheckout(){if(window.Razorpay)return true;if(window.__razorpayLoading)return window.__razorpayLoading;window.__razorpayLoading=new Promise((resolve)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>resolve(true);s.onerror=()=>resolve(false);document.head.appendChild(s);});return window.__razorpayLoading;}
 async function buyGemPackage(packageId,button){
- if(isNativeAndroidAppForBillingGuard()){say('Google Play Billing setup is not complete yet. Gems purchases are temporarily unavailable in this Android build.');return;}
+ if(isNativeAndroidAppForBillingGuard()){
+  const client=window.mastiSupabase;
+  if(!client){say('Please log in first.');return;}
+  button.disabled=true;button.textContent='Opening Google Play…';
+  try{
+   const transaction=await NativePurchases.purchaseProduct({productIdentifier:packageId,productType:PURCHASE_TYPE.INAPP,quantity:1,isConsumable:true,autoAcknowledgePurchases:false});
+   button.textContent='Verifying purchase…';
+   await verifyAndConsumeGoogleGemPurchase(client,transaction);
+   say('Google Play payment verified. Gems credited to your wallet.');
+   await refreshProfileCard();
+   await loadGemPackages();
+  }catch(error){say(error.message||'Google Play purchase could not be completed. Do not purchase again if payment was taken.');button.disabled=false;button.textContent='Buy with Google Play';}
+  return;
+ }
  const client=window.mastiSupabase,originalText='Continue to secure payment';
  if(!client){say('Please log in first.');return;}
  const {data:{user},error:userError}=await client.auth.getUser();
