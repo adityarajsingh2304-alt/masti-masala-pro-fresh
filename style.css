@@ -1697,3 +1697,43 @@ button:disabled{opacity:.55}
 .lucky-game-rules b{font-size:12px;color:#ffebc7}
 .lucky-game-rules p{margin:4px 0 0;font-size:10px;line-height:1.45;color:#c7b7d3}
 @media(max-width:360px){.lucky-arcade{padding:9px}.lucky-hero{padding:14px 9px}.lucky-hero h2{font-size:24px}.lucky-game-board{padding:8px}.lucky-game-cell{min-height:60px}.lucky-game-shop-item{padding:10px 6px}}
+
+/* Gift Catcher arcade mode */
+.lucky-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px;padding:5px;border-radius:15px;background:#110d1b;border:1px solid #a66be644}
+.lucky-mode-btn{border:1px solid transparent;border-radius:11px;padding:12px 6px;background:transparent;color:#cdb8df;font-size:12px;font-weight:900}
+.lucky-mode-btn.active{color:#28162f;background:linear-gradient(100deg,#f0c46d,#ffedb4);box-shadow:0 3px 15px #edb54a44}
+.lucky-catcher-mode{padding:14px;border-radius:20px;background:linear-gradient(150deg,#271535,#140f20);border:1px solid #d2a0f144;box-shadow:0 12px 32px #09040e88}
+.catcher-hero{text-align:center;padding:14px 8px 18px;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#593078,#29173f 68%,#1c142b)}
+.catcher-tag{font-size:9px;letter-spacing:1.8px;font-weight:900;color:#e8c5ff}
+.catcher-art{position:relative;margin:10px auto 4px;width:130px;height:100px;display:grid;place-items:center;font-size:66px;filter:drop-shadow(0 7px 10px #05020a99)}
+.catcher-art span{position:absolute;top:0;right:12px;font-size:31px;animation:luckyGiftFloat 1.5s infinite}
+.catcher-art i{position:absolute;left:6px;top:13px;color:#ffdb83;font-size:24px}
+.catcher-hero h2{margin:0;color:#ffedcc;font-size:26px}.catcher-hero h2 em{font-style:normal;color:#f4c56e}
+.catcher-hero p{margin:7px 0 0;color:#d4c0e3;font-size:12px}
+.catcher-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.catcher-stats>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 3px;border-radius:12px;background:#ffffff0b;border:1px solid #d9b0ff27}
+.catcher-stats small{font-size:8px;letter-spacing:.8px;color:#bca9cd;font-weight:900}
+.catcher-stats b{font-size:14px;color:#ffdf96;white-space:nowrap}
+.catcher-combo{text-align:center;min-height:35px;padding:9px 5px;margin-bottom:8px;border-radius:10px;background:#8b55b21c;color:#f2d5ff;font-size:11px;font-weight:800}
+.catcher-board{position:relative;overflow:hidden;padding:12px;border-radius:16px;border:1px solid #b37adf66;background:radial-gradient(ellipse at 50% 0%,#452657,#1b1327 75%);box-shadow:inset 0 0 25px #bd6bff1a}
+.catcher-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,42px);gap:6px}
+.catcher-cell,.catcher-basket-cell{display:grid;place-items:center;border-radius:10px;background:#ffffff08;border:1px solid #ffffff0c}
+.falling-gift,.falling-bomb{font-size:26px;animation:catcherDrop .3s ease-out}.falling-bomb{filter:drop-shadow(0 0 7px #ff5b4b88)}
+@keyframes catcherDrop{from{transform:translateY(-10px) scale(.7);opacity:.4}to{transform:translateY(0) scale(1);opacity:1}}
+.catcher-basket-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.catcher-basket-cell{height:45px;background:#d49b3820;border-color:#e6bb6c38}
+.catcher-basket{font-size:32px;filter:drop-shadow(0 0 9px #ffcf6b99);animation:catcherBasket .18s ease-out}
+@keyframes catcherBasket{from{transform:scale(.75)}to{transform:scale(1)}}
+.catcher-ready{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.catcher-ready>span{font-size:66px;filter:drop-shadow(0 5px 12px #d58bff55)}
+.catcher-ready>b{font-size:21px;color:#ffedcc}
+.catcher-ready>small{font-size:11px;color:#c8b5d7}
+.catcher-ready strong{font-size:27px;color:#ffdc8a}
+.catcher-ready .pill-btn{padding:12px 23px;border:0;border-radius:30px;background:linear-gradient(100deg,#f0c36a,#ffefb9);color:#291832;font-weight:1000}
+.catcher-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:10px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff13}
+.catcher-controls>button{width:62px;height:52px;border-radius:13px;border:1px solid #e8c16d66;background:linear-gradient(145deg,#50336a,#2b1a3c);color:#ffe5a2;font-size:23px;font-weight:900;touch-action:manipulation}
+.catcher-controls>div{display:flex;flex-direction:column;align-items:center;gap:4px}.catcher-controls b{font-size:10px;letter-spacing:1.2px;color:#f3d594}.catcher-controls small{font-size:9px;color:#c8b5d7}
+.catcher-howto{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.catcher-howto span{padding:7px 8px;border-radius:9px;background:#ffffff0b;color:#e6d1f2;font-size:9px;font-weight:800}
+[hidden].lucky-catcher-mode,[hidden]#luckyDashMode{display:none!important}
+@media(max-width:360px){.catcher-stats{gap:4px}.catcher-stats b{font-size:12px}.catcher-grid{grid-template-rows:repeat(5,36px)}.catcher-controls>button{width:55px}}
