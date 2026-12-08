@@ -1364,6 +1364,7 @@ function loadFishArena(){
  setMode('login');
  async function checkSession(){
    if(!client){showAuthGate(true);message.textContent='Backend setup is pending. Add your Supabase project URL and anon key to enable accounts.';return;}
+   if(mode==='recovery'||new URLSearchParams(window.location.search).get('password-recovery')==='1'){showAuthGate(true);return;}
    try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){showAuthGate(false);const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else showAuthGate(true);}
    catch(e){showAuthGate(true);message.textContent=e.message||'Unable to check your session.';}
  }
