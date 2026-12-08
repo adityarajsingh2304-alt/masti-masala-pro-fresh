@@ -97,6 +97,50 @@ async function buyLuckyGameStyle(itemId,button){
   await loadLuckyGiftGame();
  }catch(e){button.disabled=false;button.textContent='Try again';say(e.message||'Could not buy this style.');}
 }
+let catcherInterval=null,catcherScore=0,catcherTime=45,catcherLives=3,catcherLane=1,catcherRows=[],catcherCombo=0,catcherTick=0;
+function catcherBestKey(){return 'masti_gift_catcher_best';}
+function renderCatcherBoard(){
+ const board=document.getElementById('catcherBoard');if(!board)return;
+ const cells=catcherRows.map((row,r)=>row.map((item,c)=>'<div class="catcher-cell">'+(item==='gift'?'<span class="falling-gift">🎁</span>':item==='bomb'?'<span class="falling-bomb">💣</span>':'')+'</div>').join('')).join('');
+ board.innerHTML='<div class="catcher-grid">'+cells+'</div><div class="catcher-basket-row">'+[0,1,2].map(c=>'<div class="catcher-basket-cell">'+(c===catcherLane?'<span class="catcher-basket">🧺</span>':'')+'</div>').join('')+'</div>';
+}
+function finishGiftCatcher(reason){
+ if(catcherInterval){clearInterval(catcherInterval);catcherInterval=null;}
+ const best=Number(localStorage.getItem(catcherBestKey())||0),record=Math.max(best,catcherScore);localStorage.setItem(catcherBestKey(),String(record));
+ const board=document.getElementById('catcherBoard'),combo=document.getElementById('catcherCombo');
+ const score=document.getElementById('catcherScore'),time=document.getElementById('catcherTime'),lives=document.getElementById('catcherLives'),bestNode=document.getElementById('catcherBest');
+ if(score)score.textContent=String(catcherScore);if(time)time.textContent=catcherTime+'s';if(lives)lives.textContent='❤️'.repeat(catcherLives)+'🖤'.repeat(3-catcherLives);if(bestNode)bestNode.textContent=String(record);
+ if(board)board.innerHTML='<div class="catcher-ready catcher-result"><span>'+(reason==='time'?'🏁':'💥')+'</span><b>'+(reason==='time'?'TIME UP!':'GAME OVER!')+'</b><strong>'+catcherScore+' POINTS</strong><small>'+(catcherScore>best?'🏆 NEW PERSONAL BEST!':'Best score: '+record)+'</small><button type="button" class="pill-btn" id="startGiftCatcher">PLAY AGAIN</button></div>';
+ if(combo)combo.textContent=catcherScore>best?'🏆 New record! You are the Gift Catcher champion!':'✨ Nice try! One more round?';
+}
+function catcherStep(){
+ catcherRows.shift();catcherRows.push(['','','']);
+ const lane=Math.floor(Math.random()*3),kind=Math.random()<.76?'gift':'bomb';catcherRows[0][lane]=kind;
+ const bottom=catcherRows[catcherRows.length-1][catcherLane];
+ if(bottom==='gift'){catcherScore+=10;catcherCombo++;if(catcherCombo>0&&catcherCombo%5===0){catcherScore+=25;const combo=document.getElementById('catcherCombo');if(combo)combo.textContent='🔥 '+catcherCombo+' COMBO! +25 BONUS';}}
+ else if(bottom==='bomb'){catcherLives--;catcherCombo=0;const combo=document.getElementById('catcherCombo');if(combo)combo.textContent='💥 Bomb! Watch out!';}
+ else {catcherCombo=0;}
+ const score=document.getElementById('catcherScore'),lives=document.getElementById('catcherLives');if(score)score.textContent=String(catcherScore);if(lives)lives.textContent='❤️'.repeat(catcherLives)+'🖤'.repeat(3-catcherLives);
+ renderCatcherBoard();if(catcherLives<=0)finishGiftCatcher('lives');
+}
+function startGiftCatcher(){
+ if(catcherInterval)clearInterval(catcherInterval);
+ catcherScore=0;catcherTime=45;catcherLives=3;catcherLane=1;catcherCombo=0;catcherTick=0;catcherRows=Array.from({length:5},()=>['','','']);
+ const score=document.getElementById('catcherScore'),time=document.getElementById('catcherTime'),lives=document.getElementById('catcherLives'),best=document.getElementById('catcherBest'),combo=document.getElementById('catcherCombo');
+ if(score)score.textContent='0';if(time)time.textContent='45s';if(lives)lives.textContent='❤️❤️❤️';if(best)best.textContent=localStorage.getItem(catcherBestKey())||'0';if(combo)combo.textContent='🎁 Catch gifts · Dodge bombs · Build combos!';
+ renderCatcherBoard();
+ catcherInterval=setInterval(()=>{catcherTick++;catcherTime--;const t=document.getElementById('catcherTime');if(t)t.textContent=catcherTime+'s';if(catcherTick%2===0)catcherStep();if(catcherTime<=0)finishGiftCatcher('time');},500);
+}
+function moveCatcher(delta){
+ if(!catcherInterval)return;catcherLane=Math.max(0,Math.min(2,catcherLane+delta));renderCatcherBoard();
+}
+function setLuckyMode(mode){
+ const dash=document.getElementById('luckyDashMode'),catcher=document.getElementById('luckyCatcherMode');
+ if(!dash||!catcher)return;const isCatcher=mode==='catcher';dash.hidden=isCatcher;catcher.hidden=!isCatcher;
+ document.querySelectorAll('[data-lucky-mode]').forEach(b=>b.classList.toggle('active',b.dataset.luckyMode===mode));
+ if(isCatcher){const best=document.getElementById('catcherBest');if(best)best.textContent=localStorage.getItem(catcherBestKey())||'0';}
+ if(catcherInterval&&!isCatcher){clearInterval(catcherInterval);catcherInterval=null;}
+}
 async function loadLikeDirectory(mode){
  const node=document.getElementById('likeDirectory');if(!node)return;
  node.textContent='Loading members…';
@@ -383,6 +427,9 @@ async function sendDirectMessage(){
  try{const c=window.mastiSupabase,u=await getCurrentUser();const {error}=await c.from('direct_messages').insert({sender_id:u.id,recipient_id:activeChatUser,body});if(error)throw error;input.value='';await loadChatThread();}catch(e){say('Message not sent: '+e.message);}
 }
 screen.addEventListener('click',async e=>{
+ const modeBtn=e.target.closest('[data-lucky-mode]');if(modeBtn){setLuckyMode(modeBtn.dataset.luckyMode);return;}
+ if(e.target.closest('#startGiftCatcher')){startGiftCatcher();return;}
+ const moveBtn=e.target.closest('[data-catcher-move]');if(moveBtn){moveCatcher(Number(moveBtn.dataset.catcherMove));return;}
  if(e.target.closest('#startLuckyGame')){startLuckyGame();return;}const luckyTarget=e.target.closest('[data-lucky-target]');if(luckyTarget&&luckyGameInterval){luckyGameScore++;luckyGameTarget=Math.floor(Math.random()*9);const score=document.getElementById('luckyGameScore');if(score)score.textContent=String(luckyGameScore);renderLuckyGameBoard();return;}const luckyBuy=e.target.closest('[data-buy-lucky-style]');if(luckyBuy){await buyLuckyGameStyle(luckyBuy.dataset.buyLuckyStyle,luckyBuy);return;}
  if(e.target.closest('#claimDailyRewardButton')){await claimDailyReward();return;}
  if(e.target.closest('#submitFeedbackButton')){await submitFeedback();return;}if(e.target.closest('#requestAccountDeletion')){await submitAccountDeletion();return;}if(e.target.closest('#cancelDeletionRequest')){const {data,error}=await window.mastiSupabase.rpc('cancel_my_deletion_request');if(error)say(error.message);else{say(data?'Request cancelled.':'No cancellable request.');await loadMyDeletionRequest();}return;}if(e.target.closest('#submitUserReport')){await submitMemberReport(window.mastiReportTarget);return;}const report=e.target.closest('[data-report-user]');if(report){window.mastiReportTarget=report.dataset.reportUser;previous=current;render('reportuser');return;}const block=e.target.closest('[data-block-user]');if(block){await blockMember(block.dataset.blockUser);return;}const unblock=e.target.closest('[data-unblock-user]');if(unblock){await unblockMember(unblock.dataset.unblockUser);return;}const settingToggle=e.target.closest('[data-setting-toggle]');if(settingToggle){const key='masti_setting_'+settingToggle.dataset.settingToggle,next=settingToggle.getAttribute('aria-pressed')!=='true';settingToggle.setAttribute('aria-pressed',String(next));localStorage.setItem(key,next?'1':'0');return;}const setLanguage=e.target.closest('[data-set-language]');if(setLanguage){localStorage.setItem('masti_app_language',setLanguage.dataset.setLanguage);say('Language preference saved. Full translation will be enabled in a later update.');return;}const filterToggle=e.target.closest('[data-toggle-home-filters]');if(filterToggle){const panel=document.getElementById('homeFilterPanel');if(panel){const opening=panel.hidden;panel.hidden=!opening;filterToggle.setAttribute('aria-expanded',String(opening));filterToggle.classList.toggle('is-open',opening);}return;}const homeTab=e.target.closest('[data-home-tab]');if(homeTab){setHomeCategory(homeTab.dataset.homeTab);return;}const homeFilter=e.target.closest('[data-home-filter]');if(homeFilter){homeTagFilter=homeFilter.dataset.homeFilter;screen.querySelectorAll('[data-home-filter]').forEach(x=>x.classList.toggle('selected',x===homeFilter));updateHomeFilterSummary();loadHomeCreators();return;}const homeRegion=e.target.closest('[data-home-region]');if(homeRegion){homeRegionFilter=homeRegion.dataset.homeRegion;screen.querySelectorAll('[data-home-region]').forEach(x=>x.classList.toggle('selected',x===homeRegion));updateHomeFilterSummary();loadHomeCreators();return;}const homeLanguage=e.target.closest('[data-home-language]');if(homeLanguage){homeLanguageFilter=homeLanguage.dataset.homeLanguage==='all'?'all':homeLanguage.dataset.homeLanguage;screen.querySelectorAll('[data-home-language]').forEach(x=>x.classList.toggle('selected',x===homeLanguage));updateHomeFilterSummary();loadHomeCreators();return;}if(e.target.closest('#viewerLiveChatSend')){await sendViewerLiveChat();return;}const hostViewers=e.target.closest('[data-host-viewers]');if(hostViewers){document.querySelector('.host-live-viewers-panel')?.scrollIntoView({behavior:'smooth',block:'start'});return;}const freeGift=e.target.closest('[data-send-free-gift]');if(freeGift){await sendFreeLiveGift(freeGift.dataset.sendFreeGift);return;}if(e.target.closest('#sendLiveGiftButton')){await sendSelectedLiveGift();return;}const equipItem=e.target.closest('[data-equip-cosmetic]');if(equipItem){await equipCosmetic(equipItem.dataset.equipCosmetic);return;}const bagTab=e.target.closest('[data-bag-tab]');if(bagTab){screen.querySelectorAll('[data-bag-tab]').forEach(x=>x.classList.toggle('selected',x===bagTab));const node=document.getElementById('myBagContent');if(node&&bagTab.dataset.bagTab==='gifts')await loadMyBag();else if(node)await loadCosmeticCategory(bagTab.dataset.bagTab);return;}const giftCategory=e.target.closest('[data-gift-category]');if(giftCategory){screen.querySelectorAll('[data-gift-category]').forEach(x=>x.classList.toggle('active',x===giftCategory));selectedGiftIndex=-1;const label=document.getElementById('giftSelectedLabel'),send=document.getElementById('sendLiveGiftButton');if(label)label.textContent='Choose a gift';if(send)send.disabled=true;renderGiftCatalogGrid();return;}const giftPick=e.target.closest('[data-select-gift]');if(giftPick){selectedGiftIndex=Number(giftPick.dataset.selectGift);screen.querySelectorAll('[data-select-gift]').forEach(x=>x.classList.toggle('selected',Number(x.dataset.selectGift)===selectedGiftIndex));const g=window.mastiGiftCatalog?.[selectedGiftIndex];const label=document.getElementById('giftSelectedLabel'),send=document.getElementById('sendLiveGiftButton');if(label&&g)label.textContent=g.name+' · '+Number(g.gem_cost).toLocaleString('en-IN')+' Gems';if(send)send.disabled=!g||!selectedPublicLive;return;}
@@ -801,6 +848,8 @@ monthly:`<div class="membership-page monthly-page reference-membership"><div cla
 
 language:`<div class="page-card"><h2>App language</h2><p>Choose the language for app labels.</p><div class="game-grid"><button class="game-tile" data-set-language="English">English</button><button class="game-tile" data-set-language="Hindi">हिन्दी</button><button class="game-tile" data-set-language="Bengali">বাংলা</button><button class="game-tile" data-set-language="Urdu">اردو</button></div></div>`,changeicon:`<div class="page-card"><h2>Change icon</h2><p class="owner-muted">Alternate app icons are not bundled in this build yet.</p></div>`,blocklist:`<div class="page-card"><h2>Blocklist</h2><p class="owner-muted">No blocked members are shown. Block management will be enabled when the blocklist service is connected.</p></div>`,about:`<div class="page-card"><h2>About Masti Masala Pro</h2><p>Connect, chat and share good vibes.</p><p class="owner-muted">Masti Masala Pro · Web version 84</p></div>`,deleteaccount:`<div class="page-card"><h2>Delete account</h2><p>Account deletion is a permanent action. It is not available in this build because a secure deletion and data-retention workflow has not been implemented.</p></div>`,privacy:`<div class="page-card"><h2>Privacy Policy</h2><p>We use account information to provide profiles, messaging, live features and payment records. Payment credentials are handled by the payment provider and must never be shared in chat.</p><p class="owner-muted">A complete published legal policy is required before public launch.</p></div>`,cache:`<div class="page-card"><h2>Clean Cache</h2><p>Reload the app to refresh cached interface assets.</p><button class="pill-btn" data-action="reload">Refresh app</button></div>`,switchaccounts:`<div class="page-card"><h2>Switch Accounts</h2><p>Sign out of the current account, then log in with another account.</p><button class="pill-btn" data-action="signout">Continue to account login</button></div>`,support:`<div class="page-card"><h2>☎️ Official Support</h2><p>Use Feedback to send a support request.</p><button class="pill-btn" data-action="feedback">Open Feedback</button></div>`,
 lucky:`<div class="lucky-arcade">
+ <div class="lucky-mode-switch"><button type="button" class="lucky-mode-btn active" data-lucky-mode="dash">🎯 Gift Dash</button><button type="button" class="lucky-mode-btn" data-lucky-mode="catcher">🧺 Gift Catcher</button></div>
+ <div id="luckyDashMode">
  <section class="lucky-hero"><div class="lucky-hero-orbit orbit-one"></div><div class="lucky-hero-orbit orbit-two"></div>
   <div class="lucky-hero-top"><span class="lucky-live-dot"></span> DAILY ARCADE <span class="lucky-free-pill">FREE TO PLAY</span></div>
   <div class="lucky-hero-art"><span class="lucky-spark spark-a">✦</span><span class="lucky-spark spark-b">✧</span><span class="lucky-big-gift">🎁</span><span class="lucky-gift-platform"></span></div>
@@ -814,6 +863,14 @@ lucky:`<div class="lucky-arcade">
  <section class="lucky-play-area"><div class="lucky-play-label"><b>🎯 CATCH THE GIFT</b><span>Tap the glowing tile!</span></div>
   <div id="luckyGameBoard" class="lucky-game-board"><div class="lucky-game-ready"><span>🎁</span><b>Ready to play?</b><small>30 seconds · 3 × 3 gift hunt</small><button type="button" class="pill-btn" id="startLuckyGame">LET'S PLAY <span>➜</span></button></div></div>
   <p id="luckyGameMessage" class="lucky-game-message" aria-live="polite">✨ Your next high score is waiting!</p>
+ </div>
+ <section id="luckyCatcherMode" class="lucky-catcher-mode" hidden>
+  <div class="catcher-hero"><div class="catcher-tag">ARCADE MODE 02 · FREE ENTRY</div><div class="catcher-art">🧺<span>🎁</span><i>✨</i></div><h2>Gift <em>Catcher</em></h2><p>Catch falling gifts. Dodge bombs. Build your combo!</p></div>
+  <div class="catcher-stats"><div><small>SCORE</small><b id="catcherScore">0</b></div><div><small>TIME</small><b id="catcherTime">45s</b></div><div><small>LIVES</small><b id="catcherLives">❤️❤️❤️</b></div><div><small>BEST</small><b id="catcherBest">0</b></div></div>
+  <div class="catcher-combo" id="catcherCombo">✨ Ready? Catch gifts, avoid bombs!</div>
+  <div id="catcherBoard" class="catcher-board"><div class="catcher-ready"><span>🧺</span><b>Ready to catch?</b><small>Move your basket left and right</small><button type="button" class="pill-btn" id="startGiftCatcher">START CATCHING</button></div></div>
+  <div class="catcher-controls"><button type="button" data-catcher-move="-1" aria-label="Move left">◀</button><div><b>MOVE BASKET</b><small>Catch 🎁 · Avoid 💣</small></div><button type="button" data-catcher-move="1" aria-label="Move right">▶</button></div>
+  <div class="catcher-howto"><span>🎁 +10 points</span><span>💣 Lose 1 life</span><span>🔥 5 combo = bonus</span></div>
  </section>
  <section class="lucky-game-shop"><div class="lucky-section-title"><div><small>MAKE IT YOURS</small><h3>✨ Style Collection</h3></div><span>💎 GEM SHOP</span></div>
   <p>Unlock exclusive looks and effects for your game.</p><div id="luckyGameShop" class="lucky-game-shop-grid">Loading collection…</div>
