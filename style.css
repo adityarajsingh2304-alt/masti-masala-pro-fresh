@@ -1792,3 +1792,13 @@ button:disabled{opacity:.55}
 .giftopen-reveal{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px}.giftopen-reveal>span{font-size:80px;animation:luckyGiftFloat 1s infinite}.giftopen-reveal>b{font-size:21px;color:#ffedc9}.giftopen-reveal>strong{font-size:16px;color:#ffdb83}.giftopen-reveal>small{font-size:10px;color:#cbb8d8}.giftopen-burst{font-size:25px}
 .giftopen-collection{margin:14px 0;padding:13px;border-radius:13px;background:#ffffff08}.giftopen-collection h3{margin:0 0 10px;color:#f7dda8}.gift-collection-chip{display:inline-block;margin:3px;padding:7px 9px;border-radius:18px;background:#a66be622;color:#f1dcff;font-size:10px}
 @media(max-width:360px){.arcade-game-art{width:54px;height:54px;flex-basis:54px}.arcade-game-copy b{font-size:13px}.arcade-game-copy small{font-size:9px}.runner-stats b,.fruit-stats b,.match-stats b{font-size:11px}.runner-controls button{font-size:9px}.ludo-player-list{grid-template-columns:1fr}}
+
+.ludo-board-shell{padding:10px;border-radius:16px;background:linear-gradient(145deg,#22182e,#120e1b);border:1px solid #e0b86c55;margin:4px 0 13px}
+.ludo-board{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(14,minmax(0,1fr));gap:2px;width:100%;aspect-ratio:1/1;padding:4px;border-radius:11px;background:#100c18}
+.ludo-board-cell{display:grid;place-items:center;min-width:0;min-height:0;border-radius:3px;background:#211a2b;color:#fff;font-size:clamp(7px,2.4vw,13px);overflow:hidden}
+.ludo-board-cell.ludo-track{background:linear-gradient(145deg,#fff0c7,#c7b38c);color:#2b1b30;border:1px solid #f8e1ae}
+.ludo-board-cell.ludo-home{border:1px solid #ffffff29;font-size:clamp(7px,2vw,12px)}
+.ludo-board-cell.red{background:#9f344b}.ludo-board-cell.green{background:#207d64}.ludo-board-cell.yellow{background:#b9872d}.ludo-board-cell.blue{background:#355ca5}
+.ludo-board-cell.ludo-center{background:linear-gradient(135deg,#7a4b9e,#d5a54d);color:#fff1bf;font-size:clamp(9px,2.5vw,14px)}
+.ludo-track-dot{opacity:.3;font-size:11px}.ludo-board-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding-top:9px;color:#d5c4df;font-size:9px}
+.ludo-board-cell.ludo-track:has(🔴){font-size:10px}
