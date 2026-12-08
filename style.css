@@ -1579,3 +1579,15 @@ button:disabled{opacity:.55}
 .home-filter-panel .home-filter-row{gap:6px;margin-bottom:8px}
 .home-filter-panel .home-chip{min-height:31px;padding:5px 11px!important;font-size:12px!important}
 @media(max-width:390px){.home-filter-toolbar{gap:7px}.home-filter-toggle{padding:6px 11px!important;font-size:12px!important}#homeFilterSummary{font-size:10px}.home-filter-panel{padding:10px}}
+
+/* App notifications */
+.app-notification-list{display:grid;gap:10px;margin-top:12px}
+.app-notification-row{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid rgba(210,174,90,.18);border-radius:15px;background:rgba(255,255,255,.025)}
+.app-notification-row.unread{background:rgba(190,145,50,.09);border-color:rgba(220,180,85,.38)}
+.app-notification-avatar{width:42px;height:42px;flex:0 0 42px}
+.app-notification-copy{display:grid;gap:5px;min-width:0;flex:1}
+.app-notification-copy>b{color:#f4dfad}
+.app-notification-copy>small{color:#bcb0c5;overflow-wrap:anywhere}
+.app-notification-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.app-notification-actions button{border:1px solid rgba(210,174,90,.35);border-radius:20px;background:transparent;color:#e8cc8e;padding:6px 11px;font-size:12px}
+.app-notification-dot{color:#d9b15c;font-size:11px}
