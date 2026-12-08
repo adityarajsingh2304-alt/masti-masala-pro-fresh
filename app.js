@@ -42,7 +42,7 @@ feed:{name:'Hot',html:`<div class="reference-home-head"><div class="reference-to
 follow:{name:'Follow',html:`<div class="page-card"><h2>Find people</h2><p>Follow members and see your following list.</p><div class="follow-search"><input id="peopleSearch" type="search" placeholder="Search members by name"><button class="pill-btn" id="searchPeopleButton" type="button">Search</button></div><div id="peopleList" aria-live="polite">Loading members…</div></div><div class="page-card"><h2>People you follow</h2><div id="followingList">Loading…</div></div>`},
 
 game:{name:'Game Centre',html:`<div class="arcade-centre">
- <section class="arcade-centre-hero"><span>✦ MASTI MASALA ARCADE ✦</span><h2>Game Centre</h2><p>Enter the arena, choose your cannon and play in full-screen landscape mode.</p><div class="arcade-centre-stats"><b>🎮 ARCADE</b><b>⚡ REAL-TIME ACTION</b><b>🏆 PERSONAL SCORE</b></div></section>
+ <section class="arcade-centre-hero"><span>✦ MASTI MASALA ARCADE ✦</span><h2>Game Centre</h2><p>Enter the arena, choose your cannon and play in full-screen portrait mode.</p><div class="arcade-centre-stats"><b>🎮 ARCADE</b><b>⚡ REAL-TIME ACTION</b><b>🏆 PERSONAL SCORE</b></div></section>
  <button class="arcade-featured-game" data-action="fisharena" type="button"><span class="arcade-feature-art">🚀</span><span class="arcade-feature-copy"><small>FEATURED · FULL-SCREEN BATTLE</small><b>Ocean Battle Arena</b><em>Move your aim · Fire · Defeat enemy fleets</em><strong>PLAY NOW　›</strong></span></button>
  <div class="arcade-section-title"><b>More games</b><small>New arenas are being prepared</small></div>
  <div class="arcade-coming-grid"><div><span>🎲</span><b>Classic Board</b><small>Coming soon</small></div><div><span>🏃</span><b>Endless Run</b><small>Coming soon</small></div><div><span>🍉</span><b>Fruit Slice</b><small>Coming soon</small></div><div><span>💎</span><b>Gem Puzzle</b><small>Coming soon</small></div></div>
@@ -1146,7 +1146,7 @@ screen.addEventListener('click',async e=>{const watch=e.target.closest('[data-wa
 back.addEventListener('click',()=>render(previous));document.getElementById('searchBtn').addEventListener('click',()=>{previous=current;render('search');});document.getElementById('topCoin').addEventListener('click',()=>{previous=current;render('gems')});render('me');
 
 /* Ocean Battle — animated fish-shooter arcade, inspired by the supplied reference video. */
-let fishArenaFrame=0,fishArenaRunning=false,fishArenaPaused=false,fishArenaScore=0,fishArenaLives=3,fishArenaLevel=1,fishArenaLast=0,fishArenaSpawn=0,fishArenaShots=[],fishArenaTargets=[],fishArenaBursts=[],fishArenaAim={x:480,y:250},fishArenaPower=1,fishArenaCoins=0;
+let fishArenaFrame=0,fishArenaRunning=false,fishArenaPaused=false,fishArenaScore=0,fishArenaLives=3,fishArenaLevel=1,fishArenaLast=0,fishArenaSpawn=0,fishArenaShots=[],fishArenaTargets=[],fishArenaBursts=[],fishArenaAim={x:270,y:480},fishArenaPower=1,fishArenaCoins=0;
 function stopFishArena(){fishArenaRunning=false;if(fishArenaFrame)cancelAnimationFrame(fishArenaFrame);fishArenaFrame=0;}
 
 function drawOceanArenaBackground(ctx,W,H,ts){
