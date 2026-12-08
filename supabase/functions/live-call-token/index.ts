@@ -182,7 +182,7 @@ Deno.serve(async (req: Request) => {
       const sessionId = String(body?.session_id ?? "");
       if (!isUuid(sessionId)) return json({ error: "Valid session_id required" }, 400);
       const { data: call, error } = await db.from("live_call_sessions")
-        .select("id,status,caller_user_id,host_user_id,room_name,public_live_room_id")
+        .select("id,status,caller_user_id,host_user_id,room_name,public_live_room_id,billed_minutes,billed_gems,accepted_at,ended_at")
         .eq("id", sessionId).maybeSingle();
       if (error) throw error;
       if (!call || (call.caller_user_id !== user.id && call.host_user_id !== user.id))
@@ -191,7 +191,21 @@ Deno.serve(async (req: Request) => {
         const billing = await billCall(sessionId, user.id);
         return json({ session_id: call.id, status: billing.status ?? call.status,
           billed_minutes: billing.billed_minutes ?? 0, billed_gems: billing.billed_gems ?? 0,
+          duration_seconds: billing.duration_seconds ?? null,
+          host_gems: billing.host_gems ?? null, platform_gems: billing.platform_gems ?? null,
           balance_gems: billing.balance_gems ?? null, should_end: !!billing.should_end });
+      }
+      if (call.status === "ended") {
+        const { data: ledger, error: ledgerError } = await db.from("host_earnings_ledger")
+          .select("duration_seconds,gross_gems,host_gems,platform_gems")
+          .eq("call_id", sessionId).maybeSingle();
+        if (ledgerError) throw ledgerError;
+        return json({ session_id: call.id, status: call.status,
+          billed_minutes: call.billed_minutes ?? 0, billed_gems: ledger?.gross_gems ?? call.billed_gems ?? 0,
+          duration_seconds: ledger?.duration_seconds ?? (call.accepted_at && call.ended_at
+            ? Math.max(0, Math.ceil((new Date(call.ended_at).getTime()-new Date(call.accepted_at).getTime())/1000)) : 0),
+          host_gems: ledger?.host_gems ?? 0, platform_gems: ledger?.platform_gems ?? 0,
+          summary_persisted: true });
       }
       return json({ session_id: call.id, status: call.status });
     }
