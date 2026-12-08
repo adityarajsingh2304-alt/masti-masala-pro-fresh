@@ -815,18 +815,17 @@ async function refreshHostLiveData(){if(current!=='hostlive'||!hostActiveLiveId)
 async function sendHostLiveChat(){const input=document.getElementById('hostLiveChatInput'),message=input?.value.trim();if(!message||!hostActiveLiveId)return;try{const c=window.mastiSupabase;const {error}=await c.rpc('live_send_chat',{p_live_room_id:hostActiveLiveId,p_message:message,p_message_type:'text'});if(error)throw error;input.value='';await refreshHostLiveData();}catch(e){say('Message not sent: '+e.message);}}
 
 /* Live Ocean Battle — host-authoritative shared game over Supabase private Broadcast. */
-let liveGameChannel=null,liveGameRole=null,liveGameRoomId=null,liveGameState=null,liveGameFrame=0,liveGameLastFrame=0,liveGameLastSync=0,liveGameUser=null;
+let liveGameChannel=null,liveGameRole=null,liveGameRoomId=null,liveGameState=null,liveGameFrame=0,liveGameLastFrame=0,liveGameLastSync=0,liveGameUser=null,liveGameLastShotAt=0;
 const LIVE_GAME_W=960,LIVE_GAME_H=540;
 function liveGameTopic(roomId){return 'live-game:'+String(roomId||'');}
 async function liveGameConnect(roomId,role){
  const c=window.mastiSupabase;if(!c)throw new Error('Supabase is not ready for Live games.');
- if(liveGameChannel){await c.removeChannel(liveGameChannel);liveGameChannel=null;}
+ if(liveGameChannel){await c.removeChannel(liveGameChannel);liveGameChannel=null;}liveGameRole=null;liveGameRoomId=null;
  const {data:{session},error:sessionError}=await c.auth.getSession();if(sessionError||!session?.access_token)throw new Error('Please sign in again to join the Live game.');
  c.realtime.setAuth(session.access_token);
  const {data:{user},error:userError}=await c.auth.getUser();if(userError||!user)throw new Error('Could not verify your account.');
  const {data:profile}=await c.from('profiles').select('display_name').eq('id',user.id).maybeSingle();
  liveGameUser={id:user.id,name:profile?.display_name||user.user_metadata?.full_name||user.email?.split('@')[0]||'Player'};
- liveGameRoomId=roomId;liveGameRole=role;
  const channel=c.channel(liveGameTopic(roomId),{config:{private:true,broadcast:{ack:false,self:false}}});
  channel.on('broadcast',{event:'game_state'},message=>{
   const state=message?.payload||message;
@@ -853,7 +852,7 @@ async function liveGameConnect(roomId,role){
   });
   setTimeout(()=>{if(!settled){settled=true;reject(new Error('Live game connection timed out.'));}},12000);
  });
- liveGameChannel=channel;
+ liveGameChannel=channel;liveGameRoomId=roomId;liveGameRole=role;
  return liveGameUser;
 }
 async function liveGameSend(event,payload){
@@ -965,7 +964,7 @@ async function joinSelectedPublicLive(){
  const msg=document.getElementById('viewerLiveMessage'),video=document.getElementById('viewerLiveVideo');if(!selectedPublicLive||!msg||!video)return;
  try{msg.textContent='Connecting to public Live…';const data=await callLiveApi({action:'join_live',live_room_id:selectedPublicLive.id});const LK=await getLiveKit();const room=new LK.Room({adaptiveStream:true,dynacast:true});
  room.on('trackSubscribed',track=>{if(track.kind==='video'){track.attach(video);video.autoplay=true;video.playsInline=true;video.play?.().catch(()=>{});}else if(track.kind==='audio'){const audio=track.attach();audio.autoplay=true;audio.play?.().catch(()=>{});}});room.on('trackUnsubscribed',track=>track.detach());const showHostBackSoon=()=>{const overlay=document.getElementById('viewerLivePauseOverlay'),label=document.getElementById('viewerLivePauseMessage');if(label)label.textContent=(selectedPublicLive.host?.display_name||'Host')+' · Will be back soon';if(overlay)overlay.hidden=false;};const hideHostBackSoon=()=>{const overlay=document.getElementById('viewerLivePauseOverlay');if(overlay)overlay.hidden=true;};room.on('trackMuted',(publication)=>{if(publication.kind==='video'||publication.track?.kind==='video')showHostBackSoon();});room.on('trackUnmuted',(publication)=>{if(publication.kind==='video'||publication.track?.kind==='video')hideHostBackSoon();});await room.connect(data.livekit_url,data.participant_token);viewerPublicRoom=room;
- const c=window.mastiSupabase;const {error:presenceError}=await c.rpc('live_join_room_presence',{p_live_room_id:selectedPublicLive.id});if(presenceError)throw presenceError;await liveGameConnect(selectedPublicLive.id,'viewer');attachViewerLiveGameControls();
+ const c=window.mastiSupabase;const {error:presenceError}=await c.rpc('live_join_room_presence',{p_live_room_id:selectedPublicLive.id});if(presenceError)throw presenceError;try{await liveGameConnect(selectedPublicLive.id,'viewer');attachViewerLiveGameControls();}catch(gameJoinError){console.warn('Live game channel unavailable',gameJoinError);msg.textContent='Live connected. Multiplayer game channel is temporarily unavailable.';}
  const welcome=await callLiveApi({action:'ai_live_welcome',live_room_id:selectedPublicLive.id});const {error:welcomeError}=await c.rpc('live_send_chat',{p_live_room_id:selectedPublicLive.id,p_message:welcome.message,p_message_type:'ai_welcome'});if(welcomeError)throw welcomeError;
  await refreshViewerLiveChat();clearInterval(liveChatTimer);liveChatTimer=setInterval(refreshViewerLiveChat,2500);clearInterval(livePresenceTimer);livePresenceTimer=setInterval(async()=>{try{await c.rpc('live_heartbeat',{p_live_room_id:selectedPublicLive.id});}catch(e){}},15000);
  msg.textContent='Watching '+(selectedPublicLive.host?.display_name||'host')+'. You can chat and send gifts.';
