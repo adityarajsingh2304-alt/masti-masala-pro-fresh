@@ -1994,3 +1994,6 @@ body.live-room-open .host-live-stage-full{display:flex;flex-direction:column;jus
 .arcade-coming-soon-page .arcade-coming-grid>div{min-height:112px;justify-content:center;gap:7px}
 .arcade-coming-soon-page .arcade-coming-grid>div small{color:#eac77e;font-size:9px;font-weight:900;letter-spacing:.8px}
 .host-live-games-panel button:disabled{opacity:.65;cursor:not-allowed}
+
+/* Private one-to-one call timer */
+.private-call-timer{display:inline-flex;align-items:center;justify-content:center;min-width:92px;margin:10px auto;padding:8px 18px;border:1px solid rgba(230,190,90,.55);border-radius:999px;background:rgba(213,166,59,.12);color:#f4d889;font:700 20px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;font-variant-numeric:tabular-nums;box-shadow:0 0 18px rgba(213,166,59,.12)}
