@@ -894,8 +894,8 @@ function liveGameHostLoop(){
   if(!liveGameState.paused){
    liveGameState.spawn=(liveGameState.spawn||0)+dt;
    if(liveGameState.spawn>Math.max(16,40-(liveGameState.level||1)*1.2)){
-    const fromLeft=Math.random()>.5,big=Math.random()>.84;
-    liveGameState.targets.push({x:fromLeft?-65:LIVE_GAME_W+65,y:65+Math.random()*390,vx:(fromLeft?1:-1)*(big?1.05:1.45+Math.random()*1.5),r:big?39:20+Math.random()*16,hp:big?4:1,max_hp:big?4:1,value:big?150:10+Math.floor(Math.random()*35),phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),colors:[['#ffbd55','#e66b29'],['#62e6e6','#1687b5'],['#ff86c7','#c23e91'],['#b8ee70','#559b3d'],['#c0a2ff','#7154c9']][Math.floor(Math.random()*5)]});
+    const boss=Number(liveGameState.level||1)>=3&&Number(liveGameState.level||1)%3===0&&Math.random()>.94,big=boss||Math.random()>.84,fromLeft=Math.random()>.5;
+    liveGameState.targets.push({x:fromLeft?-70:LIVE_GAME_W+70,y:65+Math.random()*390,vx:(fromLeft?1:-1)*(boss?.8:big?1.05:1.45+Math.random()*1.5),r:boss?52:big?39:20+Math.random()*16,hp:boss?12:big?4:1,max_hp:boss?12:big?4:1,value:boss?500:big?150:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),colors:boss?['#d6a1ff','#713bd0']:[['#ffbd55','#e66b29'],['#62e6e6','#1687b5'],['#ff86c7','#c23e91'],['#b8ee70','#559b3d'],['#c0a2ff','#7154c9']][Math.floor(Math.random()*5)]});
     liveGameState.spawn=0;
    }
    liveGameState.targets.forEach(f=>{f.x+=f.vx*dt;f.y+=Math.sin(ts*.002+(f.phase||f.y))*.55*dt;});
@@ -1181,6 +1181,7 @@ function drawArcadeFish(ctx,f,ts){
  // mouth
  ctx.strokeStyle='rgba(71,32,48,.7)';ctx.lineWidth=Math.max(1,r*.045);ctx.beginPath();ctx.arc(r*.88,r*.14,r*.1,.2,1.35);ctx.stroke();
  if(f.hp>1){ctx.fillStyle='#06243d';ctx.fillRect(-r,-r-12,r*2,5);ctx.fillStyle='#65f0b0';ctx.fillRect(-r,-r-12,r*2*Math.max(0,f.hp/f.max_hp||f.hp/f.maxHp),5);}
+ if(f.boss){ctx.fillStyle='#ffe27a';ctx.font='900 '+Math.max(10,r*.28)+'px Arial';ctx.textAlign='center';ctx.fillText('BOSS',0,-r-20);}
  ctx.restore();
 }
 function drawArcadeCannon(ctx,x,y,aimX,aimY,ts){
@@ -1200,8 +1201,8 @@ function loadFishArena(){
  const score=document.getElementById('fishArenaScore'),lives=document.getElementById('fishArenaLives'),level=document.getElementById('fishArenaLevel'),power=document.getElementById('fishArenaPower');
  const palettes=[['#ffb347','#f36b32'],['#56d6df','#177da8'],['#ff83bd','#b83b8a'],['#b8e66b','#559b3d'],['#b79bff','#6b54c8'],['#ffd96a','#d98b25']];
  const spawn=()=>{
-  const big=Math.random()>.84,fromLeft=Math.random()>.5,r=big?37:18+Math.random()*17,dir=fromLeft?1:-1;
-  fishArenaTargets.push({x:fromLeft?-55:W+55,y:75+Math.random()*350,vx:dir*(big?1.05:1.5+Math.random()*1.65),r,colors:palettes[Math.floor(Math.random()*palettes.length)],hp:big?3:1,maxHp:big?3:1,value:big?100:10+Math.floor(Math.random()*35),phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),dir});
+  const boss=fishArenaLevel>=3&&fishArenaLevel%3===0&&Math.random()>.94,big=boss||Math.random()>.84,fromLeft=Math.random()>.5,r=boss?52:big?37:18+Math.random()*17,dir=fromLeft?1:-1;
+  fishArenaTargets.push({x:fromLeft?-65:W+65,y:75+Math.random()*350,vx:dir*(boss?.82:big?1.05:1.5+Math.random()*1.65),r,colors:boss?['#d6a1ff','#713bd0']:palettes[Math.floor(Math.random()*palettes.length)],hp:boss?12:big?3:1,maxHp:boss?12:big?3:1,value:boss?500:big?100:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),dir});
  };
  const drawFish=(f,ts)=>drawArcadeFish(ctx,f,ts);
  const drawCannon=(x,y,aim,side)=>drawArcadeCannon(ctx,x,y,aim.x,aim.y,performance.now());
