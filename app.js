@@ -893,18 +893,28 @@ function liveGameHostLoop(){
   const dt=Math.min(2,(ts-liveGameLastFrame)/16.67||1);liveGameLastFrame=ts;
   if(!liveGameState.paused){
    liveGameState.spawn=(liveGameState.spawn||0)+dt;
-   if(liveGameState.spawn>Math.max(16,40-(liveGameState.level||1)*1.2)){
-    const boss=Number(liveGameState.level||1)>=3&&Number(liveGameState.level||1)%3===0&&Math.random()>.94,big=boss||Math.random()>.84,fromLeft=Math.random()>.5;
-    liveGameState.targets.push({x:fromLeft?-70:LIVE_GAME_W+70,y:90+Math.random()*780,vx:(fromLeft?1:-1)*(boss?.8:big?1.05:1.45+Math.random()*1.5),r:boss?52:big?39:20+Math.random()*16,hp:boss?12:big?4:1,max_hp:boss?12:big?4:1,value:boss?500:big?150:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),colors:boss?['#d6a1ff','#713bd0']:[['#ffbd55','#e66b29'],['#62e6e6','#1687b5'],['#ff86c7','#c23e91'],['#b8ee70','#559b3d'],['#c0a2ff','#7154c9']][Math.floor(Math.random()*5)]});
+   if(liveGameState.spawn>Math.max(20,52-(liveGameState.level||1)*1.1)){
+    const lv=Number(liveGameState.level||1),boss=lv>=3&&lv%3===0&&Number(liveGameState.boss_level||0)!==lv;
+    if(boss){
+     liveGameState.targets.push({x:LIVE_GAME_W+125,y:LIVE_GAME_H*.5,vx:-.72,vy:0,r:61,hp:22+lv*2,max_hp:22+lv*2,value:1200,boss:true,phase:Math.random()*6.28,kind:3,colors:['#d6a1ff','#713bd0'],amp:18,seed:Math.random()*8});
+     liveGameState.boss_level=lv;
+    }else{
+     const count=2+Math.min(3,Math.floor(lv/2)),fromLeft=Math.random()>.5,dir=fromLeft?1:-1;
+     const palettes=[['#ffb347','#f36b32'],['#56d6df','#177da8'],['#ff83bd','#b83b8a'],['#b8e66b','#559b3d'],['#b79bff','#6b54c8'],['#ffd96a','#d98b25']];
+     for(let i=0;i<count;i++){
+      const big=Math.random()>.82,r=big?39:20+Math.random()*13;
+      liveGameState.targets.push({x:fromLeft?-r*2:LIVE_GAME_W+r*2,y:115+Math.random()*(LIVE_GAME_H-230),vx:dir*(1.35+Math.random()*1.7+lv*.05),vy:(Math.random()-.5)*.5,r,hp:big?3:1,max_hp:big?3:1,value:big?100:10+Math.floor(Math.random()*35),boss:false,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),colors:palettes[Math.floor(Math.random()*palettes.length)],amp:12+Math.random()*25,seed:Math.random()*8});
+     }
+    }
     liveGameState.spawn=0;
    }
-   liveGameState.targets.forEach(f=>{f.x+=f.vx*dt;f.y+=Math.sin(ts*.002+(f.phase||f.y))*.55*dt;});
+   liveGameState.targets.forEach(f=>{f.x+=f.vx*dt;f.y+=(f.vy||0)*dt+Math.sin(ts*.0018+(f.phase||f.y))*Math.min(1.1,(f.amp||18)*.035)*dt;if(f.y<f.r+18||f.y>LIVE_GAME_H-f.r-18)f.vy=-(f.vy||0);});
    liveGameState.bursts=(liveGameState.bursts||[]).map(b=>({...b,life:b.life-dt})).filter(b=>b.life>0);
    liveGameState.shots.forEach(p=>{
     p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
     if(p.dead)return;
     for(const f of liveGameState.targets){
-     if(Math.hypot(f.x-p.x,f.y-p.y)<f.r+8){p.dead=true;f.hp--;liveGameState.bursts.push({x:p.x,y:p.y,life:12,radius:9});if(f.hp<=0){liveGameState.bursts.push({x:f.x,y:f.y,life:34,radius:f.r*.7,text:'+'+f.value});const who=liveGameState.players[p.owner_id]||(liveGameState.players[p.owner_id]={name:p.owner_name||'Player',score:0});who.score=Number(who.score||0)+f.value;liveGameState.total_score=Number(liveGameState.total_score||0)+f.value;liveGameState.targets=liveGameState.targets.filter(x=>x!==f);}break;}
+     if(Math.hypot(f.x-p.x,f.y-p.y)<f.r+8){p.dead=true;f.hp--;liveGameState.bursts.push({x:p.x,y:p.y,life:13,maxLife:13,radius:9,spin:Math.random()});if(f.hp<=0){liveGameState.bursts.push({x:f.x,y:f.y,life:35,maxLife:35,radius:f.r*.7,text:'+'+f.value,spin:0});const who=liveGameState.players[p.owner_id]||(liveGameState.players[p.owner_id]={name:p.owner_name||'Player',score:0});who.score=Number(who.score||0)+f.value;liveGameState.total_score=Number(liveGameState.total_score||0)+f.value;liveGameState.targets=liveGameState.targets.filter(x=>x!==f);}break;}
     }
    });
    liveGameState.targets=liveGameState.targets.filter(f=>f.x>-100&&f.x<LIVE_GAME_W+100&&f.hp>0);
@@ -920,8 +930,8 @@ async function startHostLiveOceanBattle(){
  if(!hostActiveLiveId)return say('Start your Live broadcast first.');
  try{
   if(liveGameRole!=='host'||liveGameRoomId!==hostActiveLiveId)await liveGameConnect(hostActiveLiveId,'host');
-  liveGameState={active:true,paused:false,score:0,total_score:0,level:1,spawn:0,targets:[],shots:[],bursts:[],players:{},started_at:new Date().toISOString()};
-  const overlay=document.getElementById('hostLiveGameOverlay');if(overlay)overlay.hidden=false;const showGame=document.getElementById('hostLiveShowOceanBattle');if(showGame)showGame.hidden=false;const hostCanvas=document.getElementById('hostLiveGameCanvas');if(hostCanvas)hostCanvas.onpointerdown=e=>{e.preventDefault();const r=hostCanvas.getBoundingClientRect();const x=Math.max(0,Math.min(LIVE_GAME_W,(e.clientX-r.left)/r.width*LIVE_GAME_W)),y=Math.max(0,Math.min(LIVE_GAME_H,(e.clientY-r.top)/r.height*LIVE_GAME_H));liveGameAddShot(x,y,liveGameUser?.id||'host',liveGameUser?.name||'Host');};
+  liveGameState={active:true,paused:false,score:0,total_score:0,level:1,spawn:0,boss_level:0,targets:[],shots:[],bursts:[],players:{},started_at:new Date().toISOString()};
+  const overlay=document.getElementById('hostLiveGameOverlay');if(overlay)overlay.hidden=false;const showGame=document.getElementById('hostLiveShowOceanBattle');if(showGame)showGame.hidden=false;const hostCanvas=document.getElementById('hostLiveGameCanvas');if(hostCanvas)hostCanvas.onpointerdown=e=>{e.preventDefault();const r=hostCanvas.getBoundingClientRect();const x=Math.max(0,Math.min(LIVE_GAME_W,(e.clientX-r.left)/r.width*LIVE_GAME_W)),y=Math.max(0,Math.min(LIVE_GAME_H,(e.clientY-r.top)/r.height*LIVE_GAME_H));liveGameAddShot(x,y,liveGameUser?.id||'host',liveGameUser?.name||'Host');playOceanSound('fire');};
   await liveGameSend('game_state',liveGameState);liveGameHostLoop();toggleHostLiveGames();
   say('Ocean Battle is now live for your viewers!');
  }catch(e){say('Could not start multiplayer game: '+e.message);}
