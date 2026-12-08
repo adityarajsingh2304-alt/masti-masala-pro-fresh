@@ -1917,3 +1917,5 @@ body.live-room-open .host-live-stage-full{display:flex;flex-direction:column;jus
 .host-live-games-panel b{font:700 16px Georgia,serif;color:#ffe5a0}
 .host-live-games-panel button{min-height:38px;border:1px solid #554265;border-radius:11px;background:#20172b;color:#fff;padding:8px;text-align:left}
 @media(max-width:390px){.host-live-bottom{gap:4px;padding-left:6px;padding-right:6px}.host-live-bottom button{font-size:9px;padding:6px 7px;min-height:32px}.host-live-bottom input{flex-basis:100px}}
+
+.host-return-live{position:sticky;top:4px;z-index:30;display:block;width:100%;margin:4px 0 12px;padding:12px;border:1px solid #d7b45c;border-radius:12px;background:#21162b;color:#ffe6a1;font-weight:800}
