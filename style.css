@@ -2105,3 +2105,99 @@ body.live-room-open #privateCallPanel .private-call-video{flex:1;min-height:0;di
 body.live-room-open #privateCallPanel .private-call-video video{position:absolute;width:100%;height:100%;inset:0;aspect-ratio:auto;object-fit:cover;border-radius:16px}
 body.live-room-open #privateCallPanel #privateLocalVideo{width:28%;height:auto;aspect-ratio:3/4;left:auto;right:12px;top:12px;bottom:auto;z-index:3;border:2px solid #e8c779}
 body.live-room-open #privateCallPanel #endPrivateCall{min-height:48px;border-radius:28px}
+
+
+/* v2026-12-09: immersive full-screen public Live and natural-distance video framing. */
+body.live-room-open .host-live-page{
+  padding:0!important;
+  margin:0!important;
+}
+body.live-room-open .host-live-stage-full{
+  position:fixed!important;
+  z-index:180!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  background:#050505!important;
+  box-shadow:none!important;
+}
+body.live-room-open .host-live-stage-full>video#hostLiveVideo{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:scaleX(-1)!important;
+  background:#050505!important;
+}
+body.live-room-open .host-live-topline{
+  top:calc(env(safe-area-inset-top) + 12px)!important;
+  left:14px!important;
+  right:14px!important;
+}
+body.live-room-open .host-live-hostlabel{
+  top:calc(env(safe-area-inset-top) + 62px)!important;
+  left:16px!important;
+}
+body.live-room-open .host-live-bottom{
+  left:10px!important;
+  right:10px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 12px)!important;
+  flex-wrap:wrap!important;
+  padding:9px!important;
+  border:1px solid #ffffff35!important;
+  border-radius:18px!important;
+  background:linear-gradient(180deg,#100b18d9,#09070df2)!important;
+  backdrop-filter:blur(12px)!important;
+}
+body.live-room-open .host-live-bottom button{
+  min-height:40px!important;
+  padding:9px 11px!important;
+}
+body.live-room-open .host-live-bottom input{
+  flex:1 1 52%!important;
+  min-height:40px!important;
+}
+body.live-room-open .host-live-chat-list{
+  bottom:calc(env(safe-area-inset-bottom) + 128px)!important;
+  max-height:28%!important;
+}
+body.live-room-open .host-live-viewers-panel,
+body.live-room-open .host-live-page>.incoming-call-panel,
+body.live-room-open #hostLiveMessage{
+  display:none!important;
+}
+/* Keep both ends of a private call immersive while avoiding unnecessary crop.
+   The source camera must be physically farther away to capture more of the body. */
+#chatCallOverlay .chat-call-video-stage,
+body.live-room-open #privateCallPanel .private-call-video{
+  background:#050505!important;
+}
+#chatCallRemoteVideo,
+#chatCallLocalVideo,
+body.live-room-open #privateCallPanel #privateRemoteVideo,
+body.live-room-open #privateCallPanel #privateLocalVideo{
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#050505!important;
+}
+#chatCallOverlay .chat-call-video-stage{
+  border-radius:0!important;
+}
+body.live-room-open #privateCallPanel .private-call-video video{
+  border-radius:0!important;
+}
+@media(max-width:520px){
+  body.live-room-open .host-live-bottom{gap:6px!important}
+  body.live-room-open .host-live-bottom button{font-size:10px!important}
+}
