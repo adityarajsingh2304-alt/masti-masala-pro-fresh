@@ -1057,7 +1057,7 @@ function loadFishArena(){
   const sx=x<W/2?54:W-54,sy=H/2,dx=x-sx,dy=y-sy,len=Math.max(1,Math.hypot(dx,dy)),speed=12.5;
   for(let k=0;k<fishArenaPower;k++)fishArenaShots.push({x:sx,y:sy,vx:dx/len*speed+(k-(fishArenaPower-1)/2)*.7,vy:dy/len*speed,life:100,dead:false});
  };
- const point=e=>{const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))};};
+ const point=e=>{const r=canvas.getBoundingClientRect();if(window.matchMedia('(orientation: portrait)').matches)return{x:Math.max(0,Math.min(W,(e.clientY-r.top)/r.height*W)),y:Math.max(0,Math.min(H,(r.right-e.clientX)/r.width*H))};return{x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))};};
  canvas.onpointerdown=e=>{e.preventDefault();const p=point(e);fire(p.x,p.y);};
  canvas.onpointermove=e=>{if(e.buttons){const p=point(e);fishArenaAim=p;}};
  const pause=document.getElementById('fishArenaPause');if(pause)pause.onclick=()=>{fishArenaPaused=!fishArenaPaused;pause.textContent=fishArenaPaused?'▶ Resume':'Ⅱ Pause';};
