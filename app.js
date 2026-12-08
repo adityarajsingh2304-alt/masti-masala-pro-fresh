@@ -129,7 +129,7 @@ function startGiftCatcher(){
  const score=document.getElementById('catcherScore'),time=document.getElementById('catcherTime'),lives=document.getElementById('catcherLives'),best=document.getElementById('catcherBest'),combo=document.getElementById('catcherCombo');
  if(score)score.textContent='0';if(time)time.textContent='45s';if(lives)lives.textContent='❤️❤️❤️';if(best)best.textContent=localStorage.getItem(catcherBestKey())||'0';if(combo)combo.textContent='🎁 Catch gifts · Dodge bombs · Build combos!';
  renderCatcherBoard();
- catcherInterval=setInterval(()=>{catcherTick++;catcherTime--;const t=document.getElementById('catcherTime');if(t)t.textContent=catcherTime+'s';if(catcherTick%2===0)catcherStep();if(catcherTime<=0)finishGiftCatcher('time');},500);
+ catcherInterval=setInterval(()=>{catcherTick++;if(catcherTick%2===0){catcherTime--;const t=document.getElementById('catcherTime');if(t)t.textContent=catcherTime+'s';catcherStep();if(catcherTime<=0&&catcherInterval)finishGiftCatcher('time');}},500);
 }
 function moveCatcher(delta){
  if(!catcherInterval)return;catcherLane=Math.max(0,Math.min(2,catcherLane+delta));renderCatcherBoard();
