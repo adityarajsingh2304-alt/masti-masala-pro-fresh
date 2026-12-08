@@ -46,6 +46,8 @@ jobs:
           java-version: '21'
       - name: Install Android SDK 36
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Install Capacitor dependencies
         run: npm install
       - name: Prepare web assets
@@ -76,7 +78,7 @@ jobs:
               'android.permission.RECORD_AUDIO',
               'android.permission.MODIFY_AUDIO_SETTINGS',
           ]
-          additions = ''.join(f'    <uses-permission android:name="{x}" />\\n' for x in permissions if f'android:name="{x}"' not in m)
+          additions = ''.join(f'    <uses-permission android:name="{x}" />\n' for x in permissions if f'android:name="{x}"' not in m)
           if additions:
               m = m.replace('<application', additions + '    <application', 1)
           manifest.write_text(m)
