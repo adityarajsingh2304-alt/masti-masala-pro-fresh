@@ -44,7 +44,7 @@ game:{name:'Game',html:`<div class="page-card"><h2>Games</h2><p>Play, collect re
 messages:{name:'Messages',html:`<div class="video-messages-page"><header class="video-messages-heading"><b>Messages</b><button type="button" data-action="callhistory" aria-label="Call history">☎</button></header><nav class="video-messages-tabs"><button class="selected" type="button" data-message-tab="messages">Messages</button><button type="button" data-message-tab="intimacy">Intimacy</button><button type="button" data-message-tab="notifications">Notifications</button></nav><section id="messagesTabPanel"><div class="video-inbox-toolbar"><span>Private messages</span><button id="refreshInbox" type="button">Refresh</button></div><div id="inboxList" aria-live="polite">Loading conversations…</div></section></div>`},
 me:{name:'Me',html:profile()}
 };
-function render(tab){current=tab;document.body.classList.toggle('chat-open',tab==='chat');const topBrand=document.querySelector('.brand-mark');if(topBrand&&tab!=='chat'){topBrand.src='brand-logo.jpg';topBrand.alt='Masti Masala Pro logo';topBrand.classList.remove('chat-peer-mark');topBrand.onerror=()=>{topBrand.onerror=null;topBrand.src='brand-logo.svg';};}let p=pages[tab]||{name:tab,html:detail(tab)};title.textContent=tab==='feed'?'':p.name;back.hidden=['feed','follow','game','messages','me'].includes(tab);screen.innerHTML=p.html;if(tab==='settings'){screen.querySelectorAll('[data-setting-toggle]').forEach(x=>{const saved=localStorage.getItem('masti_setting_'+x.dataset.settingToggle);if(saved!==null)x.setAttribute('aria-pressed',String(saved==='1'));});}if(tab==='giftgallery')loadGiftCatalog();if(tab==='bag')loadMyBag();if(tab==='search')loadSearchPeople();if(tab==='feed'){loadHomeFeed('popular');loadHomeCreators();}if(tab==='partyrooms')loadPartyRooms();if(tab==='partyroomlive')joinPartyRoom();if(tab==='edit')loadProfileEditor();if(tab==='hostapply')loadHostApplication();if(tab==='hoststudio')loadHostStudio();if(tab==='hostlive')loadHostLiveRoom();if(tab==='discover')loadPublicLiveList();if(tab==='watchlive')joinSelectedPublicLive();if(tab==='admin')loadAdminPanel();if(tab==='blocklist')loadBlocklist();if(tab==='deleteaccount')loadMyDeletionRequest();if(tab==='gems')loadGemPackages();if(tab==='monthly'||tab==='svip')loadMembershipPage();if(tab==='level')loadLevelProgress();if(tab==='signin'||tab==='reward')loadDailyReward();if(tab==='spin')loadLuckySpin();if(tab==='challenge')loadChallenges();if(tab==='treasure')loadDailyTreasure();if(tab==='me')refreshProfileCard();if(tab==='follow')loadFollowPeople();if(tab==='messages')loadInbox();if(tab==='chat')loadChatThread();if(tab==='earning')loadHostEarningsAccess();if(tab==='callhistory')loadCallHistory();if(tab==='likes')loadLikeDirectory('likes');if(tab==='likeme')loadLikeDirectory('likeme');document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+function render(tab){current=tab;document.body.classList.toggle('chat-open',tab==='chat');const topBrand=document.querySelector('.brand-mark');if(topBrand&&tab!=='chat'){topBrand.src='brand-logo.svg';topBrand.alt='Masti Masala Pro logo';topBrand.classList.remove('chat-peer-mark');topBrand.onerror=()=>{topBrand.onerror=null;topBrand.src='brand-logo.svg';};}let p=pages[tab]||{name:tab,html:detail(tab)};title.textContent=tab==='feed'?'':p.name;back.hidden=['feed','follow','game','messages','me'].includes(tab);screen.innerHTML=p.html;if(tab==='settings'){screen.querySelectorAll('[data-setting-toggle]').forEach(x=>{const saved=localStorage.getItem('masti_setting_'+x.dataset.settingToggle);if(saved!==null)x.setAttribute('aria-pressed',String(saved==='1'));});}if(tab==='giftgallery')loadGiftCatalog();if(tab==='bag')loadMyBag();if(tab==='search')loadSearchPeople();if(tab==='feed'){loadHomeFeed('popular');loadHomeCreators();}if(tab==='partyrooms')loadPartyRooms();if(tab==='partyroomlive')joinPartyRoom();if(tab==='edit')loadProfileEditor();if(tab==='hostapply')loadHostApplication();if(tab==='hoststudio')loadHostStudio();if(tab==='hostlive')loadHostLiveRoom();if(tab==='discover')loadPublicLiveList();if(tab==='watchlive')joinSelectedPublicLive();if(tab==='admin')loadAdminPanel();if(tab==='blocklist')loadBlocklist();if(tab==='deleteaccount')loadMyDeletionRequest();if(tab==='gems')loadGemPackages();if(tab==='monthly'||tab==='svip')loadMembershipPage();if(tab==='level')loadLevelProgress();if(tab==='signin'||tab==='reward')loadDailyReward();if(tab==='spin')loadLuckySpin();if(tab==='challenge')loadChallenges();if(tab==='treasure')loadDailyTreasure();if(tab==='me')refreshProfileCard();if(tab==='follow')loadFollowPeople();if(tab==='messages')loadInbox();if(tab==='chat')loadChatThread();if(tab==='earning')loadHostEarningsAccess();if(tab==='callhistory')loadCallHistory();if(tab==='likes')loadLikeDirectory('likes');if(tab==='likeme')loadLikeDirectory('likeme');document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
 
 
 let activeChatUser=null,activeChatName='Member',activeCreator=null;let liveChatTimer=null,livePresenceTimer=null,hostLiveRefreshTimer=null,liveChatSending=false,chatThreadRefreshTimer=null;
@@ -206,25 +206,56 @@ async function sendChatAttachment(file){
  }
 }
  
-let chatSelectedGiftId=null,chatCallSessionId=null,chatCallPoll=null,chatCallRoom=null,chatRecordingStream=null,chatMediaRecorder=null,chatVoiceChunks=[];
+let chatSelectedGiftId=null,chatGiftRecipientLiveRoomId=null,chatCallSessionId=null,chatCallPoll=null,chatCallRoom=null,chatRecordingStream=null,chatMediaRecorder=null,chatVoiceChunks=[];
 function closeChatFeatureOverlays(){document.querySelectorAll('#chatGiftOverlay,#chatCallOverlay').forEach(x=>x.hidden=true);}
 async function openChatGiftPicker(){
  const overlay=document.getElementById('chatGiftOverlay'),grid=document.getElementById('chatGiftGrid'),balance=document.getElementById('chatGiftBalance'),status=document.getElementById('chatGiftStatus'),send=document.getElementById('chatSendGiftButton');
- if(!overlay||!grid)return;overlay.hidden=false;grid.innerHTML='Loading gifts…';if(status)status.textContent='';chatSelectedGiftId=null;if(send)send.disabled=true;
- try{const c=window.mastiSupabase,u=await getCurrentUser();const [{data:gifts,error},{data:wallet,error:we}]=await Promise.all([c.from('gift_catalog').select('id,name,emoji,gem_cost').eq('is_active',true).order('display_order'),c.from('gem_wallets').select('balance_gems').eq('user_id',u.id).maybeSingle()]);if(error)throw error;if(we)throw we;if(balance)balance.textContent=Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems available';
- grid.innerHTML=(gifts||[]).map(g=>'<button type="button" class="chat-gift-choice" data-chat-gift-pick="'+escapeUi(g.id)+'"><b>'+escapeUi(g.emoji||'🎁')+'</b><span>'+escapeUi(g.name)+'</span><small>'+Number(g.gem_cost).toLocaleString('en-IN')+' Gems</small></button>').join('')||'No gifts available';
- }catch(e){grid.textContent=e.message||'Could not load gifts.';}
+ if(!overlay||!grid)return;
+ overlay.hidden=false;grid.innerHTML='Loading gifts…';if(status)status.textContent='Checking host availability…';chatSelectedGiftId=null;chatGiftRecipientLiveRoomId=null;
+ if(send){send.disabled=true;send.textContent='Host offline';}
+ try{
+  const c=window.mastiSupabase,u=await getCurrentUser();
+  const [{data:gifts,error},{data:wallet,error:we},live]=await Promise.all([
+   c.from('gift_catalog').select('id,name,emoji,gem_cost').eq('is_active',true).order('display_order'),
+   c.from('gem_wallets').select('balance_gems').eq('user_id',u.id).maybeSingle(),
+   callLiveApi({action:'list_live'})
+  ]);
+  if(error)throw error;if(we)throw we;
+  const room=(live.rooms||[]).find(x=>x.host_user_id===activeChatUser);
+  chatGiftRecipientLiveRoomId=room?.id||null;
+  if(balance)balance.textContent=Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems available';
+  grid.innerHTML=(gifts||[]).map(g=>'<button type="button" class="chat-gift-choice" data-chat-gift-pick="'+escapeUi(g.id)+'" '+(room?'':'disabled')+'><b>'+escapeUi(g.emoji||'🎁')+'</b><span>'+escapeUi(g.name)+'</span><small>'+Number(g.gem_cost).toLocaleString('en-IN')+' Gems</small></button>').join('')||'No gifts available';
+  if(status)status.textContent=room?'Host is LIVE. Select a gift to send.':'This member is offline. Gifts can be sent when they go LIVE.';
+  if(send){send.disabled=true;send.textContent=room?'Select a gift':'Host offline';}
+ }catch(e){
+  chatGiftRecipientLiveRoomId=null;grid.textContent=e.message||'Could not load gifts.';
+  if(status)status.textContent='Could not verify host availability. Please try again.';
+  if(send){send.disabled=true;send.textContent='Unavailable';}
+ }
 }
 async function sendChatGift(){
- const status=document.getElementById('chatGiftStatus'),send=document.getElementById('chatSendGiftButton');if(!chatSelectedGiftId||!activeChatUser)return;
+ const status=document.getElementById('chatGiftStatus'),send=document.getElementById('chatSendGiftButton');
+ if(!chatSelectedGiftId||!activeChatUser||!chatGiftRecipientLiveRoomId)return;
  if(send){send.disabled=true;send.textContent='Sending…';}
- try{const live=await callLiveApi({action:'list_live'});const room=(live.rooms||[]).find(x=>x.host_user_id===activeChatUser);if(!room)throw new Error('This member is offline. Gifts can be sent when they are LIVE.');
- const c=window.mastiSupabase,u=await getCurrentUser(),key='chat-gift-'+crypto.randomUUID();
- const {data,error}=await c.rpc('send_live_gift',{p_live_room_id:room.id,p_gift_id:chatSelectedGiftId,p_idempotency_key:key});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result?.event_id)throw new Error('Gift delivery could not be confirmed.');
- await c.from('direct_messages').insert({sender_id:u.id,recipient_id:activeChatUser,body:'🎁 Sent '+result.gift_emoji+' '+result.gift_name+' · '+Number(result.gems_spent).toLocaleString('en-IN')+' Gems'});
- if(status)status.textContent='Gift sent successfully!';await loadChatThread();setTimeout(()=>{const o=document.getElementById('chatGiftOverlay');if(o)o.hidden=true;},700);
- }catch(e){if(status)status.textContent=e.message||'Gift could not be sent.';say(e.message||'Gift could not be sent.');}
- finally{if(send){send.disabled=!chatSelectedGiftId;send.textContent='Send Gift';}}
+ try{
+  const live=await callLiveApi({action:'list_live'});
+  const room=(live.rooms||[]).find(x=>x.host_user_id===activeChatUser);
+  if(!room){chatGiftRecipientLiveRoomId=null;throw new Error('Host has gone offline. Your Gems have not been charged.');}
+  const c=window.mastiSupabase,u=await getCurrentUser(),key='chat-gift-'+crypto.randomUUID();
+  const {data,error}=await c.rpc('send_live_gift',{p_live_room_id:room.id,p_gift_id:chatSelectedGiftId,p_idempotency_key:key});
+  if(error)throw error;
+  const result=Array.isArray(data)?data[0]:data;
+  if(!result?.event_id)throw new Error('Gift delivery could not be confirmed.');
+  const {error:messageError}=await c.from('direct_messages').insert({sender_id:u.id,recipient_id:activeChatUser,body:'🎁 Sent '+result.gift_emoji+' '+result.gift_name+' · '+Number(result.gems_spent).toLocaleString('en-IN')+' Gems'});
+  if(messageError)console.warn('Gift delivered but chat receipt could not be saved:',messageError);
+  if(status)status.textContent='Gift sent successfully!';
+  await loadChatThread();setTimeout(()=>{const o=document.getElementById('chatGiftOverlay');if(o)o.hidden=true;},700);
+ }catch(e){
+  if(status)status.textContent=e.message||'Gift could not be sent.';
+  say(e.message||'Gift could not be sent.');
+ }finally{
+  if(send){send.textContent=chatGiftRecipientLiveRoomId?'Send Gift':'Host offline';send.disabled=!chatSelectedGiftId||!chatGiftRecipientLiveRoomId;}
+ }
 }
 async function startChatVideoCall(){
  const overlay=document.getElementById('chatCallOverlay'),status=document.getElementById('chatCallStatus'),end=document.getElementById('chatEndCallButton');if(!overlay||!status||!activeChatUser)return;
@@ -269,7 +300,7 @@ screen.addEventListener('click',async e=>{
  if(e.target.closest('#chatRechargeButton')){previous='chat';render('gems');return;}
  if(e.target.closest('#chatVideoCallButton')){await startChatVideoCall();return;}
  if(e.target.closest('#chatGiftButton')){await openChatGiftPicker();return;}
- const pick=e.target.closest('[data-chat-gift-pick]');if(pick){chatSelectedGiftId=pick.dataset.chatGiftPick;document.querySelectorAll('[data-chat-gift-pick]').forEach(x=>x.classList.toggle('selected',x===pick));const send=document.getElementById('chatSendGiftButton');if(send)send.disabled=false;return;}
+ const pick=e.target.closest('[data-chat-gift-pick]');if(pick){chatSelectedGiftId=pick.dataset.chatGiftPick;document.querySelectorAll('[data-chat-gift-pick]').forEach(x=>x.classList.toggle('selected',x===pick));const send=document.getElementById('chatSendGiftButton');if(send){send.disabled=!chatGiftRecipientLiveRoomId;send.textContent=chatGiftRecipientLiveRoomId?'Send Gift':'Host offline';}return;}
  if(e.target.closest('#chatSendGiftButton')){await sendChatGift();return;}
  if(e.target.closest('#chatEndCallButton')){await endChatVideoCall();return;}
  if(e.target.closest('[data-close-chat-feature]')){if(e.target.closest('#chatCallOverlay')&&chatCallSessionId){await endChatVideoCall();}else closeChatFeatureOverlays();return;}
