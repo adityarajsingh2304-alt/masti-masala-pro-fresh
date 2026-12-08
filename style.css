@@ -1544,3 +1544,25 @@ button:disabled{opacity:.55}
 .chat-gift-choice:disabled{opacity:.42;filter:saturate(.45);cursor:not-allowed}
 #chatSendGiftButton:disabled{opacity:.48;filter:saturate(.5);cursor:not-allowed}
 #chatGiftStatus{display:block;min-height:22px;line-height:1.45}
+
+/* v123 — same-page discovery categories and clearer creator filters */
+.reference-top-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;flex:1}
+.reference-top-tabs .ref-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:74px;padding:9px 4px!important;border:1px solid #3b2b4a!important;border-radius:18px!important;background:linear-gradient(145deg,#1b1424,#100d17)!important;font-size:14px!important}
+.reference-top-tabs .ref-tab .ref-tab-icon{font-size:23px;line-height:1.1;color:#f4cf75}
+.reference-top-tabs .ref-tab .ref-tab-label{font-size:14px;font-weight:700}
+.reference-top-tabs .ref-tab.active{background:linear-gradient(145deg,#f5d47d,#c18a3e)!important;color:#201522!important;border-color:#f7d98b!important;box-shadow:0 5px 18px #d6a64b30}
+.reference-top-tabs .ref-tab.active .ref-tab-icon{color:#28182a}
+.reference-top-tabs .ref-tab.active:after{display:none}
+.home-filter-panel{padding:5px 2px 14px}
+.home-filter-label{font-size:16px;font-weight:800;letter-spacing:.2px;color:#f5d17b;margin:16px 0 9px}
+.home-filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.home-chip{min-height:38px;padding:7px 15px!important;border-radius:999px!important;border:1px solid #493653!important;background:#17111f!important;color:#d8cde3!important;font-size:14px!important}
+.home-chip.selected{background:linear-gradient(110deg,#f4d47c,#d4a34e)!important;color:#241626!important;border-color:transparent!important;font-weight:800}
+.home-creator-heading{display:flex;align-items:baseline;gap:10px;margin:23px 0 12px}
+.home-creator-heading b{font-size:20px;color:#f6d987}
+.home-creator-heading small{font-size:12px;color:#b8a9c8}
+.home-live-strip{border-top:1px solid #33263f;border-bottom:1px solid #33263f;padding:12px 0;margin:14px 0}
+.home-party-section[hidden],#homeCreatorList[hidden],.home-live-strip[hidden]{display:none!important}
+.home-party-section{margin:16px 0 24px;padding:15px;border:1px solid #3a2a48;border-radius:18px;background:linear-gradient(145deg,#1a1423,#100d17)}
+.home-create-party{margin-top:12px;width:100%}
+@media(max-width:390px){.reference-top-tabs{gap:5px!important}.reference-top-tabs .ref-tab{min-height:68px;border-radius:15px!important}.reference-top-tabs .ref-tab .ref-tab-label{font-size:12px}.home-chip{padding:7px 12px!important;font-size:13px!important}}
