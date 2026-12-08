@@ -1279,10 +1279,10 @@ function loadFishArena(){
    for(const f of fishArenaTargets){f.x+=f.vx*dt;f.y+=f.vy*dt+Math.sin(ts*.0018+f.phase)*.55*dt;if(f.y<f.r+18||f.y>H-f.r-18)f.vy*=-1;}
    // Escape costs a heart; boss leaving also costs a heart
    const escaped=fishArenaTargets.filter(f=>f.x<-f.r*2||f.x>W+f.r*2);
-   if(escaped.length){fishArenaLives=Math.max(0,fishArenaLives-escaped.length);fishArenaTargets=fishArenaTargets.filter(f=>!escaped.includes(f));shake=8;playOceanSound('hit');if(fishArenaLives<=0)endGame();}
+   if(escaped.length){fishArenaLives=Math.max(0,fishArenaLives-1);fishArenaTargets=fishArenaTargets.filter(f=>!escaped.includes(f));shake=8;playOceanSound('hit');if(fishArenaLives<=0)endGame();}
    // Bullets and collisions
    for(const p of fishArenaShots){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.dead)continue;
-    for(const f of fishArenaTargets){if(Math.hypot(f.x-p.x,f.y-p.y)<f.r+8){p.dead=true;f.hp--;fishArenaBursts.push({x:p.x,y:p.y,life:13,maxLife:13,radius:9,spin:Math.random()});playOceanSound('hit');if(f.hp<=0){fishArenaScore+=f.value;fishArenaCoins+=Math.max(1,Math.round(f.value/10));fishArenaBursts.push({x:f.x,y:f.y,life:35,maxLife:35,radius:f.r*.7,text:'+'+f.value,spin:Math.random()});if(f.boss){fishArenaScore+=500;fishArenaCoins+=50;fishArenaBursts.push({x:f.x,y:f.y,life:50,maxLife:50,radius:f.r*1.2,text:'BOSS DOWN!',spin:0});}shake=5;}break;}}
+    for(const f of fishArenaTargets){if(f.hp<=0)continue;if(Math.hypot(f.x-p.x,f.y-p.y)<f.r+8){p.dead=true;f.hp--;fishArenaBursts.push({x:p.x,y:p.y,life:13,maxLife:13,radius:9,spin:Math.random()});playOceanSound('hit');if(f.hp<=0){fishArenaScore+=f.value;fishArenaCoins+=Math.max(1,Math.round(f.value/10));fishArenaBursts.push({x:f.x,y:f.y,life:35,maxLife:35,radius:f.r*.7,text:'+'+f.value,spin:Math.random()});if(f.boss){fishArenaScore+=500;fishArenaCoins+=50;fishArenaBursts.push({x:f.x,y:f.y,life:50,maxLife:50,radius:f.r*1.2,text:'BOSS DOWN!',spin:0});}shake=5;}break;}}
    }
    fishArenaTargets=fishArenaTargets.filter(f=>f.hp>0&&f.x>-f.r*2&&f.x<W+f.r*2);
    fishArenaShots=fishArenaShots.filter(p=>!p.dead&&p.life>0&&p.x>-35&&p.x<W+35&&p.y>-35&&p.y<H+35);
