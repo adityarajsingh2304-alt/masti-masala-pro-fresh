@@ -119,8 +119,12 @@ jobs:
                       keyPassword System.getenv("ANDROID_KEY_PASSWORD")
                   }
               }''', 1)
-          if 'signingConfig signingConfigs.release' not in s:
-              s = s.replace('release {', 'release {\\n            signingConfig signingConfigs.release', 1)
+          import re
+          pattern = r'(buildTypes\\s*\\{\\s*release\\s*\\{)'
+          if not re.search(r'buildTypes\\s*\\{\\s*release\\s*\\{\\s*signingConfig signingConfigs.release', s):
+              s, count = re.subn(pattern, r'\\1\\n            signingConfig signingConfigs.release', s, count=1)
+              if count != 1:
+                  raise SystemExit('Could not safely attach upload-key signing to release build type')
           p.write_text(s)
           PY
           ./gradlew bundleRelease
