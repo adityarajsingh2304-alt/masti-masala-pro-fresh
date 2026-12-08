@@ -2473,3 +2473,7 @@ body.live-room-open #privateCallPanel .private-call-video{
 body.live-room-open #privateCallPanel .private-call-video video{
  object-fit:contain!important;object-position:center!important;background:#050505!important;border-radius:0!important;
 }
+
+
+/* Profile gallery: eight-photo member profile layout */
+.profile-photo-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.profile-photo-gallery-item{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:12px;background:#eee}.profile-photo-gallery-item img{width:100%;height:100%;object-fit:cover;display:block}.profile-photo-gallery-item button{position:absolute;top:5px;right:5px;width:26px;height:26px;border:0;border-radius:50%;background:#171717d9;color:#fff;font-size:18px;line-height:1;display:grid;place-items:center}.profile-public-gallery{margin:14px 0;padding:0 2px}.profile-public-gallery>.video-me-services-heading{margin-bottom:8px}.profile-photo-gallery-grid .owner-muted{grid-column:1/-1}
