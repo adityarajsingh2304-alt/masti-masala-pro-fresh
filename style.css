@@ -2531,3 +2531,12 @@ body.live-room-open .host-live-bottom input{flex:1 1 48%!important;min-width:0!i
 /* v181: accessible forgot-password action */
 .forgot-password-link{display:block;width:100%;margin:10px 0 2px;padding:9px;border:0;background:transparent;color:#f0c66b;text-align:center;font-size:13px;font-weight:700;text-decoration:underline}
 .forgot-password-link:disabled{opacity:.55}
+
+/* v182: keep the Reward Center visually separate from daily sign-in. */
+.reward-center-page{display:flex;flex-direction:column;gap:13px}
+.reward-center-feature{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #594522;border-radius:13px;background:linear-gradient(120deg,#211a10,#17120d)}
+.reward-center-feature>span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#3a2b16;font-size:23px}
+.reward-center-feature>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.reward-center-feature b{color:#f2d17a;font-size:13px}
+.reward-center-feature small{color:#c4b28e;font-size:11px}
+.reward-center-feature em{font-size:9px;font-style:normal;color:#e5c06a;border:1px solid #72572c;border-radius:12px;padding:5px 7px;white-space:nowrap}
