@@ -1919,3 +1919,6 @@ body.live-room-open .host-live-stage-full{display:flex;flex-direction:column;jus
 @media(max-width:390px){.host-live-bottom{gap:4px;padding-left:6px;padding-right:6px}.host-live-bottom button{font-size:9px;padding:6px 7px;min-height:32px}.host-live-bottom input{flex-basis:100px}}
 
 .host-return-live{position:sticky;top:4px;z-index:30;display:block;width:100%;margin:4px 0 12px;padding:12px;border:1px solid #d7b45c;border-radius:12px;background:#21162b;color:#ffe6a1;font-weight:800}
+
+.viewer-live-pause-overlay{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86%,340px);display:flex;align-items:center;justify-content:center;padding:20px 16px;border:1px solid #e5c66d;border-radius:18px;background:#100d1de8;box-shadow:0 12px 40px #0009;text-align:center;pointer-events:none}.viewer-live-pause-overlay[hidden]{display:none!important}.viewer-live-pause-overlay b{font:700 18px Georgia,serif;color:#ffe5a0;text-shadow:0 2px 8px #000}
+.host-live-pause-overlay span{display:none!important}
