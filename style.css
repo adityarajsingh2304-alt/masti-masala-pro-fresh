@@ -1898,3 +1898,22 @@ body.live-room-open .video-reference-stage{position:absolute;inset:0}
 body.live-room-open .host-live-page{position:fixed;z-index:100;inset:0;width:100vw;height:100dvh;overflow:auto;margin:0;padding:0;background:#05050a}
 body.live-room-open .host-live-stage-full{position:relative;width:100%;height:100dvh;min-height:100dvh;border-radius:0}
 body.live-room-open .host-live-viewers-panel,body.live-room-open .host-live-page>.incoming-call-panel{position:relative;z-index:102}
+
+
+/* Host broadcast controls: compact, touch-friendly, full-screen */
+body.live-room-open .host-live-stage-full{display:flex;flex-direction:column;justify-content:flex-end}
+.host-live-topline{z-index:5}
+.host-live-hostlabel{z-index:4}
+.host-live-bottom{z-index:8;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 9px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#080611f2,#080611a8);border-top:1px solid #ffffff20}
+.host-live-bottom button{min-height:35px;padding:7px 9px;border:1px solid #7a5b88;border-radius:18px;background:#25172f;color:#fff1cf;font-size:10px;font-weight:700;white-space:nowrap}
+.host-live-bottom input{flex:1 1 130px;min-width:100px;height:35px;padding:0 11px;border:1px solid #695078;border-radius:18px;background:#130f1d;color:#fff;font-size:11px}
+#hostLiveChatSend{background:linear-gradient(110deg,#c34bd8,#e24c91);border:0}
+.host-live-pause-overlay{position:absolute;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(84%,340px);display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 16px;border:1px solid #e5c66d;border-radius:18px;background:#100d1de8;box-shadow:0 12px 40px #0009;text-align:center}
+.host-live-pause-overlay[hidden],.host-live-games-panel[hidden]{display:none!important}
+.host-live-pause-overlay b{font:700 19px Georgia,serif;color:#ffe5a0}
+.host-live-pause-overlay small{font-size:10px;color:#d4c6df}
+.host-live-pause-overlay span{font:700 25px ui-monospace,monospace;color:#fff}
+.host-live-games-panel{position:absolute;z-index:12;left:12px;right:12px;bottom:88px;display:flex;flex-direction:column;gap:9px;padding:15px;border:1px solid #a17a45;border-radius:16px;background:#100c1cf2;box-shadow:0 12px 35px #000b}
+.host-live-games-panel b{font:700 16px Georgia,serif;color:#ffe5a0}
+.host-live-games-panel button{min-height:38px;border:1px solid #554265;border-radius:11px;background:#20172b;color:#fff;padding:8px;text-align:left}
+@media(max-width:390px){.host-live-bottom{gap:4px;padding-left:6px;padding-right:6px}.host-live-bottom button{font-size:9px;padding:6px 7px;min-height:32px}.host-live-bottom input{flex-basis:100px}}
