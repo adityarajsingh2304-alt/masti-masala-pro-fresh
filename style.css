@@ -2201,3 +2201,154 @@ body.live-room-open #privateCallPanel .private-call-video video{
   body.live-room-open .host-live-bottom{gap:6px!important}
   body.live-room-open .host-live-bottom button{font-size:10px!important}
 }
+
+
+/* v176: hard-lock the host broadcast stage to the complete device viewport.
+   Hide the old Host Studio card sections while broadcasting; keep private-call
+   panel available as its own full-screen overlay. */
+body.live-room-open .phone-app,
+body.live-room-open #screen,
+body.live-room-open .host-live-page{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-width:none!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#050505!important;
+}
+body.live-room-open .host-live-page{
+  z-index:900!important;
+  display:block!important;
+}
+body.live-room-open .host-live-page>.host-live-stage-full{
+  position:absolute!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+  aspect-ratio:auto!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  box-shadow:none!important;
+  background:#050505!important;
+}
+body.live-room-open .host-live-page>:not(.host-live-stage-full):not(#privateCallPanel){
+  display:none!important;
+}
+body.live-room-open .host-live-stage-full>video#hostLiveVideo{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:scaleX(-1) scale(.86)!important;
+  background:#050505!important;
+}
+body.live-room-open .host-live-topline,
+body.live-room-open .host-live-hostlabel,
+body.live-room-open .host-live-bottom{
+  position:absolute!important;
+  z-index:10!important;
+}
+body.live-room-open .host-live-bottom{
+  left:10px!important;
+  right:10px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 12px)!important;
+  display:flex!important;
+}
+body.live-room-open #privateCallPanel:not([hidden]){
+  position:fixed!important;
+  z-index:1200!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:calc(env(safe-area-inset-top) + 52px) 12px calc(env(safe-area-inset-bottom) + 12px)!important;
+  border:0!important;
+  border-radius:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  background:#050505!important;
+}
+body.live-room-open #privateCallPanel:not([hidden]) .private-call-video{
+  position:relative!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  margin:10px 0!important;
+  overflow:hidden!important;
+}
+body.live-room-open #privateCallPanel:not([hidden]) .private-call-video video{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:scale(.86)!important;
+  background:#050505!important;
+  border-radius:0!important;
+}
+body.live-room-open #privateCallPanel:not([hidden]) #privateLocalVideo{
+  inset:12px 12px auto auto!important;
+  width:27%!important;
+  height:auto!important;
+  aspect-ratio:3/4!important;
+  z-index:5!important;
+  border:2px solid #e8c779!important;
+  border-radius:14px!important;
+}
+#chatCallOverlay:not([hidden]){
+  position:fixed!important;
+  z-index:1500!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+}
+#chatCallOverlay:not([hidden]) .chat-call-sheet{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:calc(env(safe-area-inset-top) + 54px) 12px calc(env(safe-area-inset-bottom) + 12px)!important;
+  border:0!important;
+  border-radius:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  background:#050505!important;
+}
+#chatCallOverlay .chat-call-video-stage{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  width:100%!important;
+  overflow:hidden!important;
+}
+#chatCallRemoteVideo{
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:scale(.86)!important;
+  background:#050505!important;
+}
+#chatCallLocalVideo{
+  object-fit:contain!important;
+  transform:scale(.86)!important;
+}
