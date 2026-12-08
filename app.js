@@ -1286,7 +1286,7 @@ function loadFishArena(){
    }
    fishArenaTargets=fishArenaTargets.filter(f=>f.hp>0&&f.x>-f.r*2&&f.x<W+f.r*2);
    fishArenaShots=fishArenaShots.filter(p=>!p.dead&&p.life>0&&p.x>-35&&p.x<W+35&&p.y>-35&&p.y<H+35);
-   fishArenaBursts.forEach(b=>{b.life-=dt;drawArcadeBurst(ctx,b,ts);});fishArenaBursts=fishArenaBursts.filter(b=>b.life>0);
+   fishArenaBursts.forEach(b=>{b.life-=dt;});fishArenaBursts=fishArenaBursts.filter(b=>b.life>0);
    const nextLevel=1+Math.floor(fishArenaScore/350);if(nextLevel>fishArenaLevel){fishArenaLevel=nextLevel;fishArenaBursts.push({x:W/2,y:H*.35,life:65,maxLife:65,radius:24,text:'LEVEL '+fishArenaLevel,spin:0});}
   }
   ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
