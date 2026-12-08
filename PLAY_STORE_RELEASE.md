@@ -7,6 +7,10 @@
 - Build output for Play: signed Android App Bundle (`.aab`)
 - Device testing output: debug APK (not for Play upload)
 
+## Public support contact
+- Support email for the app and Play Store listing: `adidriverentals@gmail.com`
+- Google Play Console developer account email (provided by owner): `adityarajsingh.8.d.8.2020@gmail.com`
+
 ## Configure the upload key
 Create or obtain the app's upload keystore and add these repository Actions secrets:
 - `ANDROID_KEYSTORE_BASE64`: base64-encoded JKS/PKCS12 keystore file
