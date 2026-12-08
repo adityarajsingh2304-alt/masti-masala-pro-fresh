@@ -491,7 +491,7 @@ async function loadFreeGiftInventory(targetId){
   const ids=items.map(x=>x.gift_id);
   const {data:gifts,error:giftError}=await c.from('gift_catalog').select('id,name,emoji').in('id',ids);if(giftError)throw giftError;
   const map=new Map((gifts||[]).map(x=>[x.id,x]));
-  node.innerHTML='<div class="cosmetic-inventory-grid">'+items.map(x=>{const g=map.get(x.gift_id)||{};return '<article class="cosmetic-inventory-card"><span class="cosmetic-inventory-art">'+escapeUi(g.emoji||'🎁')+'</span><b>'+escapeUi(g.name||'Free Gift')+'</b><span class="cosmetic-inventory-status">Available ×'+Number(x.quantity)+'</span></article>';}).join('')+'</div>';
+  node.innerHTML='<div class="cosmetic-inventory-grid">'+items.map(x=>{const g=map.get(x.gift_id)||{};return '<article class="cosmetic-inventory-card"><span class="cosmetic-inventory-art">'+escapeUi(g.emoji||'🎁')+'</span><b>'+escapeUi(g.name||'Free Gift')+'</b><span class="cosmetic-inventory-status">Available ×'+Number(x.quantity)+'</span><button class="pill-btn" type="button" data-send-free-gift="'+escapeUi(x.gift_id)+'" '+(!selectedPublicLive?'disabled':'')+'>Send in LIVE</button></article>';}).join('')+'</div>';
  }catch(e){node.innerHTML='<p class="owner-muted">Free gift inventory unavailable: '+escapeUi(e.message||'Please try again later.')+'</p>';}
 }
 async function sendFreeLiveGift(giftId){
