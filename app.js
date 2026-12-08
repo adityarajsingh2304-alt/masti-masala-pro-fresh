@@ -1574,3 +1574,49 @@ let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=false;});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=true;say('Masti Masala Pro installed successfully.');});
 document.getElementById('installAppBtn')?.addEventListener('click',async()=>{if(!deferredInstallPrompt){say('Open browser menu and choose Add to Home screen.');return;}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=true;});
+
+
+// v176 — smarter, data-grounded creator discovery (keeps existing Supabase actions).
+async function loadHomeCreators(){
+ const node=document.getElementById('homeCreatorList');if(!node)return;
+ node.innerHTML='<p class="owner-muted">Finding creators for you…</p>';
+ try{
+  const c=window.mastiSupabase,u=await getCurrentUser();
+  const [{data:profiles,error},{data:rels,error:relError},{data:apps,error:appError},{data:me},{data:liveResult}]=await Promise.all([
+   c.from('profiles').select('id,display_name,region,spoken_languages,avatar_url,created_at,account_type,level').neq('id',u.id).order('created_at',{ascending:false}).limit(60),
+   c.from('user_follows').select('following_id').eq('follower_id',u.id),
+   c.from('host_applications').select('user_id,application_status,verification_status,gender').eq('application_status','approved').eq('verification_status','verified'),
+   c.from('profiles').select('region,spoken_languages').eq('id',u.id).maybeSingle(),
+   callLiveApi({action:'list_live'}).catch(()=>({rooms:[]}))
+  ]);
+  if(error)throw error;if(relError)throw relError;if(appError)throw appError;
+  const followed=new Set((rels||[]).map(x=>x.following_id));
+  const verifiedHosts=new Set((apps||[]).filter(x=>x.gender==='female').map(x=>x.user_id));
+  const liveMap=new Map((liveResult.rooms||[]).map(r=>[r.host_user_id,r]));
+  const myRegion=String(me?.region||'').trim().toLowerCase();
+  const myLanguages=(me?.spoken_languages||[]).map(x=>String(x).toLowerCase());
+  let list=(profiles||[]).filter(p=>homeRegionFilter==='all'||!homeRegionFilter||(p.region||'').toLowerCase().includes(homeRegionFilter.toLowerCase()));
+  if(homeTagFilter==='following')list=list.filter(p=>followed.has(p.id));
+  if(homeLanguageFilter!=='all')list=list.filter(p=>(p.spoken_languages||[]).some(lang=>String(lang).toLowerCase()===homeLanguageFilter.toLowerCase()));
+  if(homeCategoryState==='live')list=list.filter(p=>liveMap.has(p.id));
+  const score=p=>{
+   const sameRegion=!!myRegion&&(p.region||'').trim().toLowerCase()===myRegion;
+   const sharedLanguage=(p.spoken_languages||[]).some(x=>myLanguages.includes(String(x).toLowerCase()));
+   return (liveMap.has(p.id)?1000:0)+(verifiedHosts.has(p.id)?150:0)+(sameRegion?40:0)+(sharedLanguage?30:0)+(followed.has(p.id)?20:0)+Math.min(Number(p.level||1),100);
+  };
+  if(homeCategoryState==='match')list.sort((a,b)=>score(b)-score(a));
+  else if(homeTagFilter==='new')list.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  else if(homeTagFilter==='popular')list.sort((a,b)=>Number(b.level||1)-Number(a.level||1)||score(b)-score(a));
+  else list.sort((a,b)=>score(b)-score(a));
+  if(!list.length){node.innerHTML='<div class="home-no-creators"><span>✦</span><b>No creators found</b><small>Try changing your language or region filters.</small></div>';return;}
+  node.innerHTML=list.map(p=>{
+   const room=liveMap.get(p.id),name=escapeLiveText(p.display_name||'Creator');
+   const photo=p.avatar_url?c.storage.from('avatars').getPublicUrl(p.avatar_url).data.publicUrl:'';
+   const live=!!room,host=verifiedHosts.has(p.id);
+   const sameRegion=!!myRegion&&(p.region||'').trim().toLowerCase()===myRegion;
+   const sharedLanguage=(p.spoken_languages||[]).some(x=>myLanguages.includes(String(x).toLowerCase()));
+   const reason=live?'LIVE NOW':host?'VERIFIED HOST':sameRegion?'YOUR REGION':sharedLanguage?'SAME LANGUAGE':'MEMBER';
+   return '<article class="reference-creator-card"><button class="reference-creator-photo" type="button" data-open-creator="'+p.id+'">'+(photo?'<img src="'+escapeLiveText(photo)+'" alt="'+name+'" loading="lazy">':'<span class="reference-avatar-fallback"><i>✦</i><b>'+escapeLiveText((p.display_name||'M').trim().charAt(0).toUpperCase())+'</b></span>')+'<span class="reference-card-badge '+(live?'live':host?'host':'online')+'">'+(live?'● LIVE':host?'HOST':'CREATOR')+'</span>'+(live?'<span class="reference-watch">Watch Live</span>':'')+'</button><div class="reference-creator-meta"><b>'+name+'</b><small>'+escapeLiveText(p.region||'Masti Masala member')+' · '+reason+'</small><div class="reference-creator-actions"><button type="button" data-follow-user="'+p.id+'" data-followed="'+(followed.has(p.id)?'yes':'no')+'">'+(followed.has(p.id)?'Following':'Follow')+'</button><button type="button" data-open-creator="'+p.id+'">Profile</button></div></div></article>';
+  }).join('');
+ }catch(e){node.innerHTML='<div class="home-no-creators"><b>Creator list unavailable</b><small>'+escapeLiveText(e.message||'Please try again later.')+'</small></div>';}
+}
