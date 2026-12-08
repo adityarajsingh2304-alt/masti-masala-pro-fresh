@@ -1997,3 +1997,85 @@ body.live-room-open .host-live-stage-full{display:flex;flex-direction:column;jus
 
 /* Private one-to-one call timer */
 .private-call-timer{display:inline-flex;align-items:center;justify-content:center;min-width:92px;margin:10px auto;padding:8px 18px;border:1px solid rgba(230,190,90,.55);border-radius:999px;background:rgba(213,166,59,.12);color:#f4d889;font:700 20px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;font-variant-numeric:tabular-nums;box-shadow:0 0 18px rgba(213,166,59,.12)}
+
+
+/* Masti Masala Pro — reference-video visual pass v175
+   Dark premium black / antique-gold theme. Existing screens and actions are preserved. */
+:root{
+ --bg:#08070c;--card:#15111b;--ink:#f6f0e5;--muted:#a99eae;--pink:#251a2c;
+ --line:#33283a;--orange:#d7a64b;--gold:#f4d27e;--purple:#9d72c7;
+ --blue:#6d7fae;--green:#55b98c;
+}
+html,body{background:#07060b!important;color:#f6f0e5}
+body{color:#f6f0e5}
+.phone-app{background:radial-gradient(ellipse at 50% -15%,#282039 0,#100d16 34%,#08070c 75%)!important;color:#f6f0e5}
+.topbar{background:rgba(10,8,14,.97)!important;border-bottom:1px solid #3a2c3b;color:#f6f0e5;backdrop-filter:blur(12px)}
+.topbar h1{color:#f8e6b6}
+.topbar button{color:#f2d17d!important}
+.topbar .brand-mark{filter:drop-shadow(0 0 7px #d7a64b55)}
+.screen{color:#f3edf5}
+.bottom-nav{background:rgba(10,8,14,.98)!important;border-top:1px solid #46344b!important;box-shadow:0 -8px 25px #0007}
+.bottom-nav button{color:#9b90a3!important}
+.bottom-nav button.active{color:#f2ce76!important}
+.bottom-nav button.active span{filter:drop-shadow(0 0 8px #e7bd5b80)}
+.page-card,.settings,.stats,.shortcut-grid{background:#15111b!important;color:#f3edf5;border:1px solid #30263a}
+.page-card h2,.page-card h3,.page-card b{color:#f7e8c1}
+.page-card p,.owner-muted{color:#b6aabd}
+.page-card input,.page-card textarea,.page-card select,
+input,textarea,select{background:#100d16;color:#f7f0e6;border:1px solid #46374d}
+input::placeholder,textarea::placeholder{color:#81768b}
+.pill-btn,.auth-submit{background:linear-gradient(110deg,#f1d17e,#c58b36)!important;color:#20150b!important;border:1px solid #f6d98d!important;box-shadow:0 4px 15px #b77a2630}
+.list-row{border-bottom-color:#33283a!important}
+.list-avatar{background:linear-gradient(145deg,#4b365e,#1b1726)!important;color:#f4d27e;border:1px solid #6a4d6b}
+.video-me-page{background:#08070c!important;color:#f6f0e5!important}
+.video-me-hero{background:linear-gradient(145deg,#35284a 0%,#17111e 52%,#09070d 100%)!important;border-bottom:1px solid #b48a4a55}
+.video-me-heading>b,.video-me-user>.user-name{color:#fff0cc!important}
+.video-me-avatar{border-color:#e0bb68!important;box-shadow:0 0 18px #d4a94b33}
+.video-me-stats,.video-me-activity,.video-me-services,.video-me-menu{background:#14101a!important;border-color:#392b40!important}
+.video-me-stats strong,.video-me-services b,.video-me-menu b{color:#f4e7c7!important}
+.video-me-stats span,.video-me-services small{color:#aa9bb2!important}
+.video-me-activity button,.video-me-menu button{color:#e9dfed!important;border-color:#34283c!important}
+.video-me-wallet.gems,.video-me-monthly{background:linear-gradient(115deg,#30223d,#17111e)!important;border:1px solid #8a673f!important;color:#f6e4b5!important}
+.video-me-wallet.beans{background:linear-gradient(115deg,#22263a,#151522)!important;border:1px solid #5e628a!important;color:#e7e3ff!important}
+.video-me-beans{background:linear-gradient(110deg,#3b2b3c,#19121f)!important;border:1px solid #9c7544!important;color:#f5e4bc!important}
+.video-me-services-heading,.video-me-services-heading b{color:#f1d58f!important}
+.reference-creator-card{background:#15111b!important;border-color:#403047!important}
+.reference-creator-card .reference-creator-info{background:#15111b!important}
+.reference-creator-card b,.reference-creator-card strong{color:#f5e8ca}
+.home-filter-toolbar,.home-filter-panel,.home-live-strip{color:#eee4f1}
+.home-filter-panel{background:#15111b!important;border:1px solid #3b2d43!important;border-radius:14px}
+.home-chip{background:#21182a!important;border-color:#51405a!important;color:#d8cbdc!important}
+.home-chip.selected{background:#493321!important;border-color:#d4a84f!important;color:#ffe4a0!important}
+.reference-top-tabs .ref-tab{color:#aa9fb2}
+.reference-top-tabs .ref-tab.active{color:#f5d27d}
+.reference-setting-row,.reference-setting-wide{color:#eee4f1!important;border-color:#34283d!important}
+.reference-setting-row b{color:#b8aabd!important}
+.reference-bag-tabs{border-color:#44344a!important}
+.reference-bag-tabs button{color:#cbbbd3!important}
+.reference-bag-tabs button.selected{color:#f6d17c!important;border-bottom-color:#e4b85c!important}
+.gift-gallery-page,.gift-gallery-page h2{color:#fff0ce}
+.gift-gallery-head h2{color:#ffe7ad!important}
+.gift-balance{background:linear-gradient(120deg,#392b3c,#17121d)!important;border:1px solid #8e6b3c;color:#f4d17b}
+.gift-gallery-page .gift-card,.gift-catalog-card{background:linear-gradient(145deg,#21182a,#120e18)!important;border:1px solid #49374e!important;color:#f3e8d4}
+.gift-gallery-page button{color:#f4e6c8}
+.reference-membership .membership-current-status{background:#19131f!important;color:#f2e4c7!important;border-color:#6f553e!important}
+.svip-benefit-panel,.svip-level-panel{background:#17111d!important;border:1px solid #57404d!important;color:#f5e7ca}
+.svip-benefit-panel h3,.svip-level-panel h3{color:#f5d58a!important}
+.svip-benefit-grid>div,.svip-level-row{background:#21182a!important;border-color:#4b374b!important;color:#f2e6d0}
+.svip-level-row small{color:#b6a8bd}
+.video-messages-page,.video-messages-heading{color:#f3e9f5}
+.video-message-shortcuts,.video-messages-tabs{background:#15111b!important;border-color:#3a2b40!important}
+.video-message-shortcuts button,.video-messages-tabs button{color:#e8ddeb!important}
+.video-messages-tabs button.selected{color:#f3d17b!important;border-bottom-color:#d8ad5c!important}
+.video-inbox-toolbar{color:#e9ddec;border-color:#392d42}
+.auth-gate{background:radial-gradient(ellipse at 50% 0,#382645,#09070d 70%)!important}
+.auth-card{background:#15111b!important;border:1px solid #594353!important;color:#f4e8d0}
+.auth-card h2{color:#f5d68b}
+.auth-card label{color:#e5d8e8}
+.auth-foot,.auth-subtitle{color:#b6aabd}
+.toast{background:#2a2031!important;color:#ffe9b5!important;border:1px solid #80613e}
+@media(max-width:520px){
+ .topbar{height:56px}
+ .bottom-nav{height:70px}
+ .screen{background:transparent}
+}
