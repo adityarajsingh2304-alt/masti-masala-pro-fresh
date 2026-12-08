@@ -2554,3 +2554,20 @@ body.live-room-open .host-live-bottom input{flex:1 1 48%!important;min-width:0!i
 .reward-tile-arrow{display:block!important;flex:0 0 auto!important;color:#dcb75e!important;font-size:25px!important}
 .reward-center-signin{display:block!important;width:100%!important;margin:16px 0 0!important;padding:12px!important;background:linear-gradient(90deg,#b8892d,#e7c66d)!important;color:#17110a!important}
 .reward-center-v2>.reward-center-note{display:block!important;margin:14px 0 2px!important;color:#a99eae!important;font-size:11px!important;line-height:1.5!important}
+
+/* v184: Reward Center interactions and verified claim history */
+.reward-center-tile:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.55)}
+.reward-center-tile:disabled .reward-tile-arrow{visibility:hidden}
+.reward-history-page{display:block!important}
+.reward-history-page>h2{color:#f3d88e}
+.reward-history-total{padding:10px 12px;margin:10px 0;border-radius:10px;background:#241b2a;color:#e7c979;font-size:12px;font-weight:700}
+.reward-history-row{display:flex;align-items:center;gap:11px;padding:13px 4px;border-bottom:1px solid rgba(220,190,125,.16)}
+.reward-history-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#332515;font-size:20px}
+.reward-history-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.reward-history-copy b{color:#f1d88f;font-size:13px}
+.reward-history-copy small,.reward-history-copy time{color:#b9aebe;font-size:10px;line-height:1.4}
+.reward-history-row>strong{color:#8fe0b2;font-size:13px;white-space:nowrap}
+.reward-history-empty{display:flex;min-height:170px;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;color:#c8bbd0}
+.reward-history-empty>span{font-size:40px}
+.reward-history-empty>b{color:#f3d88e}
+.reward-history-empty>small{font-size:11px}
