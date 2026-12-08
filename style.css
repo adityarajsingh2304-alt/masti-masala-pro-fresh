@@ -1566,3 +1566,16 @@ button:disabled{opacity:.55}
 .home-party-section{margin:16px 0 24px;padding:15px;border:1px solid #3a2a48;border-radius:18px;background:linear-gradient(145deg,#1a1423,#100d17)}
 .home-create-party{margin-top:12px;width:100%}
 @media(max-width:390px){.reference-top-tabs{gap:5px!important}.reference-top-tabs .ref-tab{min-height:68px;border-radius:15px!important}.reference-top-tabs .ref-tab .ref-tab-label{font-size:12px}.home-chip{padding:7px 12px!important;font-size:13px!important}}
+
+/* v124 — compact collapsible discovery filters */
+.home-filter-toolbar{display:flex;align-items:center;gap:10px;margin:10px 2px 12px;min-height:34px}
+.home-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 13px!important;min-height:34px;border:1px solid #5a4569!important;border-radius:999px!important;background:linear-gradient(135deg,#21172c,#120d19)!important;color:#f5d17b!important;font-size:13px!important;font-weight:800!important;white-space:nowrap}
+.home-filter-toggle .home-filter-chevron{font-size:15px;transition:transform .18s ease}
+.home-filter-toggle.is-open .home-filter-chevron{transform:rotate(180deg)}
+#homeFilterSummary{font-size:11px;color:#a99bb8;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-filter-panel[hidden]{display:none!important}
+.home-filter-panel{padding:3px 2px 9px;margin-bottom:8px;border:1px solid #30233a;border-radius:14px;background:rgba(21,15,28,.72);padding:12px}
+.home-filter-panel .home-filter-label{font-size:13px;margin:7px 0 6px}
+.home-filter-panel .home-filter-row{gap:6px;margin-bottom:8px}
+.home-filter-panel .home-chip{min-height:31px;padding:5px 11px!important;font-size:12px!important}
+@media(max-width:390px){.home-filter-toolbar{gap:7px}.home-filter-toggle{padding:6px 11px!important;font-size:12px!important}#homeFilterSummary{font-size:10px}.home-filter-panel{padding:10px}}
