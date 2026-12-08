@@ -1801,4 +1801,3 @@ button:disabled{opacity:.55}
 .ludo-board-cell.red{background:#9f344b}.ludo-board-cell.green{background:#207d64}.ludo-board-cell.yellow{background:#b9872d}.ludo-board-cell.blue{background:#355ca5}
 .ludo-board-cell.ludo-center{background:linear-gradient(135deg,#7a4b9e,#d5a54d);color:#fff1bf;font-size:clamp(9px,2.5vw,14px)}
 .ludo-track-dot{opacity:.3;font-size:11px}.ludo-board-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding-top:9px;color:#d5c4df;font-size:9px}
-.ludo-board-cell.ludo-track:has(🔴){font-size:10px}
