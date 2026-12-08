@@ -73,20 +73,16 @@ async function loadCallHistory(){
  const node=document.getElementById('callHistoryList');if(!node)return;
  node.textContent='Loading call history…';
  try{
-  const c=window.mastiSupabase,u=await getCurrentUser();
-  const {data:rows,error}=await c.from('live_call_sessions').select('id,caller_user_id,host_user_id,status,created_at,accepted_at,ended_at').or('caller_user_id.eq.'+u.id+',host_user_id.eq.'+u.id).order('created_at',{ascending:false}).limit(100);
+  const c=window.mastiSupabase;
+  await getCurrentUser();
+  const {data:rows,error}=await c.rpc('get_my_call_history');
   if(error)throw error;
   if(!rows?.length){node.innerHTML='<p class="owner-muted">No video calls yet.</p>';return;}
-  const ids=[...new Set(rows.map(x=>x.caller_user_id===u.id?x.host_user_id:x.caller_user_id))];
-  const {data:profiles,error:pe}=await c.from('profiles').select('id,display_name,avatar_url').in('id',ids);
-  if(pe)throw pe;
-  const map=new Map((profiles||[]).map(p=>[p.id,p]));
   node.innerHTML=rows.map(row=>{
-   const otherId=row.caller_user_id===u.id?row.host_user_id:row.caller_user_id;
-   const p=map.get(otherId)||{display_name:'Member'};
-   const state={requested:'Requested',accepted:'Connected',ended:'Ended',rejected:'Declined',expired:'Missed'}[row.status]||'Call';
-   const when=new Date(row.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
-   return '<article class="call-history-row">'+avatarMarkup(p,'call-history-avatar')+'<div class="call-history-main"><b>'+escapeUi(p.display_name)+'</b><small>Video call · '+when+'</small></div><span class="call-history-status '+escapeUi(row.status)+'">'+state+'</span></article>';
+   const state={requested:'Requested',accepted:'Connected',ended:'Ended',rejected:'Declined',expired:'Missed'}[row.call_status]||'Call';
+   const when=new Date(row.call_created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+   const p={display_name:row.other_display_name||'Member',avatar_url:row.other_avatar_url};
+   return '<article class="call-history-row">'+avatarMarkup(p,'call-history-avatar')+'<div class="call-history-main"><b>'+escapeUi(p.display_name)+'</b><small>Video call · '+when+'</small></div><span class="call-history-status '+escapeUi(row.call_status)+'">'+state+'</span></article>';
   }).join('');
  }catch(e){node.innerHTML='<p class="owner-muted">'+escapeUi(e.message||'Could not load call history.')+'</p>';}
 }
