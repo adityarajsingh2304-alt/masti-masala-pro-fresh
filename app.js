@@ -1441,7 +1441,7 @@ async function saveProfile(){
   ]);
   if(oldError)throw oldError;if(existingError)throw existingError;
   const currentAvatar=old?.avatar_url||null;
-  if((existing||[]).length+(currentAvatar?1:0)+files.length>8)throw new Error('Your profile supports 8 photos total, including the main profile photo. Remove a gallery photo before adding another.');
+  if((existing||[]).length+((currentAvatar||file)?1:0)+files.length>8)throw new Error('Your profile supports 8 photos total, including the main profile photo. Remove a gallery photo before adding another.');
   let avatar_url=currentAvatar;
   if(file){
    const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=user.id+'/'+crypto.randomUUID()+'.'+ext;
