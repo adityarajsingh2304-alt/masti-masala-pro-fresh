@@ -2085,3 +2085,23 @@ input::placeholder,textarea::placeholder{color:#81768b}
 .reference-creator-meta>small{display:block;min-height:15px;color:#c7b8a0!important;font-size:10px;letter-spacing:.2px}
 .reference-creator-card{overflow:hidden}
 .reference-creator-actions button{min-height:32px}
+
+
+/* Full-screen two-way private video call: remote fills the screen, local stays picture-in-picture. */
+#chatCallOverlay{align-items:stretch!important;padding:0!important;background:#050505!important}
+#chatCallOverlay .chat-call-sheet{width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;border:0!important;border-radius:0!important;padding:calc(env(safe-area-inset-top) + 58px) 14px calc(env(safe-area-inset-bottom) + 18px)!important;overflow:hidden!important;display:flex;flex-direction:column;justify-content:flex-start;background:#050505!important}
+#chatCallOverlay .chat-call-sheet h3{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;right:58px;z-index:5;font-size:17px}
+#chatCallOverlay .chat-feature-close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:7}
+.chat-call-video-stage{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;border-radius:18px;background:#111}
+#chatCallRemoteVideo{width:100%;height:100%;object-fit:cover;object-position:center 38%;background:#111}
+#chatCallLocalVideo{position:absolute;right:12px;top:12px;width:28%;max-width:132px;aspect-ratio:3/4;object-fit:cover;object-position:center 38%;border:2px solid #e8c779;border-radius:13px;background:#222;z-index:3}
+#chatCallOverlay .chat-call-sheet p{margin:12px 0 4px}
+#chatCallOverlay .private-call-timer{margin:4px 0 12px}
+#chatCallOverlay .chat-call-end{width:100%;min-height:48px;border-radius:28px;background:#b72d3e;color:#fff;border:0;font-weight:800}
+body.live-room-open #privateCallPanel{position:fixed!important;z-index:220!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:calc(env(safe-area-inset-top) + 58px) 14px calc(env(safe-area-inset-bottom) + 18px)!important;border:0!important;border-radius:0!important;background:#050505!important;overflow:hidden!important;display:flex;flex-direction:column}
+body.live-room-open #privateCallPanel[hidden]{display:none!important}
+body.live-room-open #privateCallPanel h3{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px}
+body.live-room-open #privateCallPanel .private-call-video{flex:1;min-height:0;display:block;position:relative;margin:12px 0;overflow:hidden}
+body.live-room-open #privateCallPanel .private-call-video video{position:absolute;width:100%;height:100%;inset:0;aspect-ratio:auto;object-fit:cover;border-radius:16px}
+body.live-room-open #privateCallPanel #privateLocalVideo{width:28%;height:auto;aspect-ratio:3/4;left:auto;right:12px;top:12px;bottom:auto;z-index:3;border:2px solid #e8c779}
+body.live-room-open #privateCallPanel #endPrivateCall{min-height:48px;border-radius:28px}
