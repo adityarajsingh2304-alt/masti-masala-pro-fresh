@@ -19,10 +19,17 @@ create index if not exists ludo_rooms_code_status_idx on public.ludo_rooms(room_
 create index if not exists ludo_players_user_idx on public.ludo_room_players(user_id,joined_at desc);
 alter table public.ludo_rooms enable row level security;
 alter table public.ludo_room_players enable row level security;
+create or replace function private.ludo_is_room_member(p_room_id uuid)
+returns boolean language sql stable security definer set search_path='' as $
+ select auth.uid() is not null and exists(select 1 from public.ludo_room_players p where p.room_id=p_room_id and p.user_id=auth.uid());
+$;
+revoke all on function private.ludo_is_room_member(uuid) from public,anon;
+grant usage on schema private to authenticated;
+grant execute on function private.ludo_is_room_member(uuid) to authenticated;
 drop policy if exists ludo_room_members_read on public.ludo_rooms;
-create policy ludo_room_members_read on public.ludo_rooms for select to authenticated using(exists(select 1 from public.ludo_room_players p where p.room_id=id and p.user_id=(select auth.uid())));
+create policy ludo_room_members_read on public.ludo_rooms for select to authenticated using(private.ludo_is_room_member(id));
 drop policy if exists ludo_player_members_read on public.ludo_room_players;
-create policy ludo_player_members_read on public.ludo_room_players for select to authenticated using(exists(select 1 from public.ludo_room_players mine where mine.room_id=public.ludo_room_players.room_id and mine.user_id=(select auth.uid())));
+create policy ludo_player_members_read on public.ludo_room_players for select to authenticated using(private.ludo_is_room_member(room_id));
 grant select on public.ludo_rooms,public.ludo_room_players to authenticated;
 revoke insert,update,delete on public.ludo_rooms,public.ludo_room_players from anon,authenticated;
 create or replace function public.ludo_create_room(p_display_name text default 'Player',p_max_players integer default 2) returns table(room_id uuid,room_code text) language plpgsql security definer set search_path='' as $$
