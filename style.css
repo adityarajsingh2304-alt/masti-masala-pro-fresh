@@ -2527,3 +2527,7 @@ body.live-room-open .host-live-bottom{
 }
 body.live-room-open .host-live-bottom button{min-height:40px!important;padding:8px 10px!important}
 body.live-room-open .host-live-bottom input{flex:1 1 48%!important;min-width:0!important;min-height:40px!important}
+
+/* v181: accessible forgot-password action */
+.forgot-password-link{display:block;width:100%;margin:10px 0 2px;padding:9px;border:0;background:transparent;color:#f0c66b;text-align:center;font-size:13px;font-weight:700;text-decoration:underline}
+.forgot-password-link:disabled{opacity:.55}
