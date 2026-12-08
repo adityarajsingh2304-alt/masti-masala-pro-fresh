@@ -5,6 +5,7 @@ const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return json({error:"Method not allowed"},405);
+ return json({error:"Masti Masala Pro payments are temporarily disabled while Razorpay reviews and approves this app. No new payment orders can be created."},503);
  try{
   const keyId=Deno.env.get("RAZORPAY_KEY_ID"),keySecret=Deno.env.get("RAZORPAY_KEY_SECRET"),supabaseUrl=Deno.env.get("SUPABASE_URL");
   let keys:Record<string,string>={};try{keys=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}");}catch{}
