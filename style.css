@@ -2079,3 +2079,9 @@ input::placeholder,textarea::placeholder{color:#81768b}
  .bottom-nav{height:70px}
  .screen{background:transparent}
 }
+
+
+/* v176 smart discovery refinements */
+.reference-creator-meta>small{display:block;min-height:15px;color:#c7b8a0!important;font-size:10px;letter-spacing:.2px}
+.reference-creator-card{overflow:hidden}
+.reference-creator-actions button{min-height:32px}
