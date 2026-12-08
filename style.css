@@ -1621,3 +1621,79 @@ button:disabled{opacity:.55}
 .lucky-game-shop-item .pill-btn{width:100%;font-size:12px;padding:9px 6px}
 .lucky-game-rules{margin-top:18px;padding:14px;border-radius:13px;background:rgba(255,255,255,.035);color:#e8d4a6}
 @media(max-width:360px){.lucky-game-shop-grid{grid-template-columns:1fr}.lucky-game-cell{min-height:58px}}
+
+/* Premium neon arcade makeover - Lucky Gift */
+.lucky-arcade{position:relative;overflow:hidden;padding:12px 12px 20px;border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#44205e 0%,#1b1029 42%,#100c19 100%);border:1px solid rgba(224,184,255,.16);box-shadow:0 18px 48px #05020b99;color:#fff}
+.lucky-hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:17px 14px 16px;border-radius:21px;background:linear-gradient(145deg,#49206a 0%,#28133f 48%,#17132e 100%);border:1px solid #a66be65c;box-shadow:inset 0 1px #ffffff18,0 10px 30px #09041188}
+.lucky-hero:after{content:"";position:absolute;inset:auto -25% -65% -25%;height:170px;background:radial-gradient(ellipse,#c04eff55,transparent 68%);z-index:-1}
+.lucky-hero-top{display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;letter-spacing:2px;font-weight:900;color:#e9c9ff}
+.lucky-live-dot{width:7px;height:7px;border-radius:50%;background:#66ffb0;box-shadow:0 0 12px #66ffb0}
+.lucky-free-pill{padding:5px 9px;border-radius:30px;background:#ffffff14;border:1px solid #ffffff2a;color:#ffe39b;font-size:9px;letter-spacing:1px}
+.lucky-hero-art{height:132px;position:relative;display:grid;place-items:center;margin:2px auto 0}
+.lucky-big-gift{position:relative;z-index:2;font-size:82px;filter:drop-shadow(0 12px 10px #08020e99);animation:luckyGiftFloat 2.4s ease-in-out infinite}
+.lucky-gift-platform{position:absolute;width:150px;height:26px;bottom:10px;border-radius:50%;background:radial-gradient(ellipse,#e8a8ff99,#a23bd355 48%,transparent 72%);filter:blur(5px)}
+.lucky-hero-orbit{position:absolute;left:50%;top:58%;width:165px;height:85px;border:1px solid #e3aaff38;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);z-index:-1}
+.orbit-two{width:205px;height:108px;transform:translate(-50%,-50%) rotate(22deg);border-color:#f6d37b28}
+.lucky-spark{position:absolute;color:#ffe58e;text-shadow:0 0 14px #ffc95d;font-size:22px;animation:luckySpark 2s ease-in-out infinite}
+.spark-a{left:22%;top:22%}.spark-b{right:20%;top:34%;animation-delay:.8s}
+@keyframes luckyGiftFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes luckySpark{0%,100%{opacity:.4;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+.lucky-hero h2{margin:0;color:#fff1d1;font-size:27px;letter-spacing:.2px;text-shadow:0 3px 18px #e9a7ff44}
+.lucky-hero h2 em{font-style:normal;color:#f4c86f}
+.lucky-hero p{margin:8px auto 14px;max-width:300px;font-size:13px;line-height:1.5;color:#d6c5e5}
+.lucky-hero-bottom{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.lucky-hero-bottom span{padding:7px 9px;border-radius:9px;background:#ffffff10;border:1px solid #ffffff19;color:#f2d7ff;font-size:9px;font-weight:800;letter-spacing:.6px}
+.lucky-score-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 9px;padding:12px;border-radius:17px;background:linear-gradient(120deg,#241633,#171322);border:1px solid #d6a6ff36;box-shadow:inset 0 1px #ffffff10}
+.lucky-score-main{display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid #ffffff17}
+.lucky-score-main small,.lucky-stat small{font-size:9px;letter-spacing:1.3px;color:#bca7d0;font-weight:800}
+.lucky-score-main>b{font-size:42px;line-height:1.1;color:#ffe08a;text-shadow:0 0 20px #ffbd4e55}
+.lucky-score-main>span{font-size:9px;letter-spacing:1.5px;color:#d5c1e4}
+.lucky-score-side{display:flex;flex-direction:column;justify-content:center;gap:12px;padding-left:4px}
+.lucky-stat{display:flex;align-items:center;gap:10px}
+.lucky-stat>span{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#ffffff10;font-size:17px}
+.lucky-stat div{display:flex;flex-direction:column;gap:2px}
+.lucky-stat b{font-size:18px;color:#fff0ce}
+.lucky-timer-track{height:7px;margin:0 3px 14px;border-radius:20px;background:#ffffff17;overflow:hidden}
+.lucky-timer-fill{height:100%;width:100%;border-radius:20px;background:linear-gradient(90deg,#b45bff,#f5a9ff,#ffd477);box-shadow:0 0 12px #db83ff99;transition:width .9s linear}
+.lucky-play-area{padding:13px;border-radius:19px;background:linear-gradient(145deg,#24142f,#171120);border:1px solid #b77be04a}
+.lucky-play-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.lucky-play-label b{font-size:12px;letter-spacing:1px;color:#f8d98f}
+.lucky-play-label span{font-size:10px;color:#c5b2d2}
+.lucky-game-board{min-height:245px;padding:12px;border:1px solid #b47ae35c;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#3a1f50,#1a1125 76%);box-shadow:inset 0 0 28px #a34ad01a}
+.lucky-game-grid{gap:9px;max-width:100%}
+.lucky-game-cell{position:relative;min-height:69px;border:1px solid #ffffff13;border-radius:15px;background:linear-gradient(145deg,#30203d,#21162c);box-shadow:inset 0 1px #ffffff0b;transition:transform .12s,border-color .12s}
+.lucky-game-cell:active{transform:scale(.93)}
+.lucky-empty-star{font-size:14px;color:#8c6a9d;opacity:.32}
+.lucky-game-cell.target{background:linear-gradient(145deg,#ffe7a1,#e8a83e 55%,#b66a21);border:2px solid #fff0b5;box-shadow:0 0 0 3px #ffce7540,0 0 25px #ffb64299,inset 0 2px #ffffffaa;animation:luckyTargetPulse .55s ease-in-out infinite alternate}
+.lucky-target-glow{display:inline-block;font-size:35px;filter:drop-shadow(0 3px 3px #7b3c1b88);animation:luckyTargetBounce .45s ease-in-out infinite alternate}
+@keyframes luckyTargetPulse{from{transform:scale(.98);box-shadow:0 0 0 2px #ffce7530,0 0 13px #ffb64277}to{transform:scale(1.025);box-shadow:0 0 0 4px #ffce7566,0 0 25px #ffb642bb}}
+@keyframes luckyTargetBounce{from{transform:translateY(2px) rotate(-7deg)}to{transform:translateY(-4px) rotate(7deg)}}
+.lucky-game-ready{min-height:220px;gap:11px}
+.lucky-game-ready>span{font-size:62px;filter:drop-shadow(0 5px 12px #d27bff55)}
+.lucky-game-ready>b{font-size:20px;color:#ffedca}
+.lucky-game-ready>small{color:#c9b6d8}
+.lucky-game-ready strong{font-size:25px;color:#ffda83}
+.lucky-game-ready strong small{display:block;font-size:9px;letter-spacing:2px;color:#c9b6d8}
+.lucky-game-ready .pill-btn{min-width:170px;padding:12px 18px;border:0;border-radius:30px;background:linear-gradient(100deg,#f4c76d,#ffecb2,#d99a3d);color:#2a1633;font-weight:1000;box-shadow:0 5px 20px #e7a94355}
+.lucky-game-message{margin:11px 2px 0;text-align:center;color:#e8c9ff;font-size:12px;font-weight:700;min-height:20px}
+.lucky-game-shop{margin-top:17px;padding:15px 12px;border-radius:19px;background:linear-gradient(145deg,#25172f,#17111f);border:1px solid #d0a0f12e}
+.lucky-section-title{display:flex;align-items:end;justify-content:space-between;gap:8px}
+.lucky-section-title>div>small{font-size:9px;letter-spacing:1.8px;color:#c58af2;font-weight:900}
+.lucky-section-title h3{margin:4px 0 0;font-size:20px;color:#ffedca}
+.lucky-section-title>span{font-size:9px;letter-spacing:.7px;color:#f5d47e;font-weight:900}
+.lucky-game-shop>p{font-size:11px;margin:8px 0 12px;color:#c6b4d2}
+.lucky-game-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lucky-game-shop-item{position:relative;overflow:hidden;min-width:0;gap:7px;padding:12px 8px;border:1px solid #d9adff2d;border-radius:15px;background:linear-gradient(150deg,#35213f,#1c1527);box-shadow:inset 0 1px #ffffff0c}
+.lucky-game-shop-item:before{content:"";position:absolute;top:-40px;right:-40px;width:85px;height:85px;border-radius:50%;background:#d18aff18;filter:blur(4px)}
+.lucky-shop-art{position:relative;width:60px;height:60px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#53336b,#2a1b3c);border:1px solid #e0b4ff3c;font-size:34px;box-shadow:0 7px 15px #08040d66}
+.lucky-game-shop-item>b{font-size:12px;line-height:1.25;color:#ffebc7}
+.lucky-game-shop-item>small{font-size:10px;line-height:1.35;color:#c4b1d2;min-height:28px}
+.lucky-game-shop-item .pill-btn{position:relative;width:100%;padding:9px 5px;border-radius:22px;font-size:9px;font-weight:1000;letter-spacing:.3px;background:linear-gradient(100deg,#efc36c,#ffedb7);color:#2b1933;border:0}
+.lucky-game-shop-item .pill-btn:disabled{opacity:1;background:linear-gradient(100deg,#3d704f,#235c48);color:#d8ffe2;border:1px solid #7ce5a055}
+.lucky-wallet-strip{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:11px;background:#ffffff0b;color:#f5d88f;font-size:12px;font-weight:800}
+.lucky-wallet-strip>span:first-child{font-size:18px}
+.lucky-game-rules{display:flex;align-items:flex-start;gap:10px;margin-top:13px;padding:13px;border-radius:15px;background:#ffffff09;border:1px solid #ffffff12;color:#f4d99f}
+.lucky-game-rules>span{font-size:21px}
+.lucky-game-rules b{font-size:12px;color:#ffebc7}
+.lucky-game-rules p{margin:4px 0 0;font-size:10px;line-height:1.45;color:#c7b7d3}
+@media(max-width:360px){.lucky-arcade{padding:9px}.lucky-hero{padding:14px 9px}.lucky-hero h2{font-size:24px}.lucky-game-board{padding:8px}.lucky-game-cell{min-height:60px}.lucky-game-shop-item{padding:10px 6px}}
