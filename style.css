@@ -1818,3 +1818,27 @@ button:disabled{opacity:.55}
 .arcade-leaderboard>div:first-child b{font-size:12px;color:#f1d17a}
 .arcade-best-row{display:flex;justify-content:space-between;padding:7px 2px;border-top:1px solid #302516;font-size:11px;color:#e8d9b9}
 .arcade-best-row strong{color:#f4d27a;font-variant-numeric:tabular-nums}
+
+
+/* Game Zone gameplay polish v141 */
+.giftopen-boxes button{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease;animation:giftBoxFloat 2.2s ease-in-out infinite}
+.giftopen-boxes button:nth-child(2){animation-delay:.25s}.giftopen-boxes button:nth-child(3){animation-delay:.5s}
+.giftopen-boxes button:active{transform:translateY(-7px) scale(1.07);filter:brightness(1.25);box-shadow:0 0 28px #e9bd63aa}
+@keyframes giftBoxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.giftopen-reveal{animation:giftRevealPop .55s cubic-bezier(.2,.9,.25,1.25) both;text-align:center}
+.giftopen-prize-emoji{display:block;font-size:76px;line-height:1.2;filter:drop-shadow(0 8px 18px #f2c96c66);animation:giftPrizeGlow 1.4s ease-in-out infinite alternate}
+.giftopen-rarity{display:inline-flex;margin-top:12px;padding:7px 13px;border:1px solid #b98a42;border-radius:999px;color:#f4d58a;font-size:11px;letter-spacing:1px}
+.giftopen-burst{font-size:24px;letter-spacing:8px;animation:giftBurst .8s ease-out both}
+@keyframes giftRevealPop{from{opacity:0;transform:translateY(18px) scale(.78)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes giftPrizeGlow{from{transform:scale(.96);filter:drop-shadow(0 3px 8px #f2c96c44)}to{transform:scale(1.06);filter:drop-shadow(0 8px 22px #f2c96cbb)}}
+@keyframes giftBurst{from{opacity:0;transform:scale(.3) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.match-gem{transition:transform .14s ease,filter .14s ease,background .14s ease}
+.match-gem:active{transform:scale(.9)}
+.match-gem.selected{transform:scale(1.08);filter:brightness(1.3);box-shadow:0 0 0 2px #f4d27a,0 0 18px #d5a63b88}
+.match-board{touch-action:pan-y}
+.runner-player{filter:drop-shadow(0 4px 7px #e4b44e88);animation:runnerBounce .34s ease-in-out infinite alternate}
+@keyframes runnerBounce{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.fruit-flying{animation:fruitPop .4s cubic-bezier(.2,.8,.2,1) both;touch-action:none}
+@keyframes fruitPop{from{opacity:0;transform:scale(.35) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.arcade-legacy-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.arcade-legacy-links button{flex:1 1 42%;min-height:42px;border:1px solid #57432c;border-radius:12px;background:#21182b;color:#f3dca7}
