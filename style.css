@@ -1931,3 +1931,17 @@ body.live-room-open .host-live-stage-full{display:flex;flex-direction:column;jus
 .fish-arena-hud{justify-content:space-between;padding:0 5px;}
 .fish-arena-hud>span:first-child{font-weight:800;}
 .fish-arena-help{font-size:8px;letter-spacing:.8px;}
+
+/* Shared Live Ocean Battle overlay */
+.live-game-overlay{position:absolute;z-index:25;inset:0;display:flex;flex-direction:column;gap:8px;padding:12px;background:radial-gradient(ellipse at 50% 0%,#0c4770,#030916 78%);color:#fff;overflow:hidden}
+.live-game-overlay[hidden]{display:none!important}
+.live-game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:38px;flex:0 0 auto;flex-wrap:wrap}
+.live-game-toolbar b{font:800 11px Georgia,serif;letter-spacing:.7px;color:#ffe5a0}
+.live-game-toolbar span{font-size:10px;color:#aee8ff;flex:1 1 110px;text-align:center}
+.live-game-toolbar button,.live-game-overlay>button{border:1px solid #8c6c42;border-radius:18px;background:#251b2b;color:#ffe7a8;padding:8px 11px;font-size:10px;font-weight:800}
+.live-game-overlay canvas{display:block;width:100%;flex:1;min-height:0;aspect-ratio:16/9;object-fit:contain;border:1px solid #4383a5;border-radius:12px;background:#07517c;touch-action:none}
+.live-game-overlay>small{flex:0 0 auto;text-align:center;color:#b7d3e4;font-size:10px}
+.host-live-game-overlay{z-index:18}
+.viewer-live-game-overlay{z-index:22}
+.video-reference-stage{position:relative}
+@media(max-width:520px){.live-game-overlay{padding:8px;gap:6px}.live-game-toolbar{min-height:34px}.live-game-toolbar b{font-size:9px}.live-game-toolbar button,.live-game-overlay>button{padding:7px 9px;font-size:9px}}
