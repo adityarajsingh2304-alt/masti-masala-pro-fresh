@@ -1505,6 +1505,7 @@ button:disabled{opacity:.55}
 @media(max-width:380px){.chat-action-row{gap:7px}.chat-action-button{width:38px;min-width:38px!important;height:38px!important}.chat-voice-button,.chat-send-button{width:40px;min-width:40px!important;height:40px!important;flex-basis:40px!important}}
 
 /* Video-inspired direct message experience */
+.direct-chat-compose{flex-direction:column;align-items:stretch}
 .chat-intimacy-strip{display:flex;flex-direction:column;gap:4px;margin:7px 0 4px;padding:10px 13px;border:1px solid rgba(183,129,235,.35);border-radius:12px;background:linear-gradient(100deg,#21112f,#151020 65%,#24102d);box-shadow:inset 0 1px rgba(255,255,255,.06)}
 .chat-intimacy-strip span{font-size:9px;font-weight:900;letter-spacing:.16em;color:#e6b6ff}
 .chat-intimacy-strip small{font-size:10px;color:#b8a6c8}
