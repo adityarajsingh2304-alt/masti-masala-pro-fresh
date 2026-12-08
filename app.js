@@ -1,3 +1,4 @@
+// Native Google Play purchases are exposed by play-billing.bundle.js in the Android shell.
 const screen=document.getElementById('screen'),title=document.getElementById('pageTitle'),back=document.getElementById('backBtn'),toast=document.getElementById('toast');let current='feed',previous='me',timer;function say(s){toast.textContent=s;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2200)}function profile(){return `
 <div class="video-me-page">
  <section class="video-me-hero">
