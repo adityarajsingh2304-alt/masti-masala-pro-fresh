@@ -1,6 +1,3 @@
-import { Capacitor } from '@capacitor/core';
-import { NativePurchases, PURCHASE_TYPE } from '@capgo/native-purchases';
-
 const screen=document.getElementById('screen'),title=document.getElementById('pageTitle'),back=document.getElementById('backBtn'),toast=document.getElementById('toast');let current='feed',previous='me',timer;function say(s){toast.textContent=s;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2200)}function profile(){return `
 <div class="video-me-page">
  <section class="video-me-hero">
@@ -1595,26 +1592,6 @@ async function loadLevelProgress(){
 
 async function loadMembershipPage(){const client=window.mastiSupabase,status=document.getElementById('membershipCurrentStatus');if(!client||!status)return;const {data:{user}}=await client.auth.getUser();if(!user){status.textContent='Please sign in to view membership.';return;}const {data,error}=await client.rpc('get_my_membership');if(error){status.textContent='Membership status unavailable.';return;}const tier=Number(data?.tier||0);status.innerHTML=tier?'<b class="'+(tier===2?'svip':'vip')+'">'+(tier===2?'♛ SVIP ACTIVE':'👑 VIP ACTIVE')+'</b><span>Valid until '+new Date(data.expires_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'</span><small>'+((data.benefits||[]).map(escapeHostText).join(' · '))+'</small>':'<b>No active membership</b><span>Choose VIP or SVIP below.</span>';}
 async function buyMembership(planId,button){if(isNativeAndroidAppForBillingGuard()){say('Google Play Billing setup is not complete yet. Membership purchases are temporarily unavailable in this Android build.');return;}const client=window.mastiSupabase,original=button.textContent;if(!client){say('Please log in first.');return;}const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user){say('Please log in again.');return;}if(!await ensureRazorpayCheckout()){say('Razorpay Checkout could not load.');return;}button.disabled=true;button.textContent='Creating secure order…';try{const {data:order,error}=await client.functions.invoke('razorpay-create-order',{body:{type:'membership',plan_id:planId}});if(error){let detail=error.message||'Could not create order.';try{const payload=await error.context?.json();if(payload?.error)detail=payload.error;}catch{}throw new Error(detail);}if(!order?.order_id||!order?.key_id||!order?.internal_order_id||order.currency!=='INR')throw new Error(order?.error||'Incomplete payment order.');const tier=planId==='svip_30d'?'SVIP':'VIP';const checkout=new window.Razorpay({key:order.key_id,amount:Number(order.amount),currency:'INR',name:'Masti Masala Pro',description:tier+' Membership · 30 days',order_id:order.order_id,prefill:{email:user.email||''},method:{upi:true,card:true,netbanking:true,wallet:true},theme:{color:'#d5a63b'},modal:{ondismiss:()=>{button.disabled=false;button.textContent=original;}},handler:async response=>{if(response.razorpay_order_id!==order.order_id){say('Payment order mismatch. Contact support; do not pay again.');return;}button.textContent='Verifying membership…';say('Payment received. Waiting for server verification…');for(let i=0;i<30;i++){const {data:row,error:statusError}=await client.from('membership_orders').select('status,bonus_gems').eq('id',order.internal_order_id).maybeSingle();if(!statusError&&row?.status==='paid'){say(tier+' activated! '+Number(row.bonus_gems||0).toLocaleString('en-IN')+' bonus Gems credited.');await refreshProfileCard();await loadMembershipPage();button.disabled=false;button.textContent=original;return;}await new Promise(resolve=>setTimeout(resolve,2000));}button.disabled=false;button.textContent='Check membership status';button.dataset.checkMembershipOrder=order.internal_order_id;say('Payment confirmation is pending. Do not pay again; check status shortly.');}});checkout.on('payment.failed',response=>{button.disabled=false;button.textContent=original;say(response?.error?.description||'Payment was not completed.');});checkout.open();}catch(err){say(err.message||'Could not start membership payment.');button.disabled=false;button.textContent=original;}}
-async function verifyAndConsumeGoogleGemPurchase(client, transaction){
- const productId=transaction?.productIdentifier;
- const purchaseToken=transaction?.purchaseToken;
- if(!productId||!purchaseToken)throw new Error('Google Play did not return a valid purchase token. Keep this screen open and contact support.');
- const {data,error}=await client.functions.invoke('google-play-verify-purchase',{body:{product_id:productId,purchase_token:purchaseToken}});
- if(error)throw new Error(error.message||'Google Play verification is pending. Do not purchase again.');
- if(!data?.success)throw new Error(data?.error||'Google Play could not verify this purchase. Do not purchase again.');
- await NativePurchases.consumePurchase({purchaseToken});
- return data;
-}
-async function recoverPendingGoogleGemPurchases(client){
- try{
-  const {purchases=[]}=await NativePurchases.getPurchases({productType:PURCHASE_TYPE.INAPP});
-  for(const transaction of purchases){
-   if(!transaction?.purchaseToken||!transaction?.productIdentifier)continue;
-   if(!/^gems_(200|400|800|1599|4000|8000)$/.test(transaction.productIdentifier))continue;
-   await verifyAndConsumeGoogleGemPurchase(client,transaction);
-  }
- }catch(error){console.warn('Google Play pending purchase recovery:',error);}
-}
 async function verifyAndConsumeGoogleGemPurchase(client, transaction){
  const productId=transaction?.productIdentifier;
  const purchaseToken=transaction?.purchaseToken;
