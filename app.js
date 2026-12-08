@@ -1513,8 +1513,8 @@ async function loadGemPackages(){
  ]);
  if(error){msg.textContent='Unable to load packages. '+error.message;return;}
  if(!packages?.length){msg.textContent='No recharge packages are available right now.';return;}
- msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Secure Razorpay checkout';
- list.innerHTML=packages.map(p=>'<article class="gem-package-card"><strong>'+Number(p.gems).toLocaleString('en-IN')+' 💎 Gems</strong><b>₹'+Number(p.price_inr).toLocaleString('en-IN')+'</b><button type="button" data-buy-gem="'+String(p.id).replace(/[^a-zA-Z0-9_-]/g,'')+'">Continue to secure payment</button></article>').join('');
+ msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Payments temporarily unavailable';
+ list.innerHTML='<div class="page-card"><h3>Payments temporarily unavailable</h3><p>Masti Masala Pro is awaiting Razorpay business-model approval. Gems recharge and paid membership purchases are disabled until written approval is received.</p></div>';
  const historyNode=document.getElementById('gemPaymentHistory');
  if(historyNode){
   if(historyError){historyNode.textContent='Payment history is temporarily unavailable.';}
