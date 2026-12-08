@@ -120,7 +120,7 @@ async function loadAppNotifications(){
   node.innerHTML='<div class="video-inbox-toolbar"><span>'+rows.filter(x=>!x.read_at).length+' unread</span><button type="button" id="markAllNotificationsRead">Mark all read</button></div><div class="app-notification-list">'+rows.map(x=>{
    const p=people.get(x.actor_user_id)||{display_name:'Masti Masala Pro'};
    const date=new Date(x.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
-   const canChat=!!x.actor_user_id&&['message','follow','live_gift','party_gift'].includes(x.event_type);
+   const canChat=!!x.actor_user_id&&['message','follow','live_gift','party_gift','intimacy_level'].includes(x.event_type);
    return '<article class="app-notification-row '+(x.read_at?'read':'unread')+'">'+avatarMarkup(p,'app-notification-avatar')+'<div class="app-notification-copy"><b>'+escapeUi(x.title)+'</b><small>'+escapeUi(x.body)+'</small><small>'+date+'</small><div class="app-notification-actions">'+(canChat?'<button type="button" data-notification-chat="'+x.actor_user_id+'" data-notification-name="'+escapeUi(p.display_name||'Member')+'">Message</button>':'')+(!x.read_at?'<button type="button" data-notification-read="'+x.id+'">Mark read</button>':'')+'</div></div><span class="app-notification-dot">'+(x.read_at?'':'●')+'</span></article>';
   }).join('')+'</div>';
  }catch(e){node.innerHTML='<div class="video-messages-empty"><span>⚠️</span><b>Notifications unavailable</b><small>'+escapeUi(e.message||'Please try again later.')+'</small></div>';}
