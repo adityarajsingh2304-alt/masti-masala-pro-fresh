@@ -944,7 +944,7 @@ async function liveGameViewerShoot(event){
  if(liveGameRole!=='viewer'||!liveGameChannel||!liveGameState?.active||liveGameState.paused)return;
  const canvas=document.getElementById('viewerLiveGameCanvas');if(!canvas)return;
  const r=canvas.getBoundingClientRect(),x=Math.max(0,Math.min(1,(event.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(event.clientY-r.top)/r.height));
- try{await liveGameSend('game_shoot',{x,y,user_id:liveGameUser?.id||'viewer',display_name:liveGameUser?.name||'Viewer'});}catch(e){say('Your shot did not reach the game. '+e.message);}
+ try{const now=Date.now();if(now-liveGameLastShotAt<110)return;liveGameLastShotAt=now;await liveGameSend('game_shoot',{x,y,user_id:liveGameUser?.id||'viewer',display_name:liveGameUser?.name||'Viewer'});}catch(e){say('Your shot did not reach the game. '+e.message);}
 }
 function attachViewerLiveGameControls(){
  const canvas=document.getElementById('viewerLiveGameCanvas');if(canvas)canvas.onpointerdown=e=>{e.preventDefault();liveGameViewerShoot(e);};
