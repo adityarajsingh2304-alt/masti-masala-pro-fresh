@@ -6,6 +6,7 @@ on:
     paths:
       - 'index.html'
       - 'app.js'
+      - 'sw.js'
       - 'style.css'
       - 'brand-logo.svg'
       - 'brand-logo.jpg'
@@ -57,7 +58,8 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html www/
+          cp index.html style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html www/
+          npx esbuild app.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/app.bundle.js
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web app
