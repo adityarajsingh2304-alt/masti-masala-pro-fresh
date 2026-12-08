@@ -1537,3 +1537,10 @@ button:disabled{opacity:.55}
 .reference-direct-chat{min-height:calc(100dvh - 138px);padding-bottom:12px}
 .direct-chat-history{min-height:220px;max-height:calc(100dvh - 340px)}
 @media(max-width:390px){.chat-action-row{justify-content:space-around;gap:5px}.chat-action-row .chat-action-button{width:35px!important;min-width:35px!important;height:35px!important;flex-basis:35px!important}.direct-chat-history{max-height:calc(100dvh - 320px)}}
+
+/* v122 — use the intact SVG identity mark and clarify offline gift state */
+.topbar .brand-mark{object-fit:contain!important;background:#09050f;padding:2px}
+.topbar .brand-mark.chat-peer-mark{object-fit:cover!important;padding:0}
+.chat-gift-choice:disabled{opacity:.42;filter:saturate(.45);cursor:not-allowed}
+#chatSendGiftButton:disabled{opacity:.48;filter:saturate(.5);cursor:not-allowed}
+#chatGiftStatus{display:block;min-height:22px;line-height:1.45}
