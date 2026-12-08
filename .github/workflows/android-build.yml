@@ -26,7 +26,12 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -39,7 +44,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install Capacitor
+      - name: Install Android SDK 36
+        uses: android-actions/setup-android@v3
+      - name: Install Capacitor dependencies
         run: npm install
       - name: Prepare web assets
         run: |
@@ -49,6 +56,31 @@ jobs:
         run: npx cap add android
       - name: Sync web app
         run: npx cap sync android
+      - name: Set Android 16 target SDK and required permissions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/variables.gradle')
+          s = p.read_text()
+          import re
+          s, c1 = re.subn(r'compileSdkVersion\s*=\s*\d+', 'compileSdkVersion = 36', s, count=1)
+          s, c2 = re.subn(r'targetSdkVersion\s*=\s*\d+', 'targetSdkVersion = 36', s, count=1)
+          if not c1 or not c2:
+              raise SystemExit('Could not safely set compileSdkVersion/targetSdkVersion in variables.gradle')
+          p.write_text(s)
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          m = manifest.read_text()
+          permissions = [
+              'android.permission.INTERNET',
+              'android.permission.CAMERA',
+              'android.permission.RECORD_AUDIO',
+              'android.permission.MODIFY_AUDIO_SETTINGS',
+          ]
+          additions = ''.join(f'    <uses-permission android:name="{x}" />\\n' for x in permissions if f'android:name="{x}"' not in m)
+          if additions:
+              m = m.replace('<application', additions + '    <application', 1)
+          manifest.write_text(m)
+          PY
       - name: Install image conversion tools
         run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Apply original Masti Masala launcher icon
@@ -60,18 +92,44 @@ jobs:
           convert brand-logo.jpg -resize 144x144^ -gravity center -extent 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           convert brand-logo.jpg -resize 192x192^ -gravity center -extent 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp android/app/src/main/res/mipmap-$density/ic_launcher.png android/app/src/main/res/mipmap-$density/ic_launcher_round.png; done
-      - name: Build debug APK
+      - name: Build debug APK for device testing
         working-directory: android
         run: ./gradlew assembleDebug
-      - name: Build debug Android App Bundle
+      - name: Build signed release AAB when upload-key secrets are configured
         working-directory: android
-        run: ./gradlew bundleDebug
-      - name: Upload APK and AAB
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "Release AAB skipped: configure the four ANDROID_* GitHub Actions secrets first."
+            exit 0
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/masti-upload-key.jks"
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/masti-upload-key.jks"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('app/build.gradle')
+          s = p.read_text()
+          if 'signingConfigs {' not in s:
+              s = s.replace('android {', '''android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }''', 1)
+          if 'signingConfig signingConfigs.release' not in s:
+              s = s.replace('release {', 'release {\\n            signingConfig signingConfigs.release', 1)
+          p.write_text(s)
+          PY
+          ./gradlew bundleRelease
+      - name: Upload Android build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: masti-masala-pro-android-debug-builds
+          name: masti-masala-pro-android-builds
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/bundle/debug/app-debug.aab
-          if-no-files-found: error
+            android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
           retention-days: 14
