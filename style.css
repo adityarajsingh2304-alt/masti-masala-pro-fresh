@@ -1737,3 +1737,58 @@ button:disabled{opacity:.55}
 .catcher-howto span{padding:7px 8px;border-radius:9px;background:#ffffff0b;color:#e6d1f2;font-size:9px;font-weight:800}
 [hidden].lucky-catcher-mode,[hidden]#luckyDashMode{display:none!important}
 @media(max-width:360px){.catcher-stats{gap:4px}.catcher-stats b{font-size:12px}.catcher-grid{grid-template-rows:repeat(5,36px)}.catcher-controls>button{width:55px}}
+
+/* Masti Masala Pro Arcade Zone */
+.arcade-home,.arcade-page{padding:13px;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#38204e,#17101f 54%,#100d17);border:1px solid #d4a0ff26;color:#fff}
+.arcade-home-hero,.arcade-page-hero{padding:20px 15px;border-radius:19px;text-align:center;background:linear-gradient(145deg,#4c2568,#25183b 68%,#19152c);border:1px solid #e2b9ff38}
+.arcade-home-hero>span,.arcade-page-hero>span{font-size:9px;letter-spacing:2px;color:#f4d18a;font-weight:900}
+.arcade-home-hero h2,.arcade-page-hero h2{font-size:25px;color:#fff0d0;margin:8px 0}
+.arcade-home-hero p,.arcade-page-hero p{font-size:12px;line-height:1.5;color:#d0bddf;margin:0}
+.arcade-hero-pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:13px}
+.arcade-hero-pills b{font-size:8px;letter-spacing:.5px;padding:7px 8px;border-radius:20px;background:#ffffff13;color:#f3d69a}
+.arcade-game-list{display:grid;gap:10px;margin-top:14px}
+.arcade-game-card{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border-radius:17px;text-align:left;border:1px solid #ffffff19;color:white;background:linear-gradient(110deg,#2d1d40,#191421);box-shadow:inset 0 1px #ffffff12}
+.arcade-game-art{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#56346c,#241934);font-size:35px;box-shadow:0 5px 15px #09040d88}
+.arcade-game-copy{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.arcade-game-copy b{font-size:15px;color:#ffedcf}.arcade-game-copy small{font-size:10px;line-height:1.35;color:#c5b4d2}.arcade-game-copy em{font-style:normal;font-size:8px;letter-spacing:1px;font-weight:900;color:#f3c96e}
+.arcade-game-card>i{font-size:24px;color:#d8b2f3;font-style:normal}
+.ludo-card{border-color:#d5b46a55}.runner-card{border-color:#67d8bd55}.fruit-card{border-color:#ff8d8d55}.match-card{border-color:#8d9eff55}.giftopen-card{border-color:#e8c17b66}
+.arcade-legacy-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}.arcade-legacy-links button{border:1px solid #ffffff17;border-radius:18px;background:#ffffff08;color:#c9b8d6;padding:8px 10px;font-size:10px}
+.arcade-page{margin-bottom:20px}.arcade-page-hero{margin-bottom:13px}
+.arcade-primary,.arcade-secondary{display:block;width:100%;padding:13px;border:0;border-radius:13px;font-weight:1000;letter-spacing:.5px}
+.arcade-primary{background:linear-gradient(100deg,#f1c36c,#ffedb1);color:#271631;box-shadow:0 5px 17px #e7b54a38}
+.arcade-primary:disabled{opacity:.45}.arcade-secondary{background:#ffffff10;border:1px solid #dcb9fa55;color:#f2d6ff}
+.arcade-status{text-align:center;min-height:22px;color:#d7c4e6;font-size:11px;line-height:1.5}
+.ludo-lobby{padding:15px;border-radius:17px;background:#ffffff08;border:1px solid #ffffff18}
+.ludo-lobby label{display:block;color:#e6d4f1;font-size:11px;margin-bottom:7px}.ludo-lobby select,.ludo-lobby input{width:100%;padding:13px;border-radius:12px;border:1px solid #b789d766;background:#1c1527;color:#fff;margin-bottom:11px}.ludo-or{text-align:center;color:#b9a4c8;font-size:10px;letter-spacing:2px;margin:15px}
+.ludo-room-top{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:14px;background:linear-gradient(120deg,#52336b,#251a37);border:1px solid #e4bd7966}
+.ludo-room-top div{display:flex;flex-direction:column;gap:4px}.ludo-room-top small{font-size:9px;letter-spacing:1.5px;color:#e7c78b}.ludo-room-top b{font-size:25px;letter-spacing:5px;color:#fff0c9}.ludo-room-top button{border:1px solid #f1d28a66;border-radius:9px;background:#ffffff10;color:#ffe6a5;padding:9px;font-size:10px;font-weight:900}
+.ludo-room-status{text-align:center;color:#f4d48b;font-size:12px;font-weight:800;padding:13px}
+.ludo-player-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ludo-player-card{padding:11px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff17}.ludo-player-card.turn{border-color:#f4ce70;box-shadow:0 0 16px #f1c46a33}.ludo-player-card>b{display:block;font-size:12px;color:#ffebca}.ludo-player-card>small{display:block;color:#bbaacb;font-size:9px;margin:5px 0}
+.ludo-token-row{display:flex;gap:5px;flex-wrap:wrap}.ludo-token-row button{min-width:27px;height:27px;border-radius:8px;border:1px solid #ffffff22;background:#31213f;color:#fff}.ludo-token-row button:disabled{opacity:.45}
+.ludo-dice-panel{text-align:center;padding:18px;margin:13px 0;border-radius:16px;background:radial-gradient(circle,#553477,#20152d 72%);border:1px solid #d2a0ff55}
+.ludo-dice{font-size:55px;color:#ffdf92;text-shadow:0 5px 15px #0008;margin-bottom:12px}.ludo-dice-panel p{font-size:11px;color:#dfcbea;margin:10px 0 0}
+.runner-stats,.fruit-stats,.match-stats,.giftopen-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.runner-stats>div,.fruit-stats>div,.match-stats>div,.giftopen-stats>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 3px;border-radius:11px;background:#ffffff0b;border:1px solid #ffffff15}
+.runner-stats small,.fruit-stats small,.match-stats small,.giftopen-stats small{font-size:8px;letter-spacing:.7px;color:#c1adce;font-weight:900}
+.runner-stats b,.fruit-stats b,.match-stats b,.giftopen-stats b{font-size:13px;color:#ffdf96}
+.runner-board{position:relative;min-height:340px;padding:12px;border-radius:17px;background:linear-gradient(#102d35,#162033);border:1px solid #8ce7d566;overflow:hidden}
+.runner-lanes{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,53px);gap:5px}.runner-cell{display:grid;place-items:center;border-radius:9px;background:#ffffff08;border:1px dashed #ffffff18}.runner-gift,.runner-block,.runner-barrier{font-size:25px}
+.runner-player-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}.runner-player-cell{height:53px;display:grid;place-items:center;border-radius:10px;background:#f4d46c18;border:1px solid #f4d46c55}.runner-player{font-size:33px;filter:drop-shadow(0 0 9px #ffc968)}
+.runner-ready,.fruit-ready{min-height:315px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center}.runner-ready>span,.fruit-ready>span{font-size:60px}.runner-ready>b,.fruit-ready>b{font-size:20px;color:#ffebc8}.runner-ready>strong,.fruit-ready>strong{font-size:27px;color:#ffdb8c}.runner-ready>small,.fruit-ready>small{font-size:11px;color:#cbb8d8}
+.runner-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:11px 0}.runner-controls button{padding:12px 3px;border-radius:11px;background:#ffffff10;border:1px solid #79d6bf55;color:#d9fff2;font-size:11px;font-weight:900}
+.fruit-board{position:relative;height:365px;overflow:hidden;border-radius:17px;border:1px solid #ffaaa75c;background:radial-gradient(ellipse at 50% 20%,#4a233e,#171322 75%);touch-action:pan-y}
+.fruit-playfield{position:absolute;inset:0}.fruit-slice-hint{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:1px;color:#eac9ff}
+.fruit-flying{position:absolute;width:58px;height:58px;border:0;border-radius:50%;background:#ffffff10;font-size:37px;filter:drop-shadow(0 6px 9px #0008);touch-action:none;animation:fruitFloat .7s ease-in-out infinite alternate}
+.fruit-bomb{background:#34202c}.fruit-sliced{transform:scale(1.5);opacity:.15}.fruit-explode{filter:drop-shadow(0 0 16px #ff583b)}
+@keyframes fruitFloat{from{transform:translateY(4px) rotate(-12deg)}to{transform:translateY(-8px) rotate(12deg)}}
+.match-stats{grid-template-columns:repeat(4,1fr)}.match-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:9px;border-radius:16px;background:linear-gradient(145deg,#221c48,#17152d);border:1px solid #9a9dfd66}
+.match-gem{aspect-ratio:1/1;min-width:0;border-radius:10px;border:1px solid #ffffff20;background:linear-gradient(145deg,#4d3e7a,#292243);font-size:clamp(19px,6vw,29px);box-shadow:inset 0 2px #ffffff25}.match-gem.selected{outline:3px solid #ffdd7e;transform:scale(.92)}
+.match-footer{display:grid;gap:8px;margin-top:10px}
+.giftopen-stats{grid-template-columns:repeat(3,1fr)}.giftopen-stage{padding:18px 10px;border-radius:17px;border:1px solid #edc26a55;background:radial-gradient(ellipse at 50% 10%,#58366d,#20152d 75%);text-align:center}
+.giftopen-intro{display:flex;flex-direction:column;gap:7px;align-items:center}.giftopen-intro>span{font-size:60px;animation:luckyGiftFloat 2s infinite}.giftopen-intro>b{color:#ffebc9;font-size:18px}.giftopen-intro>small{font-size:10px;color:#cdb8da}
+.giftopen-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}.giftopen-boxes button{height:92px;border-radius:14px;border:1px solid #f1d07b77;background:linear-gradient(145deg,#56336c,#291a3b);font-size:45px;box-shadow:0 6px 15px #08030b66;animation:luckyGiftFloat 2s infinite}.giftopen-boxes button:nth-child(2){animation-delay:.3s}.giftopen-boxes button:nth-child(3){animation-delay:.6s}
+.giftopen-reveal{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px}.giftopen-reveal>span{font-size:80px;animation:luckyGiftFloat 1s infinite}.giftopen-reveal>b{font-size:21px;color:#ffedc9}.giftopen-reveal>strong{font-size:16px;color:#ffdb83}.giftopen-reveal>small{font-size:10px;color:#cbb8d8}.giftopen-burst{font-size:25px}
+.giftopen-collection{margin:14px 0;padding:13px;border-radius:13px;background:#ffffff08}.giftopen-collection h3{margin:0 0 10px;color:#f7dda8}.gift-collection-chip{display:inline-block;margin:3px;padding:7px 9px;border-radius:18px;background:#a66be622;color:#f1dcff;font-size:10px}
+@media(max-width:360px){.arcade-game-art{width:54px;height:54px;flex-basis:54px}.arcade-game-copy b{font-size:13px}.arcade-game-copy small{font-size:9px}.runner-stats b,.fruit-stats b,.match-stats b{font-size:11px}.runner-controls button{font-size:9px}.ludo-player-list{grid-template-columns:1fr}}
