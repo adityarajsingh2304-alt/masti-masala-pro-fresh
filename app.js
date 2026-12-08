@@ -816,7 +816,7 @@ async function sendHostLiveChat(){const input=document.getElementById('hostLiveC
 
 /* Live Ocean Battle — host-authoritative shared game over Supabase private Broadcast. */
 let liveGameChannel=null,liveGameRole=null,liveGameRoomId=null,liveGameState=null,liveGameFrame=0,liveGameLastFrame=0,liveGameLastSync=0,liveGameUser=null,liveGameLastShotAt=0,liveGameViewerMinimized=false;
-const LIVE_GAME_W=960,LIVE_GAME_H=540;
+const LIVE_GAME_W=540,LIVE_GAME_H=960;
 function liveGameTopic(roomId){return 'live-game:'+String(roomId||'');}
 async function liveGameConnect(roomId,role){
  const c=window.mastiSupabase;if(!c)throw new Error('Supabase is not ready for Live games.');
@@ -895,7 +895,7 @@ function liveGameHostLoop(){
    liveGameState.spawn=(liveGameState.spawn||0)+dt;
    if(liveGameState.spawn>Math.max(16,40-(liveGameState.level||1)*1.2)){
     const boss=Number(liveGameState.level||1)>=3&&Number(liveGameState.level||1)%3===0&&Math.random()>.94,big=boss||Math.random()>.84,fromLeft=Math.random()>.5;
-    liveGameState.targets.push({x:fromLeft?-70:LIVE_GAME_W+70,y:65+Math.random()*390,vx:(fromLeft?1:-1)*(boss?.8:big?1.05:1.45+Math.random()*1.5),r:boss?52:big?39:20+Math.random()*16,hp:boss?12:big?4:1,max_hp:boss?12:big?4:1,value:boss?500:big?150:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),colors:boss?['#d6a1ff','#713bd0']:[['#ffbd55','#e66b29'],['#62e6e6','#1687b5'],['#ff86c7','#c23e91'],['#b8ee70','#559b3d'],['#c0a2ff','#7154c9']][Math.floor(Math.random()*5)]});
+    liveGameState.targets.push({x:fromLeft?-70:LIVE_GAME_W+70,y:90+Math.random()*780,vx:(fromLeft?1:-1)*(boss?.8:big?1.05:1.45+Math.random()*1.5),r:boss?52:big?39:20+Math.random()*16,hp:boss?12:big?4:1,max_hp:boss?12:big?4:1,value:boss?500:big?150:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),colors:boss?['#d6a1ff','#713bd0']:[['#ffbd55','#e66b29'],['#62e6e6','#1687b5'],['#ff86c7','#c23e91'],['#b8ee70','#559b3d'],['#c0a2ff','#7154c9']][Math.floor(Math.random()*5)]});
     liveGameState.spawn=0;
    }
    liveGameState.targets.forEach(f=>{f.x+=f.vx*dt;f.y+=Math.sin(ts*.002+(f.phase||f.y))*.55*dt;});
@@ -1197,12 +1197,12 @@ function loadFishArena(){
  stopFishArena();fishArenaRunning=true;fishArenaPaused=false;fishArenaScore=0;fishArenaLives=3;fishArenaLevel=1;fishArenaSpawn=0;fishArenaShots=[];fishArenaTargets=[];fishArenaBursts=[];fishArenaPower=1;fishArenaCoins=0;fishArenaLast=0;
  const canvas=document.getElementById('fishArenaCanvas');if(!canvas)return;
  const ctx=canvas.getContext('2d');if(!ctx){say('This device cannot start the game canvas.');return;}
- const W=960,H=540;canvas.width=W;canvas.height=H;
+ const W=540,H=960;canvas.width=W;canvas.height=H;
  const score=document.getElementById('fishArenaScore'),lives=document.getElementById('fishArenaLives'),level=document.getElementById('fishArenaLevel'),power=document.getElementById('fishArenaPower');
  const palettes=[['#ffb347','#f36b32'],['#56d6df','#177da8'],['#ff83bd','#b83b8a'],['#b8e66b','#559b3d'],['#b79bff','#6b54c8'],['#ffd96a','#d98b25']];
  const spawn=()=>{
   const boss=fishArenaLevel>=3&&fishArenaLevel%3===0&&Math.random()>.94,big=boss||Math.random()>.84,fromLeft=Math.random()>.5,r=boss?52:big?37:18+Math.random()*17,dir=fromLeft?1:-1;
-  fishArenaTargets.push({x:fromLeft?-65:W+65,y:75+Math.random()*350,vx:dir*(boss?.82:big?1.05:1.5+Math.random()*1.65),r,colors:boss?['#d6a1ff','#713bd0']:palettes[Math.floor(Math.random()*palettes.length)],hp:boss?12:big?3:1,maxHp:boss?12:big?3:1,value:boss?500:big?100:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),dir});
+  fishArenaTargets.push({x:fromLeft?-65:W+65,y:90+Math.random()*780,vx:dir*(boss?.82:big?1.05:1.5+Math.random()*1.65),r,colors:boss?['#d6a1ff','#713bd0']:palettes[Math.floor(Math.random()*palettes.length)],hp:boss?12:big?3:1,maxHp:boss?12:big?3:1,value:boss?500:big?100:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),dir});
  };
  const drawFish=(f,ts)=>drawArcadeFish(ctx,f,ts);
  const drawCannon=(x,y,aim,side)=>drawArcadeCannon(ctx,x,y,aim.x,aim.y,performance.now());
@@ -1226,7 +1226,7 @@ function loadFishArena(){
   const sx=x<W/2?54:W-54,sy=H/2,dx=x-sx,dy=y-sy,len=Math.max(1,Math.hypot(dx,dy)),speed=12.5;
   for(let k=0;k<fishArenaPower;k++)fishArenaShots.push({x:sx,y:sy,vx:dx/len*speed+(k-(fishArenaPower-1)/2)*.7,vy:dy/len*speed,life:100,dead:false});
  };
- const point=e=>{const r=canvas.getBoundingClientRect();if(window.matchMedia('(orientation: portrait)').matches)return{x:Math.max(0,Math.min(W,(e.clientY-r.top)/r.height*W)),y:Math.max(0,Math.min(H,(r.right-e.clientX)/r.width*H))};return{x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))};};
+ const point=e=>{const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))};};
  canvas.onpointerdown=e=>{e.preventDefault();const p=point(e);fire(p.x,p.y);};
  canvas.onpointermove=e=>{if(e.buttons){const p=point(e);fishArenaAim=p;}};
  const pause=document.getElementById('fishArenaPause');if(pause)pause.onclick=()=>{fishArenaPaused=!fishArenaPaused;pause.textContent=fishArenaPaused?'▶ Resume':'Ⅱ Pause';};
