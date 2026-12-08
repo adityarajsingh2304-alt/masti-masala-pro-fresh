@@ -1615,6 +1615,26 @@ async function recoverPendingGoogleGemPurchases(client){
   }
  }catch(error){console.warn('Google Play pending purchase recovery:',error);}
 }
+async function verifyAndConsumeGoogleGemPurchase(client, transaction){
+ const productId=transaction?.productIdentifier;
+ const purchaseToken=transaction?.purchaseToken;
+ if(!productId||!purchaseToken)throw new Error('Google Play did not return a valid purchase token. Keep this screen open and contact support.');
+ const {data,error}=await client.functions.invoke('google-play-verify-purchase',{body:{product_id:productId,purchase_token:purchaseToken}});
+ if(error)throw new Error(error.message||'Google Play verification is pending. Do not purchase again.');
+ if(!data?.success)throw new Error(data?.error||'Google Play could not verify this purchase. Do not purchase again.');
+ await window.MastiPlayBilling.consume(purchaseToken);
+ return data;
+}
+async function recoverPendingGoogleGemPurchases(client){
+ try{
+  const purchases=await window.MastiPlayBilling.getUnconsumedPurchases();
+  for(const transaction of purchases){
+   if(!transaction?.purchaseToken||!transaction?.productIdentifier)continue;
+   if(!/^gems_(200|400|800|1599|4000|8000)$/.test(transaction.productIdentifier))continue;
+   await verifyAndConsumeGoogleGemPurchase(client,transaction);
+  }
+ }catch(error){console.warn('Google Play pending purchase recovery:',error);}
+}
 async function loadGemPackages(){
  const msg=document.getElementById('gemPackageMessage'),list=document.getElementById('gemPackageList'),client=window.mastiSupabase;
  if(!msg||!list)return;
@@ -1627,10 +1647,10 @@ async function loadGemPackages(){
  if(!packages?.length){msg.textContent='No recharge packages are available right now.';return;}
  if(isNativeAndroidAppForBillingGuard()){
   try{
-   const {isBillingSupported}=await NativePurchases.isBillingSupported();
-   if(!isBillingSupported)throw new Error('Google Play Billing is unavailable on this device.');
+   if(!window.MastiPlayBilling)throw new Error('Google Play Billing module is missing from this build.');
+   if(!await window.MastiPlayBilling.isSupported())throw new Error('Google Play Billing is unavailable on this device.');
    await recoverPendingGoogleGemPurchases(client);
-   const {products=[]}=await NativePurchases.getProducts({productIdentifiers:packages.map(p=>p.id),productType:PURCHASE_TYPE.INAPP});
+   const products=await window.MastiPlayBilling.getProducts(packages.map(p=>p.id));
    const productMap=new Map(products.map(p=>[p.productIdentifier||p.identifier||p.id,p]));
    const {data:wallet}=await client.from('gem_wallets').select('balance_gems').eq('user_id',user.id).maybeSingle();
    msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Secure Google Play checkout';
@@ -1665,7 +1685,7 @@ async function loadGemPackages(){
   }
  }
 }
-function isNativeAndroidAppForBillingGuard(){try{return Capacitor.isNativePlatform()&&Capacitor.getPlatform()==='android';}catch{return false;}}
+function isNativeAndroidAppForBillingGuard(){try{return window.MastiPlayBilling?.isNativeAndroid?.()||!!(window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.getPlatform?.()==='android');}catch{return false;}}
 async function ensureRazorpayCheckout(){if(window.Razorpay)return true;if(window.__razorpayLoading)return window.__razorpayLoading;window.__razorpayLoading=new Promise((resolve)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>resolve(true);s.onerror=()=>resolve(false);document.head.appendChild(s);});return window.__razorpayLoading;}
 async function buyGemPackage(packageId,button){
  if(isNativeAndroidAppForBillingGuard()){
@@ -1673,7 +1693,8 @@ async function buyGemPackage(packageId,button){
   if(!client){say('Please log in first.');return;}
   button.disabled=true;button.textContent='Opening Google Play…';
   try{
-   const transaction=await NativePurchases.purchaseProduct({productIdentifier:packageId,productType:PURCHASE_TYPE.INAPP,quantity:1,isConsumable:true,autoAcknowledgePurchases:false});
+   if(!window.MastiPlayBilling)throw new Error('Google Play Billing module is missing from this build.');
+   const transaction=await window.MastiPlayBilling.purchase(packageId);
    button.textContent='Verifying purchase…';
    await verifyAndConsumeGoogleGemPurchase(client,transaction);
    say('Google Play payment verified. Gems credited to your wallet.');
