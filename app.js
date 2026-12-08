@@ -1338,10 +1338,29 @@ function loadFishArena(){
    mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox){roleBox.hidden=mode!=='signup';const dobField=document.getElementById('signupDob'),genderField=document.getElementById('signupGender');if(dobField){dobField.required=mode==='signup';dobField.disabled=mode!=='signup';}if(genderField){genderField.required=mode==='signup';genderField.disabled=mode!=='signup';}}
    submit.textContent=mode==='login'?'Log In':'Create Account';
    document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
+   document.getElementById('authPassword').placeholder=mode==='recovery'?'Enter your new password':'At least 6 characters';
+   document.getElementById('authPassword').required=true;
+   const forgot=document.getElementById('forgotPasswordLink');
+   if(forgot)forgot.hidden=mode!=='login';
+   loginTab.hidden=mode==='recovery';signupTab.hidden=mode==='recovery';
    message.textContent='';
  }
  loginTab.addEventListener('click',()=>setMode('login'));
  signupTab.addEventListener('click',()=>setMode('signup'));
+ const forgotLink=document.getElementById('forgotPasswordLink');
+ if(forgotLink)forgotLink.addEventListener('click',async()=>{
+   if(!client){message.textContent='Password recovery is unavailable: backend is not configured.';return;}
+   const email=document.getElementById('authEmail').value.trim();
+   if(!email){message.textContent='Enter your registered email address first.';document.getElementById('authEmail').focus();return;}
+   forgotLink.disabled=true;message.textContent='Sending password reset email…';
+   try{
+     const redirectTo=window.location.origin+window.location.pathname+'?password-recovery=1';
+     const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo});
+     if(error)throw error;
+     message.textContent='Password reset link sent. Check your email inbox and spam folder.';
+   }catch(err){message.textContent=err.message||'Could not send password reset email.';}
+   finally{forgotLink.disabled=false;}
+ });
  setMode('login');
  async function checkSession(){
    if(!client){showAuthGate(true);message.textContent='Backend setup is pending. Add your Supabase project URL and anon key to enable accounts.';return;}
@@ -1351,9 +1370,16 @@ function loadFishArena(){
  form.addEventListener('submit',async e=>{
    e.preventDefault();if(!client){message.textContent='Supabase is not configured yet. The app owner must add the project URL and anon key.';return;}
    const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const dob=document.getElementById('signupDob')?.value||'';if(mode==='signup'&&!dob){message.textContent='Please select your date of birth.';return;}if(mode==='signup'&&new Date(dob+'T00:00:00')>new Date()){message.textContent='Date of birth cannot be in the future.';return;}if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
-   submit.disabled=true;message.textContent=mode==='login'?'Signing in…':'Creating your account…';
+   submit.disabled=true;message.textContent=mode==='login'?'Signing in…':mode==='recovery'?'Updating password…':'Creating your account…';
    try{
-     if(mode==='signup'){
+     if(mode==='recovery'){
+       if(password.length<6)throw new Error('Password must be at least 6 characters.');
+       const {error}=await client.auth.updateUser({password});if(error)throw error;
+       message.textContent='Password updated successfully. You can now continue using your new password.';
+       document.getElementById('authPassword').value='';setMode('login');
+       const {error:signOutError}=await client.auth.signOut();if(signOutError)console.warn(signOutError);
+       showAuthGate(true);
+     }else if(mode==='signup'){
        const {data,error}=await client.auth.signUp({email,password,options:{data:{account_type:'user',dob:document.getElementById('signupDob')?.value||'',gender:document.getElementById('signupGender')?.value||''}}});if(error)throw error;
        if(data.session){showAuthGate(false);message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
      }else{
@@ -1362,7 +1388,13 @@ function loadFishArena(){
    }catch(err){message.textContent=err.message||'Authentication failed. Please try again.';}
    finally{submit.disabled=false;}
  });
- if(client){client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')showAuthGate(true);});}
+ if(client){client.auth.onAuthStateChange((event,session)=>{
+   if(event==='SIGNED_OUT')showAuthGate(true);
+   if(event==='PASSWORD_RECOVERY'){showAuthGate(true);setMode('recovery');message.textContent='Choose a new password for your account.';}
+ });}
+ if(new URLSearchParams(window.location.search).get('password-recovery')==='1'){
+   showAuthGate(true);setMode('recovery');message.textContent='Open the password reset link from your email to continue.';
+ }
  checkSession();
  window.mastiSignOut=async()=>{if(client){const {error}=await client.auth.signOut();if(error)say(error.message);else say('You have signed out.');}};
 })();
