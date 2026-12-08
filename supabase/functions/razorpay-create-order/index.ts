@@ -17,7 +17,7 @@ Deno.serve(async(req:Request)=>{
   if(authError||!userData.user)return json({error:"Invalid user session."},401);
   let body:any;try{body=await req.json();}catch{return json({error:"Invalid JSON body."},400);}
   const kind=body?.type==="membership"?"membership":"gems";
-  let row:any,amount:number,notes:any;
+  let row:any,amount:number,notes:any,gems:number|undefined;
   if(kind==="membership"){
    if(!body.plan_id)return json({error:"Choose a membership plan."},400);
    const {data:plan,error}=await admin.from("membership_plans").select("id,name,price_inr,duration_days,is_active,bonus_gems").eq("id",body.plan_id).eq("is_active",true).single();
@@ -31,7 +31,7 @@ Deno.serve(async(req:Request)=>{
    if(error||!pack)return json({error:"Package not found or inactive."},404);
    const {data:created,error:insertError}=await admin.from("gem_payment_orders").insert({user_id:userData.user.id,package_id:pack.id,amount_paise:pack.price_inr*100,gems:pack.gems,status:"created"}).select("id").single();
    if(insertError||!created)return json({error:"Could not create internal payment order."},500);
-   row=created;amount=pack.price_inr*100;notes={purchase_type:"gems",masti_order_id:row.id,user_id:userData.user.id,package_id:pack.id};
+   row=created;amount=pack.price_inr*100;gems=Number(pack.gems);notes={purchase_type:"gems",masti_order_id:row.id,user_id:userData.user.id,package_id:pack.id};
   }
   const rp=await fetch("https://api.razorpay.com/v1/orders",{method:"POST",headers:{"Authorization":"Basic "+btoa(keyId+":"+keySecret),"Content-Type":"application/json"},body:JSON.stringify({amount,currency:"INR",receipt:row.id.replaceAll("-","").slice(0,40),notes})});
   const remote=await rp.json().catch(()=>({}));
@@ -43,6 +43,6 @@ Deno.serve(async(req:Request)=>{
   const table=kind==="membership"?"membership_orders":"gem_payment_orders";
   const {error:updateError}=await admin.from(table).update({razorpay_order_id:remote.id}).eq("id",row.id);
   if(updateError)return json({error:"Order created but internal linking failed. Contact support before retrying."},500);
-  return json({order_id:remote.id,amount:remote.amount,currency:remote.currency,key_id:keyId,internal_order_id:row.id,purchase_type:kind,...(kind==="gems"?{gems:Number(row.gems??0)}:{})});
+  return json({order_id:remote.id,amount:remote.amount,currency:remote.currency,key_id:keyId,internal_order_id:row.id,purchase_type:kind,...(kind==="gems"?{gems}:{})});
  }catch(e){console.error("razorpay-create-order:",e);return json({error:"Payment order service error."},500);}
 });
