@@ -11,6 +11,8 @@ on:
       - 'brand-logo.jpg'
       - 'manifest.webmanifest'
       - 'supabase-config.js'
+      - 'privacy-policy.html'
+      - 'delete-account.html'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-build.yml'
@@ -48,12 +50,14 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Validate JavaScript syntax
+        run: node --check app.js
       - name: Install Capacitor dependencies
         run: npm install
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js www/
+          cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html www/
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web app
