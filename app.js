@@ -1210,44 +1210,93 @@ function playOceanSound(type){
 
 function loadFishArena(){
  stopFishArena();fishArenaRunning=true;fishArenaPaused=false;fishArenaScore=0;fishArenaLives=3;fishArenaLevel=1;fishArenaSpawn=0;fishArenaShots=[];fishArenaTargets=[];fishArenaBursts=[];fishArenaPower=1;fishArenaCoins=0;fishArenaLast=0;
+ let waveClock=0,bossSpawnedLevel=0,gameOver=false,fireCooldown=0,flash=0,shake=0;
  const canvas=document.getElementById('fishArenaCanvas');if(!canvas)return;
  const ctx=canvas.getContext('2d');if(!ctx){say('This device cannot start the game canvas.');return;}
  const W=540,H=960;canvas.width=W;canvas.height=H;
- const score=document.getElementById('fishArenaScore'),lives=document.getElementById('fishArenaLives'),level=document.getElementById('fishArenaLevel'),power=document.getElementById('fishArenaPower');
- const palettes=[['#ffb347','#f36b32'],['#56d6df','#177da8'],['#ff83bd','#b83b8a'],['#b8e66b','#559b3d'],['#b79bff','#6b54c8'],['#ffd96a','#d98b25']];
- const spawn=()=>{
-  const boss=fishArenaLevel>=3&&fishArenaLevel%3===0&&Math.random()>.94,big=boss||Math.random()>.84,fromLeft=Math.random()>.5,r=boss?52:big?37:18+Math.random()*17,dir=fromLeft?1:-1;
-  fishArenaTargets.push({x:fromLeft?-65:W+65,y:90+Math.random()*780,vx:dir*(boss?.82:big?1.05:1.5+Math.random()*1.65),r,colors:boss?['#d6a1ff','#713bd0']:palettes[Math.floor(Math.random()*palettes.length)],hp:boss?12:big?3:1,maxHp:boss?12:big?3:1,value:boss?500:big?100:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind:Math.floor(Math.random()*4),dir});
+ const score=document.getElementById('fishArenaScore'),lives=document.getElementById('fishArenaLives'),level=document.getElementById('fishArenaLevel'),power=document.getElementById('fishArenaPower'),coins=document.getElementById('fishArenaCoins'),wave=document.getElementById('fishArenaWave'),bossBar=document.getElementById('fishArenaBoss');
+ const over=document.getElementById('fishArenaGameOver'),finalScore=document.getElementById('fishArenaFinalScore'),restart=document.getElementById('fishArenaRestart');
+ const palettes=[['#ffb347','#f36b32'],['#56d6df','#177da8'],['#ff83bd','#b83b8a'],['#b8e66b','#559b3d'],['#b79bff','#6b54c8'],['#ffd96a','#d98b25'],['#ff8b65','#bd354c']];
+ const spawnOne=(boss=false)=>{
+  const fromLeft=Math.random()>.5,dir=fromLeft?1:-1,kind=boss?3:Math.floor(Math.random()*4),big=boss||Math.random()>.79;
+  const r=boss?61:big?36+Math.random()*8:19+Math.random()*16;
+  const colors=boss?['#d6a1ff','#713bd0']:palettes[Math.floor(Math.random()*palettes.length)];
+  fishArenaTargets.push({x:fromLeft?-r*2:W+r*2,y:105+Math.random()*(H-210),vx:dir*(boss?.72:big?1.05+fishArenaLevel*.035:1.5+Math.random()*1.65+fishArenaLevel*.055),vy:(Math.random()-.5)*.55,r,colors,hp:boss?20+fishArenaLevel*2:big?3:1,maxHp:boss?20+fishArenaLevel*2:big?3:1,value:boss?1200:big?100:10+Math.floor(Math.random()*35),boss,phase:Math.random()*6.28,kind,dir,amp:10+Math.random()*24,seed:Math.random()*8});
  };
- const drawFish=(f,ts)=>drawArcadeFish(ctx,f,ts);
- const drawCannon=(x,y,aim,side)=>drawArcadeCannon(ctx,x,y,aim.x,aim.y,performance.now());
- const draw=ts=>{
-  if(!fishArenaRunning)return;fishArenaFrame=requestAnimationFrame(draw);
-  if(fishArenaPaused){ctx.fillStyle='rgba(1,9,24,.72)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffe8a3';ctx.textAlign='center';ctx.font='bold 44px Georgia';ctx.fillText('GAME PAUSED',W/2,H/2);return;}
-  const dt=Math.min(2,(ts-fishArenaLast)/16.67||1);fishArenaLast=ts;fishArenaSpawn+=dt;
-  if(fishArenaSpawn>Math.max(15,33-fishArenaLevel*1.2)){spawn();if(Math.random()>.55)spawn();fishArenaSpawn=0;}
-  drawOceanArenaBackground(ctx,W,H,ts);
-  fishArenaTargets.forEach(f=>{f.x+=f.vx*dt;f.y+=Math.sin(ts*.0018+f.phase)*.45*dt;drawFish(f,ts);});
-  fishArenaTargets=fishArenaTargets.filter(f=>f.x>-100&&f.x<W+100&&f.hp>0);
-  fishArenaShots.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;ctx.save();ctx.shadowColor='#fff2a1';ctx.shadowBlur=15;ctx.strokeStyle='#fff3b0';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2);ctx.stroke();ctx.restore();for(const f of fishArenaTargets){if(!p.dead&&Math.hypot(f.x-p.x,f.y-p.y)<f.r+8){p.dead=true;f.hp--;fishArenaBursts.push({x:p.x,y:p.y,life:12,radius:9});if(f.hp<=0){fishArenaScore+=f.value;fishArenaCoins+=Math.max(1,Math.round(f.value/10));fishArenaBursts.push({x:f.x,y:f.y,life:35,radius:f.r*.65,text:'+'+f.value});}break;}}});
-  fishArenaShots=fishArenaShots.filter(p=>!p.dead&&p.life>0&&p.x>-30&&p.x<W+30&&p.y>-30&&p.y<H+30);
-  fishArenaBursts.forEach(b=>{b.life-=dt;drawArcadeBurst(ctx,b,ts);});fishArenaBursts=fishArenaBursts.filter(b=>b.life>0);
-  drawCannon(54,H/2,fishArenaAim,'left');drawCannon(W-54,H/2,fishArenaAim,'right');
-  ctx.strokeStyle='rgba(255,238,157,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(fishArenaAim.x,fishArenaAim.y,17,0,Math.PI*2);ctx.moveTo(fishArenaAim.x-25,fishArenaAim.y);ctx.lineTo(fishArenaAim.x+25,fishArenaAim.y);ctx.moveTo(fishArenaAim.x,fishArenaAim.y-25);ctx.lineTo(fishArenaAim.x,fishArenaAim.y+25);ctx.stroke();
-  if(score)score.textContent=fishArenaScore.toLocaleString();if(lives)lives.textContent='❤️'.repeat(fishArenaLives);if(level)level.textContent='Lv '+fishArenaLevel;if(fishArenaScore>=300*fishArenaLevel)fishArenaLevel++;
+ const spawnWave=()=>{
+  if(fishArenaLevel>=3&&fishArenaLevel%3===0&&bossSpawnedLevel!==fishArenaLevel){spawnOne(true);bossSpawnedLevel=fishArenaLevel;waveClock=0;return;}
+  const count=2+Math.min(3,Math.floor(fishArenaLevel/2));
+  const pattern=Math.floor(Math.random()*4);
+  for(let i=0;i<count;i++){
+   const fromLeft=pattern%2===0;
+   const dir=fromLeft?1:-1,kind=Math.floor(Math.random()*4),big=Math.random()>.82,r=big?39:20+Math.random()*13;
+   const colors=palettes[Math.floor(Math.random()*palettes.length)];
+   const y=pattern===2?180+i*135:110+Math.random()*(H-220);
+   fishArenaTargets.push({x:fromLeft?-r*2:W+r*2,y,vx:dir*(1.35+Math.random()*1.7+fishArenaLevel*.05),vy:(Math.random()-.5)*.5,r,colors,hp:big?3:1,maxHp:big?3:1,value:big?100:10+Math.floor(Math.random()*35),boss:false,phase:Math.random()*6.28,kind,dir,amp:12+Math.random()*25,seed:Math.random()*8});
+  }
+ };
+ const drawCannon=(x,y,aim)=>drawArcadeCannon(ctx,x,y,aim.x,aim.y,performance.now());
+ const updateHud=()=>{
+  if(score)score.textContent=fishArenaScore.toLocaleString('en-IN');
+  if(lives)lives.textContent='❤️'.repeat(Math.max(0,fishArenaLives))||'—';
+  if(level)level.textContent='LV '+fishArenaLevel;
+  if(power)power.textContent='Cannon ×'+fishArenaPower;
+  if(coins)coins.textContent=fishArenaCoins.toLocaleString('en-IN');
+  if(wave)wave.textContent='WAVE '+Math.max(1,Math.floor((fishArenaScore/350)+1));
+  const boss=fishArenaTargets.find(f=>f.boss);
+  if(bossBar){bossBar.hidden=!boss;if(boss){const pct=Math.max(0,boss.hp/boss.maxHp*100);bossBar.innerHTML='<span>👑 BOSS</span><i><b style="width:'+pct+'%"></b></i>';}}
+ };
+ const endGame=()=>{
+  if(gameOver)return;gameOver=true;fishArenaPaused=true;
+  if(over)over.hidden=false;if(finalScore)finalScore.textContent=fishArenaScore.toLocaleString('en-IN');
+  if(restart)restart.onclick=()=>{loadFishArena();};
  };
  const fire=(x,y)=>{
-  if(!fishArenaRunning||fishArenaPaused)return;fishArenaAim={x,y};
-  const sx=x<W/2?54:W-54,sy=H/2,dx=x-sx,dy=y-sy,len=Math.max(1,Math.hypot(dx,dy)),speed=12.5;
-  for(let k=0;k<fishArenaPower;k++)fishArenaShots.push({x:sx,y:sy,vx:dx/len*speed+(k-(fishArenaPower-1)/2)*.7,vy:dy/len*speed,life:100,dead:false});
+  if(!fishArenaRunning||fishArenaPaused||gameOver||fireCooldown>0)return;
+  fishArenaAim={x,y};fireCooldown=7;flash=7;playOceanSound('fire');
+  const sx=x<W/2?48:W-48,sy=H/2,dx=x-sx,dy=y-sy,len=Math.max(1,Math.hypot(dx,dy)),speed=15;
+  for(let k=0;k<fishArenaPower;k++)fishArenaShots.push({x:sx,y:sy,vx:dx/len*speed+(k-(fishArenaPower-1)/2)*.6,vy:dy/len*speed,life:100,dead:false});
  };
- const point=e=>{const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))};};
- canvas.onpointerdown=e=>{e.preventDefault();const p=point(e);fire(p.x,p.y);};
- canvas.onpointermove=e=>{if(e.buttons){const p=point(e);fishArenaAim=p;}};
- const pause=document.getElementById('fishArenaPause');if(pause)pause.onclick=()=>{fishArenaPaused=!fishArenaPaused;pause.textContent=fishArenaPaused?'▶ Resume':'Ⅱ Pause';};
- const upgrade=document.getElementById('fishArenaPowerBtn');if(upgrade)upgrade.onclick=()=>{fishArenaPower=fishArenaPower%3+1;if(power)power.textContent='Cannon ×'+fishArenaPower;};
+ const draw=ts=>{
+  if(!fishArenaRunning)return;fishArenaFrame=requestAnimationFrame(draw);
+  const dt=Math.min(2.4,(ts-fishArenaLast)/16.67||1);fishArenaLast=ts;
+  if(!fishArenaPaused){
+   fireCooldown=Math.max(0,fireCooldown-dt);flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);
+   waveClock+=dt;
+   const gap=Math.max(17,50-fishArenaLevel*1.4);
+   if(waveClock>gap){spawnWave();waveClock=0;}
+   // Move schools with independent wave motion
+   for(const f of fishArenaTargets){f.x+=f.vx*dt;f.y+=f.vy*dt+Math.sin(ts*.0018+f.phase)*.55*dt;if(f.y<f.r+18||f.y>H-f.r-18)f.vy*=-1;}
+   // Escape costs a heart; boss leaving also costs a heart
+   const escaped=fishArenaTargets.filter(f=>f.x<-f.r*2||f.x>W+f.r*2);
+   if(escaped.length){fishArenaLives=Math.max(0,fishArenaLives-escaped.length);fishArenaTargets=fishArenaTargets.filter(f=>!escaped.includes(f));shake=8;playOceanSound('hit');if(fishArenaLives<=0)endGame();}
+   // Bullets and collisions
+   for(const p of fishArenaShots){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.dead)continue;
+    for(const f of fishArenaTargets){if(Math.hypot(f.x-p.x,f.y-p.y)<f.r+8){p.dead=true;f.hp--;fishArenaBursts.push({x:p.x,y:p.y,life:13,maxLife:13,radius:9,spin:Math.random()});playOceanSound('hit');if(f.hp<=0){fishArenaScore+=f.value;fishArenaCoins+=Math.max(1,Math.round(f.value/10));fishArenaBursts.push({x:f.x,y:f.y,life:35,maxLife:35,radius:f.r*.7,text:'+'+f.value,spin:Math.random()});if(f.boss){fishArenaScore+=500;fishArenaCoins+=50;fishArenaBursts.push({x:f.x,y:f.y,life:50,maxLife:50,radius:f.r*1.2,text:'BOSS DOWN!',spin:0});}shake=5;}break;}}
+   }
+   fishArenaTargets=fishArenaTargets.filter(f=>f.hp>0&&f.x>-f.r*2&&f.x<W+f.r*2);
+   fishArenaShots=fishArenaShots.filter(p=>!p.dead&&p.life>0&&p.x>-35&&p.x<W+35&&p.y>-35&&p.y<H+35);
+   fishArenaBursts.forEach(b=>{b.life-=dt;drawArcadeBurst(ctx,b,ts);});fishArenaBursts=fishArenaBursts.filter(b=>b.life>0);
+   const nextLevel=1+Math.floor(fishArenaScore/350);if(nextLevel>fishArenaLevel){fishArenaLevel=nextLevel;fishArenaBursts.push({x:W/2,y:H*.35,life:65,maxLife:65,radius:24,text:'LEVEL '+fishArenaLevel,spin:0});}
+  }
+  ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  drawOceanArenaBackground(ctx,W,H,ts);
+  fishArenaTargets.forEach(f=>drawArcadeFish(ctx,f,ts));
+  fishArenaShots.forEach(p=>{ctx.save();ctx.shadowColor='#fff3a2';ctx.shadowBlur=18;ctx.strokeStyle='#fff7c2';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*2.3,p.y-p.vy*2.3);ctx.stroke();ctx.fillStyle='#ffb64d';ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fill();ctx.restore();});
+  fishArenaBursts.forEach(b=>drawArcadeBurst(ctx,b,ts));
+  drawCannon(48,H/2,fishArenaAim);drawCannon(W-48,H/2,fishArenaAim);
+  if(flash>0){ctx.strokeStyle='rgba(255,235,157,'+(flash/7)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(fishArenaAim.x,fishArenaAim.y,22+(7-flash)*3,0,Math.PI*2);ctx.stroke();}
+  ctx.restore();updateHud();
+  if(fishArenaPaused&&!gameOver){ctx.fillStyle='rgba(1,9,24,.76)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffe8a3';ctx.textAlign='center';ctx.font='bold 38px Georgia';ctx.fillText('GAME PAUSED',W/2,H/2);}
+ };
+ canvas.onpointerdown=e=>{e.preventDefault();const r=canvas.getBoundingClientRect();fire(Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H)));};
+ canvas.onpointermove=e=>{if(e.buttons){const r=canvas.getBoundingClientRect();fishArenaAim={x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))};}};
+ const pause=document.getElementById('fishArenaPause');if(pause)pause.onclick=()=>{if(gameOver)return;fishArenaPaused=!fishArenaPaused;pause.textContent=fishArenaPaused?'▶ Resume':'Ⅱ Pause';};
+ const upgrade=document.getElementById('fishArenaPowerBtn');if(upgrade)upgrade.onclick=()=>{fishArenaPower=fishArenaPower%3+1;updateHud();playOceanSound('fire');};
  const exit=document.getElementById('fishArenaExit');if(exit)exit.onclick=()=>{stopFishArena();render('game');};
- fishArenaFrame=requestAnimationFrame(draw);
+ if(restart)restart.onclick=()=>loadFishArena();
+ if(over)over.hidden=true;
+ updateHud();fishArenaFrame=requestAnimationFrame(draw);
 }
 
 /* Supabase authentication */
