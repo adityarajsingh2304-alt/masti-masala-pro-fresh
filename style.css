@@ -1982,3 +1982,15 @@ body.live-room-open .host-live-stage-full{display:flex;flex-direction:column;jus
  .fish-arena-hud{flex-wrap:nowrap;justify-content:space-between}
  .fish-arena-hud>span{font-size:9px}
 }
+
+/* Arcade temporarily unavailable: Coming Soon state */
+.arcade-coming-soon-page .arcade-centre-hero{position:relative;overflow:hidden}
+.arcade-coming-feature{display:flex;align-items:center;gap:16px;margin:16px 0;padding:20px;border:1px solid rgba(211,174,100,.42);border-radius:20px;background:linear-gradient(135deg,#102b4b,#151b38 70%,#2b1742);box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.arcade-coming-feature-art{display:grid;place-items:center;flex:0 0 88px;height:88px;border-radius:24px;background:radial-gradient(circle at 35% 25%,#437b9e,#182d55 70%);font-size:44px}
+.arcade-coming-feature small{color:#8bdcf3;font-size:9px;letter-spacing:1.5px;font-weight:800}
+.arcade-coming-feature h3{margin:5px 0;color:#fff0c2;font-size:17px}
+.arcade-coming-feature p{margin:0 0 10px;color:#b5c8d8;font-size:11px;line-height:1.5}
+.arcade-coming-feature strong{display:inline-block;padding:6px 11px;border:1px solid #d2ad69;border-radius:20px;color:#f6d48a;font-size:9px;letter-spacing:1.2px}
+.arcade-coming-soon-page .arcade-coming-grid>div{min-height:112px;justify-content:center;gap:7px}
+.arcade-coming-soon-page .arcade-coming-grid>div small{color:#eac77e;font-size:9px;font-weight:900;letter-spacing:.8px}
+.host-live-games-panel button:disabled{opacity:.65;cursor:not-allowed}
