@@ -65,15 +65,17 @@ jobs:
           from pathlib import Path
           index = Path('www/index.html')
           s = index.read_text()
-          marker = '<script src="app.js?v188"></script>'
-          if marker not in s:
+          import re
+          match = re.search(r'<script src="(?:\\./)?app\\.js\\?v[^"]+"></script>', s)
+          if not match:
               raise SystemExit('Could not find Android app script tag')
-          s = s.replace(marker, '<script src="./play-billing.bundle.js"></script>' + marker, 1)
+          if 'play-billing.bundle.js' not in s:
+              s = s[:match.start()] + '<script src="./play-billing.bundle.js"></script>' + s[match.start():]
           index.write_text(s)
           sw = Path('www/sw.js')
           cache = sw.read_text()
-          cache = cache.replace('masti-masala-shell-v190', 'masti-masala-shell-v191')
-          cache = cache.replace("'./app.js?v188'", "'./app.js?v188','./play-billing.bundle.js'")
+          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v192';", cache, count=1)
+          cache = re.sub(r"const SHELL=\\[(.*?)\\];", lambda m: "const SHELL=[" + m.group(1) + (", './play-billing.bundle.js'" if 'play-billing.bundle.js' not in m.group(1) else '') + "];", cache, count=1)
           sw.write_text(cache)
           PY
       - name: Generate Android project
