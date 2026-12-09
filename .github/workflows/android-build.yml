@@ -162,3 +162,5 @@ jobs:
             android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: warn
           retention-days: 14
+
+# Rebuild trigger after configuring the four upload-key signing secrets.
