@@ -1684,7 +1684,16 @@ async function loadGemPackages(){
    await recoverPendingGoogleGemPurchases(client);
    const products=await window.MastiPlayBilling.getProducts(packages.map(p=>p.id));
    const productMap=new Map(products.map(p=>[p.productIdentifier||p.identifier||p.id,p]));
-   const {data:wallet}=await client.from('gem_wallets').select('balance_gems').eq('user_id',user.id).maybeSingle();
+   const [{data:wallet},{data:history,error:historyError}]=await Promise.all([
+    client.from('gem_wallets').select('balance_gems').eq('user_id',user.id).maybeSingle(),
+    client.from('gem_payment_orders').select('id,amount_paise,gems,status,created_at,paid_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10)
+   ]);
+   const historyNode=document.getElementById('gemPaymentHistory');
+   if(historyNode){
+    if(historyError)historyNode.textContent='Payment history is temporarily unavailable.';
+    else if(!history?.length)historyNode.innerHTML='<p class="owner-muted">No payment transactions yet.</p>';
+    else{const labels={paid:'Successful',created:'Pending',failed:'Failed',refunded:'Refunded'};historyNode.innerHTML=history.map(row=>{const status=['paid','created','failed','refunded'].includes(row.status)?row.status:'pending';const date=row.created_at?new Date(row.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Date unavailable';return '<article class="gem-history-row"><div class="gem-history-main"><b>₹'+(Number(row.amount_paise||0)/100).toLocaleString('en-IN',{maximumFractionDigits:2})+'</b><small>'+Number(row.gems||0).toLocaleString('en-IN')+' Gems · '+date+'</small></div><span class="gem-history-status '+status+'">'+(labels[status]||'Pending')+'</span></article>';}).join('');}
+   }
    msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Secure Google Play checkout';
    list.innerHTML=packages.map(pack=>{
     const product=productMap.get(pack.id);
