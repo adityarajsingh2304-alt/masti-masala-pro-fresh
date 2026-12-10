@@ -1359,6 +1359,23 @@ function loadFishArena(){
  if(window.supabase&&cfg.url&&cfg.anonKey&&!cfg.url.includes('YOUR_')&&!cfg.anonKey.includes('YOUR_')){
    client=window.supabase.createClient(cfg.url,cfg.anonKey);window.mastiSupabase=client;client.auth.onAuthStateChange(()=>{setTimeout(()=>{if(current==='me')refreshProfileCard();},0);});
  }
+ function getAdultEligibility(user){
+   const dob=String(user?.user_metadata?.dob||'');
+   if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(dob))return {ok:false,reason:'Your account does not have a verified date of birth. Please contact support for an age-eligibility review.'};
+   const parsed=new Date(dob+'T00:00:00');
+   if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==dob)return {ok:false,reason:'Your account has an invalid date of birth. Please contact support.'};
+   const now=new Date(),cutoff=new Date(now.getFullYear()-18,now.getMonth(),now.getDate());
+   if(parsed>cutoff)return {ok:false,reason:'Masti Masala Pro is only available to adults aged 18 and over.'};
+   if(parsed>now)return {ok:false,reason:'Date of birth cannot be in the future.'};
+   return {ok:true};
+ }
+ async function requireAdultSession(user){
+   const eligibility=getAdultEligibility(user);
+   if(eligibility.ok)return true;
+   try{await client.auth.signOut();}catch(e){console.warn('Could not clear ineligible session',e);}
+   showAuthGate(true);message.textContent=eligibility.reason;
+   return false;
+ }
  function setMode(next){
    mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox){roleBox.hidden=mode!=='signup';const dobField=document.getElementById('signupDob'),genderField=document.getElementById('signupGender');if(dobField){dobField.required=mode==='signup';dobField.disabled=mode!=='signup';const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-18);dobField.max=cutoff.toISOString().slice(0,10);}if(genderField){genderField.required=mode==='signup';genderField.disabled=mode!=='signup';}}
    submit.textContent=mode==='login'?'Log In':'Create Account';
@@ -1390,12 +1407,12 @@ function loadFishArena(){
  async function checkSession(){
    if(!client){showAuthGate(true);message.textContent='Backend setup is pending. Add your Supabase project URL and anon key to enable accounts.';return;}
    if(mode==='recovery'||new URLSearchParams(window.location.search).get('password-recovery')==='1'){showAuthGate(true);return;}
-   try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){showAuthGate(false);const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else showAuthGate(true);}
+   try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){if(!await requireAdultSession(data.session.user))return;showAuthGate(false);const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else showAuthGate(true);}
    catch(e){showAuthGate(true);message.textContent=e.message||'Unable to check your session.';}
  }
  form.addEventListener('submit',async e=>{
    e.preventDefault();if(!client){message.textContent='Supabase is not configured yet. The app owner must add the project URL and anon key.';return;}
-   const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const dob=document.getElementById('signupDob')?.value||'';if(mode==='signup'&&!dob){message.textContent='Please select your date of birth.';return;}if(mode==='signup'&&new Date(dob+'T00:00:00')>new Date()){message.textContent='Date of birth cannot be in the future.';return;}if(mode==='signup'){const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-18);cutoff.setHours(0,0,0,0);if(new Date(dob+'T00:00:00')>cutoff){message.textContent='Masti Masala Pro is only for adults aged 18 and over.';return;}}if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
+   const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const dob=document.getElementById('signupDob')?.value||'';if(mode==='signup'&&!dob){message.textContent='Please select your date of birth.';return;}if(mode==='signup'){const eligibility=getAdultEligibility({user_metadata:{dob}});if(!eligibility.ok){message.textContent=eligibility.reason;return;}}if(mode==='signup'&&!document.getElementById('signupAdultTerms')?.checked){message.textContent='Please confirm that you are 18 or older and accept the Terms and Community Guidelines.';return;}if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
    submit.disabled=true;message.textContent=mode==='login'?'Signing in…':mode==='recovery'?'Updating password…':'Creating your account…';
    try{
      if(mode==='recovery'){
@@ -1409,13 +1426,14 @@ function loadFishArena(){
        const {data,error}=await client.auth.signUp({email,password,options:{data:{account_type:'user',dob:document.getElementById('signupDob')?.value||'',gender:document.getElementById('signupGender')?.value||''}}});if(error)throw error;
        if(data.session){showAuthGate(false);message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
      }else{
-       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;showAuthGate(false);const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
+       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!await requireAdultSession(data.user))return;showAuthGate(false);const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
      }
    }catch(err){message.textContent=err.message||'Authentication failed. Please try again.';}
    finally{submit.disabled=false;}
  });
  if(client){client.auth.onAuthStateChange((event,session)=>{
    if(event==='SIGNED_OUT')showAuthGate(true);
+   if(event==='SIGNED_IN'&&session){requireAdultSession(session.user);}
    if(event==='PASSWORD_RECOVERY'){showAuthGate(true);setMode('recovery');message.textContent='Choose a new password for your account.';}
  });}
  if(new URLSearchParams(window.location.search).get('password-recovery')==='1'){
