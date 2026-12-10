@@ -6,6 +6,8 @@ on:
     paths:
       - 'index.html'
       - 'app.js'
+      - 'push-notifications.js'
+      - 'google-services.json'
       - 'play-billing.js'
       - 'sw.js'
       - 'style.css'
@@ -60,6 +62,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html www/
+          npx esbuild push-notifications.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/push-notifications.bundle.js
           npx esbuild play-billing.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/play-billing.bundle.js
           python3 - <<'PY'
           from pathlib import Path
@@ -71,17 +74,31 @@ jobs:
               raise SystemExit('Could not find Android app script tag')
           if 'play-billing.bundle.js' not in s:
               s = s[:match.start()] + '<script src="./play-billing.bundle.js"></script>' + s[match.start():]
+          if 'push-notifications.bundle.js' not in s:
+              s = s[:match.start()] + '<script src="./push-notifications.bundle.js"></script>' + s[match.start():]
           index.write_text(s)
           sw = Path('www/sw.js')
           cache = sw.read_text()
-          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v192';", cache, count=1)
-          cache = re.sub(r"const SHELL=[[]([\\s\\S]*?)[]];", lambda m: "const SHELL=[" + m.group(1) + (", './play-billing.bundle.js'" if 'play-billing.bundle.js' not in m.group(1) else '') + "];", cache, count=1)
+          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v193';", cache, count=1)
+          cache = re.sub(r"const SHELL=[[]([\\s\\S]*?)[]];", lambda m: "const SHELL=[" + m.group(1) + (", './play-billing.bundle.js'" if 'play-billing.bundle.js' not in m.group(1) else '') + (", './push-notifications.bundle.js'" if 'push-notifications.bundle.js' not in m.group(1) else '') + "];", cache, count=1)
           sw.write_text(cache)
           PY
       - name: Generate Android project
         run: npx cap add android
       - name: Sync web app
         run: npx cap sync android
+      - name: Add Firebase Android configuration
+        run: |
+          test -s google-services.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          cfg = json.loads(Path('google-services.json').read_text())
+          package = cfg['client'][0]['client_info']['android_client_info']['package_name']
+          if package != 'com.mastimasala.pro':
+              raise SystemExit(f'Firebase package mismatch: {package}')
+          Path('android/app/google-services.json').write_text(json.dumps(cfg))
+          PY
       - name: Set Android 16 target SDK and required permissions
         run: |
           python3 - <<'PY'
@@ -101,6 +118,7 @@ jobs:
               'android.permission.CAMERA',
               'android.permission.RECORD_AUDIO',
               'android.permission.MODIFY_AUDIO_SETTINGS',
+              'android.permission.POST_NOTIFICATIONS',
               'com.android.vending.BILLING',
           ]
           additions = ''.join(f'    <uses-permission android:name="{x}" />\n' for x in permissions if f'android:name="{x}"' not in m)
