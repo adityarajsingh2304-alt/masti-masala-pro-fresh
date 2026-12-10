@@ -1617,7 +1617,7 @@ async function updateAdminFeedback(id,status){try{const {data,error}=await windo
 async function updateHostApplication(id,applicationStatus,verificationStatus){const msg=document.getElementById('adminPanelMessage');const client=window.mastiSupabase;if(!client||!msg)return;const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user||user.id!=='0b239fc0-931b-4fb1-98a9-0b88e4ec8eed'||String(user.email||'').toLowerCase()!=='adityarajsingh2304@gmail.com'){msg.textContent='Access denied.';return;}const deviceId=localStorage.getItem('masti_owner_admin_device_id');const {data:deviceLock,error:deviceError}=await client.rpc('claim_owner_admin_device',{p_device_id:deviceId,p_device_label:'Masti Masala Pro Android'});if(deviceError||!deviceLock?.allowed){msg.textContent='Trusted owner device required.';return;}if(applicationStatus==='approved'&&verificationStatus==='verified'&&!document.querySelector('[data-id-check="'+id+'"]')?.checked){msg.textContent='Confirm that you personally checked the original age and identity documents first.';return;}const note=document.querySelector('[data-admin-note="'+id+'"]')?.value.trim()||null;msg.textContent='Saving review…';const {data,error}=await client.from('host_applications').update({application_status:applicationStatus,verification_status:verificationStatus,admin_note:note,reviewed_at:new Date().toISOString(),reviewed_by:user.id}).eq('id',id).select('id');if(error){msg.textContent='Update failed: '+error.message;return;}if(!data?.length){msg.textContent='No row updated. Check admin role and database policy.';return;}msg.textContent='Host status updated.';loadAdminPanel();}
 screen.addEventListener('click',e=>{const b=e.target.closest('[data-admin-review]');if(b){updateHostApplication(b.dataset.adminReview,b.dataset.app,b.dataset.ver);}});
 screen.addEventListener('click',async e=>{const b=e.target.closest('[data-host-contact-save]');if(!b)return;const client=window.mastiSupabase;if(!client)return;const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user){say('Please log in again.');return;}const email=document.getElementById('hostUpdateEmail'),phone=document.getElementById('hostUpdatePhone');if(!email?.checkValidity()||!phone?.checkValidity()){say('Enter a valid email and phone number.');return;}b.disabled=true;b.textContent='Saving…';const {error}=await client.from('host_applications').update({contact_email:email.value.trim().toLowerCase(),contact_phone:phone.value.trim()}).eq('user_id',user.id);if(error){say('Could not save: '+error.message);b.disabled=false;b.textContent='Save Contact Details';return;}say('Contact details saved.');loadHostApplication();});
-screen.addEventListener('click',async e=>{const mc=e.target.closest('[data-check-membership-order]');if(mc){const client=window.mastiSupabase,id=mc.dataset.checkMembershipOrder;mc.disabled=true;const {data:row,error}=await client.from('membership_orders').select('status,bonus_gems').eq('id',id).maybeSingle();mc.disabled=false;if(error){say('Could not check membership status.');return;}if(row?.status==='paid'){say('Membership verified! '+Number(row.bonus_gems||0).toLocaleString('en-IN')+' bonus Gems credited.');await refreshProfileCard();await loadMembershipPage();}else say('Still awaiting secure webhook confirmation. Do not pay again.');return;}const mb=e.target.closest('[data-buy-membership]');if(mb){await buyMembership(mb.dataset.buyMembership,mb);return;}const check=e.target.closest('[data-check-order]');if(check){const client=window.mastiSupabase,id=check.dataset.checkOrder;check.disabled=true;const {data:row,error}=await client.from('gem_payment_orders').select('status').eq('id',id).maybeSingle();check.disabled=false;if(error){say('Could not check payment status.');return;}if(row?.status==='paid'){say('Payment verified. Gems credited.');await refreshProfileCard();loadGemPackages();}else say('Still awaiting secure Razorpay webhook confirmation. Do not pay again yet.');return;}const b=e.target.closest('[data-buy-gem]');if(b){await buyGemPackage(b.dataset.buyGem,b);return;}});
+screen.addEventListener('click',async e=>{const mc=e.target.closest('[data-check-membership-order]');if(mc){const client=window.mastiSupabase,id=mc.dataset.checkMembershipOrder;mc.disabled=true;const {data:row,error}=await client.from('membership_orders').select('status,bonus_gems').eq('id',id).maybeSingle();mc.disabled=false;if(error){say('Could not check membership status.');return;}if(row?.status==='paid'){say('Membership verified! '+Number(row.bonus_gems||0).toLocaleString('en-IN')+' bonus Gems credited.');await refreshProfileCard();await loadMembershipPage();}else say('Still awaiting secure webhook confirmation. Do not pay again.');return;}const mb=e.target.closest('[data-buy-membership]');if(mb){await buyMembership(mb.dataset.buyMembership,mb);return;}const check=e.target.closest('[data-check-order]');if(check){const client=window.mastiSupabase,id=check.dataset.checkOrder;check.disabled=true;const {data:row,error}=await client.from('gem_payment_orders').select('status').eq('id',id).maybeSingle();check.disabled=false;if(error){say('Could not check payment status.');return;}if(row?.status==='paid'){say('Payment verified. Gems credited.');await refreshProfileCard();loadGemPackages();}else say('Payment confirmation is pending. Do not retry until your purchase status is checked.');return;}const b=e.target.closest('[data-buy-gem]');if(b){await buyGemPackage(b.dataset.buyGem,b);return;}});
 screen.addEventListener('click',async e=>{const b=e.target.closest('[data-save-host-rate]');if(!b)return;const client=window.mastiSupabase;const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user||user.app_metadata?.role!=='admin'){say('Admin access required.');return;}const hostId=b.dataset.saveHostRate;const input=document.querySelector('[data-host-rate="'+hostId+'"]');const rate=Number(input?.value);if(!Number.isInteger(rate)||rate<1800||rate>30000){say('Enter a rate from 1,800 to 30,000 Gems/min.');return;}b.disabled=true;b.textContent='Saving…';const {error}=await client.from('host_rate_settings').upsert({host_user_id:hostId,rate_gems_per_minute:rate,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:'host_user_id'});if(error){say('Rate save failed: '+error.message);b.disabled=false;b.textContent='Save host rate';return;}say('Host rate saved.');loadAdminPanel();});
 
 async function loadLevelProgress(){
@@ -1646,7 +1646,7 @@ async function loadLevelProgress(){
 }
 
 async function loadMembershipPage(){const client=window.mastiSupabase,status=document.getElementById('membershipCurrentStatus');if(!client||!status)return;const {data:{user}}=await client.auth.getUser();if(!user){status.textContent='Please sign in to view membership.';return;}const {data,error}=await client.rpc('get_my_membership');if(error){status.textContent='Membership status unavailable.';return;}const tier=Number(data?.tier||0);status.innerHTML=tier?'<b class="'+(tier===2?'svip':'vip')+'">'+(tier===2?'♛ SVIP ACTIVE':'👑 VIP ACTIVE')+'</b><span>Valid until '+new Date(data.expires_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'</span><small>'+((data.benefits||[]).map(escapeHostText).join(' · '))+'</small>':'<b>No active membership</b><span>Choose VIP or SVIP below.</span>';}
-async function buyMembership(planId,button){if(isNativeAndroidAppForBillingGuard()){say('Google Play Billing setup is not complete yet. Membership purchases are temporarily unavailable in this Android build.');return;}const client=window.mastiSupabase,original=button.textContent;if(!client){say('Please log in first.');return;}const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user){say('Please log in again.');return;}if(!await ensureRazorpayCheckout()){say('Razorpay Checkout could not load.');return;}button.disabled=true;button.textContent='Creating secure order…';try{const {data:order,error}=await client.functions.invoke('razorpay-create-order',{body:{type:'membership',plan_id:planId}});if(error){let detail=error.message||'Could not create order.';try{const payload=await error.context?.json();if(payload?.error)detail=payload.error;}catch{}throw new Error(detail);}if(!order?.order_id||!order?.key_id||!order?.internal_order_id||order.currency!=='INR')throw new Error(order?.error||'Incomplete payment order.');const tier=planId==='svip_30d'?'SVIP':'VIP';const checkout=new window.Razorpay({key:order.key_id,amount:Number(order.amount),currency:'INR',name:'Masti Masala Pro',description:tier+' Membership · 30 days',order_id:order.order_id,prefill:{email:user.email||''},method:{upi:true,card:true,netbanking:true,wallet:true},theme:{color:'#d5a63b'},modal:{ondismiss:()=>{button.disabled=false;button.textContent=original;}},handler:async response=>{if(response.razorpay_order_id!==order.order_id){say('Payment order mismatch. Contact support; do not pay again.');return;}button.textContent='Verifying membership…';say('Payment received. Waiting for server verification…');for(let i=0;i<30;i++){const {data:row,error:statusError}=await client.from('membership_orders').select('status,bonus_gems').eq('id',order.internal_order_id).maybeSingle();if(!statusError&&row?.status==='paid'){say(tier+' activated! '+Number(row.bonus_gems||0).toLocaleString('en-IN')+' bonus Gems credited.');await refreshProfileCard();await loadMembershipPage();button.disabled=false;button.textContent=original;return;}await new Promise(resolve=>setTimeout(resolve,2000));}button.disabled=false;button.textContent='Check membership status';button.dataset.checkMembershipOrder=order.internal_order_id;say('Payment confirmation is pending. Do not pay again; check status shortly.');}});checkout.on('payment.failed',response=>{button.disabled=false;button.textContent=original;say(response?.error?.description||'Payment was not completed.');});checkout.open();}catch(err){say(err.message||'Could not start membership payment.');button.disabled=false;button.textContent=original;}}
+async function buyMembership(planId,button){say('VIP and SVIP purchases will be enabled after their Google Play Billing products and server verification are configured.');}
 async function verifyAndConsumeGoogleGemPurchase(client, transaction){
  const productId=transaction?.productIdentifier;
  const purchaseToken=transaction?.purchaseToken;
@@ -1727,62 +1727,28 @@ async function loadGemPackages(){
  }
 }
 function isNativeAndroidAppForBillingGuard(){try{return window.MastiPlayBilling?.isNativeAndroid?.()||!!(window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.getPlatform?.()==='android');}catch{return false;}}
-async function ensureRazorpayCheckout(){if(window.Razorpay)return true;if(window.__razorpayLoading)return window.__razorpayLoading;window.__razorpayLoading=new Promise((resolve)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=()=>resolve(true);s.onerror=()=>resolve(false);document.head.appendChild(s);});return window.__razorpayLoading;}
 async function buyGemPackage(packageId,button){
- if(isNativeAndroidAppForBillingGuard()){
-  const client=window.mastiSupabase;
-  if(!client){say('Please log in first.');return;}
-  button.disabled=true;button.textContent='Opening Google Play…';
-  try{
-   if(!window.MastiPlayBilling)throw new Error('Google Play Billing module is missing from this build.');
-   const transaction=await window.MastiPlayBilling.purchase(packageId);
-   button.textContent='Verifying purchase…';
-   await verifyAndConsumeGoogleGemPurchase(client,transaction);
-   say('Google Play payment verified. Gems credited to your wallet.');
-   await refreshProfileCard();
-   await loadGemPackages();
-  }catch(error){say(error.message||'Google Play purchase could not be completed. Do not purchase again if payment was taken.');button.disabled=false;button.textContent='Buy with Google Play';}
+ if(!isNativeAndroidAppForBillingGuard()){
+  say('Gem purchases are available only in the Android app through Google Play Billing.');
   return;
  }
- const client=window.mastiSupabase,originalText='Continue to secure payment';
+ const client=window.mastiSupabase;
  if(!client){say('Please log in first.');return;}
- const {data:{user},error:userError}=await client.auth.getUser();
- if(userError||!user){say('Your session expired. Please log in again.');return;}
- if(!await ensureRazorpayCheckout()){say('Razorpay Checkout could not load. Check your internet and retry.');return;}
- button.disabled=true;button.textContent='Creating secure order…';
+ const original=button.textContent;
+ button.disabled=true;button.textContent='Opening Google Play…';
  try{
-  const {data:order,error}=await client.functions.invoke('razorpay-create-order',{body:{package_id:packageId}});
-  if(error){
-   let detail=error.message||'Could not create order.';
-   try{const payload=await error.context?.json();if(payload?.error)detail=payload.error;}catch{}
-   throw new Error(detail);
-  }
-  if(!order?.order_id||!order?.key_id||!order?.internal_order_id||!Number.isInteger(Number(order.amount))||order.currency!=='INR')throw new Error(order?.error||'Payment service returned an incomplete order. Please contact support before retrying.');
-  const options={
-   key:order.key_id,amount:Number(order.amount),currency:'INR',name:'Masti Masala Pro',
-   description:Number(order.gems).toLocaleString('en-IN')+' Gems',order_id:order.order_id,
-   prefill:{email:user.email||''},method:{upi:true,card:true,netbanking:true,wallet:true},
-   config:{display:{blocks:{upi:{name:'Pay using UPI',instruments:[{method:'upi'}]},cards:{name:'Cards',instruments:[{method:'card'}]},others:{name:'Other payment methods',instruments:[{method:'netbanking'},{method:'wallet'}]}},sequence:['block.upi','block.cards','block.others'],preferences:{show_default_blocks:true}}},
-   theme:{color:'#d5a63b'},
-   modal:{ondismiss:()=>{button.disabled=false;button.textContent=originalText;say('Checkout closed. If you paid, check your Gems balance before trying again.');}},
-   handler:async function(response){
-    if(response.razorpay_order_id!==order.order_id){say('Payment order mismatch. Contact support; do not pay again.');return;}
-    button.disabled=true;button.textContent='Verifying payment…';say('Payment received. Waiting for secure server confirmation…');
-    for(let i=0;i<30;i++){
-     const {data:row,error:statusError}=await client.from('gem_payment_orders').select('status').eq('id',order.internal_order_id).maybeSingle();
-     if(!statusError&&row?.status==='paid'){say('Payment verified. Gems credited successfully.');await refreshProfileCard();await loadGemPackages();return;}
-     await new Promise(resolve=>setTimeout(resolve,2000));
-    }
-    button.disabled=false;button.textContent='Check payment status';button.removeAttribute('data-buy-gem');button.dataset.checkOrder=order.internal_order_id;
-    say('Payment is awaiting webhook confirmation. Check status; do not pay again.');
-   }
-  };
-  const checkout=new window.Razorpay(options);
-  checkout.on('payment.failed',function(response){button.disabled=false;button.textContent=originalText;say(response?.error?.description||'Payment was not completed.');});
-  checkout.open();
- }catch(err){say(err.message||'Could not start payment.');button.disabled=false;button.textContent=originalText;}
+  if(!window.MastiPlayBilling)throw new Error('Google Play Billing module is missing from this Android build.');
+  const transaction=await window.MastiPlayBilling.purchase(packageId);
+  button.textContent='Verifying purchase…';
+  await verifyAndConsumeGoogleGemPurchase(client,transaction);
+  say('Google Play payment verified. Gems credited to your wallet.');
+  await refreshProfileCard();
+  await loadGemPackages();
+ }catch(error){
+  say(error.message||'Google Play purchase could not be completed. If you were charged, do not purchase again until the status is checked.');
+  button.disabled=false;button.textContent=original;
+ }
 }
-
 let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=false;});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;const btn=document.getElementById('installAppBtn');if(btn)btn.hidden=true;say('Masti Masala Pro installed successfully.');});
