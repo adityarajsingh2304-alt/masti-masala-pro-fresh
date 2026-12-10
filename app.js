@@ -1455,6 +1455,7 @@ function loadFishArena(){
  if(new URLSearchParams(window.location.search).get('password-recovery')==='1'){
    showAuthGate(true);setMode('recovery');message.textContent='Open the password reset link from your email to continue.';
  }
+ setMode(mode);
  checkSession();
  window.mastiSignOut=async()=>{if(client){const {error}=await client.auth.signOut();if(error)say(error.message);else say('You have signed out.');}};
 })();
