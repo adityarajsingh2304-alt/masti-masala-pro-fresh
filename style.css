@@ -2913,3 +2913,18 @@ label{color:#e9d8b5}
 .creator-idol-name{flex:1;min-width:0;color:#f5e7ca;font-size:12px;font-weight:800}
 .creator-idol-name small{display:block;margin-top:3px;color:#b5a486;font-size:10px;font-weight:500}
 .creator-top-idol>strong{color:#f3d38c;font-size:11px;white-space:nowrap}
+
+/* Close Friends relationship slots */
+.creator-friend-slots{display:grid;gap:10px;margin:14px 0;padding:14px;border:1px solid rgba(211,169,83,.25);border-radius:16px;background:linear-gradient(135deg,rgba(31,24,43,.96),rgba(17,18,31,.96))}
+.creator-friend-slots> b{font-size:14px;color:#f0d28c}
+.close-friend-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.close-friend-row>div{display:grid;gap:4px;min-width:0}
+.close-friend-row b{font-size:13px;color:#fff}
+.close-friend-row small,.close-friend-note{font-size:11px;color:#b9b5c4;line-height:1.4}
+.close-friend-row button{border:0;border-radius:18px;padding:8px 13px;background:linear-gradient(120deg,#e9c36f,#bd8b35);color:#241a0b;font-weight:800;font-size:12px}
+.close-friend-row button:disabled{opacity:.55}
+.close-friend-row>span{display:flex;gap:6px;align-items:center;color:#e9c36f;font-size:12px}
+.close-friend-row.occupied>span{color:#7ce0ae}
+.close-friend-row.pending>span{color:#f2c76d}
+.close-friend-row.incoming{align-items:flex-start}
+.close-friend-note{display:block;margin-top:2px}
