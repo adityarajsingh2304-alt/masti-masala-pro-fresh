@@ -2,7 +2,7 @@ name: Build Masti Masala Pro Android
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, icon-update-dec10]
     paths:
       - 'index.html'
       - 'app.js'
