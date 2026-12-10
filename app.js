@@ -562,7 +562,7 @@ async function loadHomeFeed(filter='popular'){
  const node=document.getElementById('homeLiveList'),count=document.getElementById('homeLiveCount');if(!node)return;
  node.innerHTML='<span class="home-empty">Looking for live rooms…</span>';
  try{
-  const data=await callLiveApi({action:'list_live'});let rooms=data.rooms||[];
+  const data=await callLiveApi({action:'list_live'});let rooms=Array.isArray(data&&data.rooms)?data.rooms:[];
   if(filter==='follow'){const c=window.mastiSupabase,u=await getCurrentUser();const {data:rels,error}=await c.from('user_follows').select('following_id').eq('follower_id',u.id);if(error)throw error;const ids=new Set((rels||[]).map(x=>x.following_id));rooms=rooms.filter(r=>ids.has(r.host_user_id));}
   if(count)count.textContent=rooms.length?rooms.length+' creators live':'No creators live right now';
   node.innerHTML=rooms.length?rooms.slice(0,10).map(r=>'<button class="home-live-card" type="button" data-watch-live="'+r.id+'" data-host-id="'+r.host_user_id+'" data-host-name="'+escapeLiveText(r.host?.display_name||'Live Host')+'"><span class="home-live-thumb">'+(r.host?.avatar_url?'<img src="'+escapeLiveText(window.mastiSupabase.storage.from("avatars").getPublicUrl(r.host.avatar_url).data.publicUrl)+'" alt="">':'<span class="home-live-avatar">LIVE</span>')+'</span><b>'+escapeLiveText(r.host?.display_name||'Live Host')+'</b><small>● LIVE NOW</small></button>').join(''):'<span class="home-empty">No live rooms right now</span>';
@@ -603,7 +603,7 @@ async function loadHomeCreators(){
 }
 async function loadHomePartyRooms(){
  const node=document.getElementById('homePartyRooms');if(!node)return;
- try{const data=await callLiveApi({action:'list_party_rooms'});const rooms=data.rooms||[];node.innerHTML=rooms.length?rooms.slice(0,3).map(r=>'<article class="list-row"><div class="list-avatar">🎙️</div><div class="list-main"><b>'+escapeLiveText(r.title)+'</b><small>'+escapeLiveText(r.creator_name||'Member')+' · Group voice room</small></div><button class="pill-btn" data-join-party="'+r.id+'">Join</button></article>').join(''):'<p class="owner-muted">No party rooms open. Create the first one!</p>';}catch(e){node.textContent=e.message;}
+ try{const data=await callLiveApi({action:'list_party_rooms'});const rooms=Array.isArray(data&&data.rooms)?data.rooms:[];node.innerHTML=rooms.length?rooms.slice(0,3).map(r=>'<article class="list-row"><div class="list-avatar">🎙️</div><div class="list-main"><b>'+escapeLiveText(r.title)+'</b><small>'+escapeLiveText(r.creator_name||'Member')+' · Group voice room</small></div><button class="pill-btn" data-join-party="'+r.id+'">Join</button></article>').join(''):'<p class="owner-muted">No party rooms open. Create the first one!</p>';}catch(e){node.textContent=e.message;}
 }
 async function loadPartyRooms(){
  const node=document.getElementById('partyRoomsList');if(!node)return;
@@ -1688,8 +1688,8 @@ async function loadGemPackages(){
    msg.textContent='Your balance: '+Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems · Secure Google Play checkout';
    list.innerHTML=packages.map(pack=>{
     const product=productMap.get(pack.id);
-    const price=product?.priceString||product?.localizedPrice||product?.displayPrice||'Not available in Play Console';
-    return '<article class="gem-package-card"><strong>'+Number(pack.gems).toLocaleString('en-IN')+' Gems</strong><b>'+escapeHostText(price)+'</b><button type="button" data-buy-gem="'+escapeHostText(pack.id)+'" '+(product?'':'disabled')+'>'+(product?'Buy with Google Play':'Product not configured')+'</button></article>';
+    const price=product?.priceString||product?.localizedPrice||product?.displayPrice||('₹'+Number(pack.price_inr||0).toLocaleString('en-IN'));
+    return '<article class="gem-package-card"><strong>'+Number(pack.gems).toLocaleString('en-IN')+' Gems</strong><b>'+escapeHostText(price)+'</b><button type="button" data-buy-gem="'+escapeHostText(pack.id)+'" '+(product?'':'disabled')+'>'+(product?'Buy with Google Play':'Unavailable in Play Console')+'</button></article>';
    }).join('');
   }catch(error){
    msg.textContent=error.message||'Google Play Billing could not be initialized.';
