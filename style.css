@@ -2878,3 +2878,17 @@ label{color:#e9d8b5}
 
 /* Visible safety reporting action in public live viewer controls */
 .video-live-side-actions .video-live-report-button{color:#ffb7b7;border:1px solid rgba(255,120,120,.38);background:rgba(75,18,24,.72);border-radius:14px}.video-live-side-actions .video-live-report-button small{color:#ffd0d0}
+
+/* Party room mic and shared music controls */
+.party-room-controls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:12px 4px calc(16px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:8;background:linear-gradient(180deg,transparent,#09070b 24%)}
+.party-room-controls button{min-width:0;min-height:58px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #75572b!important;border-radius:14px!important;background:linear-gradient(145deg,#211a13,#100d12)!important;color:#f5d895!important;font-weight:800;touch-action:manipulation}
+.party-room-controls button[aria-pressed="true"]{background:linear-gradient(135deg,#f4d58f,#b98335)!important;color:#24180b!important}
+.party-room-controls button small{font-size:10px;color:inherit}
+.party-music-panel{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;margin:12px 0;padding:13px;border:1px solid #70532b;border-radius:15px;background:linear-gradient(145deg,#21190f,#100d12);color:#f4d895}
+.party-music-panel>b,.party-music-panel>p,.party-music-panel>small{grid-column:1/-1}
+.party-music-panel>b{font-size:13px}
+.party-music-panel>p,.party-music-panel>small{margin:0;color:#c6b89f;font-size:11px;line-height:1.45}
+.party-music-panel button{min-height:40px;padding:8px 12px;border:1px solid #98743a;border-radius:11px;background:#342615;color:#f8dfa4;font-size:11px;font-weight:800}
+.party-music-panel button[hidden]{display:none!important}
+.party-room-controls button:disabled,.party-music-panel button:disabled{opacity:.55}
+@media(max-width:360px){.party-room-controls{gap:5px}.party-room-controls button{min-height:54px!important}.party-music-panel{grid-template-columns:1fr 1fr}}
