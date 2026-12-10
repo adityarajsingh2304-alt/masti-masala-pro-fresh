@@ -139,6 +139,7 @@ jobs:
           convert -background '#09050f' brand-logo.svg -resize 96x96^ -gravity center -extent 96x96 android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           convert -background '#09050f' brand-logo.svg -resize 144x144^ -gravity center -extent 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
           convert -background '#09050f' brand-logo.svg -resize 192x192^ -gravity center -extent 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          convert -background '#09050f' brand-logo.svg -resize 512x512! -alpha remove -alpha off play-store-icon-512.png
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp android/app/src/main/res/mipmap-$density/ic_launcher.png android/app/src/main/res/mipmap-$density/ic_launcher_round.png; done
       - name: Build debug APK for device testing
         working-directory: android
@@ -183,6 +184,7 @@ jobs:
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/bundle/release/app-release.aab
+            play-store-icon-512.png
           if-no-files-found: warn
           retention-days: 14
 
