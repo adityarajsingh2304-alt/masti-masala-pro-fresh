@@ -1356,7 +1356,7 @@ function loadFishArena(){
    client=window.supabase.createClient(cfg.url,cfg.anonKey);window.mastiSupabase=client;client.auth.onAuthStateChange(()=>{setTimeout(()=>{if(current==='me')refreshProfileCard();},0);});
  }
  function setMode(next){
-   mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox){roleBox.hidden=mode!=='signup';const dobField=document.getElementById('signupDob'),genderField=document.getElementById('signupGender');if(dobField){dobField.required=mode==='signup';dobField.disabled=mode!=='signup';}if(genderField){genderField.required=mode==='signup';genderField.disabled=mode!=='signup';}}
+   mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox){roleBox.hidden=mode!=='signup';const dobField=document.getElementById('signupDob'),genderField=document.getElementById('signupGender');if(dobField){dobField.required=mode==='signup';dobField.disabled=mode!=='signup';const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-18);dobField.max=cutoff.toISOString().slice(0,10);}if(genderField){genderField.required=mode==='signup';genderField.disabled=mode!=='signup';}}
    submit.textContent=mode==='login'?'Log In':'Create Account';
    document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
    document.getElementById('authPassword').placeholder=mode==='recovery'?'Enter your new password':'At least 6 characters';
@@ -1391,7 +1391,7 @@ function loadFishArena(){
  }
  form.addEventListener('submit',async e=>{
    e.preventDefault();if(!client){message.textContent='Supabase is not configured yet. The app owner must add the project URL and anon key.';return;}
-   const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const dob=document.getElementById('signupDob')?.value||'';if(mode==='signup'&&!dob){message.textContent='Please select your date of birth.';return;}if(mode==='signup'&&new Date(dob+'T00:00:00')>new Date()){message.textContent='Date of birth cannot be in the future.';return;}if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
+   const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const dob=document.getElementById('signupDob')?.value||'';if(mode==='signup'&&!dob){message.textContent='Please select your date of birth.';return;}if(mode==='signup'&&new Date(dob+'T00:00:00')>new Date()){message.textContent='Date of birth cannot be in the future.';return;}if(mode==='signup'){const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-18);cutoff.setHours(0,0,0,0);if(new Date(dob+'T00:00:00')>cutoff){message.textContent='Masti Masala Pro is only for adults aged 18 and over.';return;}}if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
    submit.disabled=true;message.textContent=mode==='login'?'Signing in…':mode==='recovery'?'Updating password…':'Creating your account…';
    try{
      if(mode==='recovery'){
