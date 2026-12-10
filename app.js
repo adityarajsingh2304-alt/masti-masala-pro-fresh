@@ -1377,7 +1377,7 @@ function loadFishArena(){
    return false;
  }
  function setMode(next){
-   mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox){roleBox.hidden=mode!=='signup';const dobField=document.getElementById('signupDob'),genderField=document.getElementById('signupGender');if(dobField){dobField.required=mode==='signup';dobField.disabled=mode!=='signup';const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-18);dobField.max=cutoff.toISOString().slice(0,10);}if(genderField){genderField.required=mode==='signup';genderField.disabled=mode!=='signup';}}
+   mode=next;loginTab.classList.toggle('selected',mode==='login');signupTab.classList.toggle('selected',mode==='signup');const roleBox=document.getElementById('signupAccountType');if(roleBox){roleBox.hidden=mode!=='signup';const dobField=document.getElementById('signupDob'),genderField=document.getElementById('signupGender'),adultTerms=document.getElementById('signupAdultTerms');if(dobField){dobField.required=mode==='signup';dobField.disabled=mode!=='signup';const cutoff=new Date();cutoff.setFullYear(cutoff.getFullYear()-18);dobField.max=cutoff.toISOString().slice(0,10);}if(genderField){genderField.required=mode==='signup';genderField.disabled=mode!=='signup';}if(adultTerms){adultTerms.required=mode==='signup';adultTerms.disabled=mode!=='signup';}}
    submit.textContent=mode==='login'?'Log In':'Create Account';
    document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
    document.getElementById('authPassword').placeholder=mode==='recovery'?'Enter your new password':'At least 6 characters';
@@ -1410,6 +1410,20 @@ function loadFishArena(){
    try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){if(!await requireAdultSession(data.session.user))return;showAuthGate(false);const {data:userData}=await client.from('profiles').select('display_name').eq('id',data.session.user.id).maybeSingle();const name=userData?.display_name||data.session.user.email?.split('@')[0]||'Member';const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=name; }else showAuthGate(true);}
    catch(e){showAuthGate(true);message.textContent=e.message||'Unable to check your session.';}
  }
+ const ageCheckButton=document.getElementById('confirmLoginAge');
+ if(ageCheckButton)ageCheckButton.addEventListener('click',async()=>{
+   const dob=document.getElementById('loginDob')?.value||'';
+   const eligibility=getAdultEligibility({user_metadata:{dob}});
+   if(!eligibility.ok){message.textContent=eligibility.reason;return;}
+   ageCheckButton.disabled=true;message.textContent='Saving your age eligibility…';
+   try{
+     const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user)throw new Error('Please sign in again.');
+     const {data,error}=await client.auth.updateUser({data:{dob}});if(error)throw error;
+     if(!await requireAdultSession(data.user))return;
+     document.getElementById('loginAgeCheck').hidden=true;showAuthGate(false);message.textContent='Age eligibility confirmed.';say('Welcome back!');
+   }catch(err){await client.auth.signOut();showAuthGate(true);message.textContent=err.message||'Could not confirm age. Please contact support.';}
+   finally{ageCheckButton.disabled=false;}
+ });
  form.addEventListener('submit',async e=>{
    e.preventDefault();if(!client){message.textContent='Supabase is not configured yet. The app owner must add the project URL and anon key.';return;}
    const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const dob=document.getElementById('signupDob')?.value||'';if(mode==='signup'&&!dob){message.textContent='Please select your date of birth.';return;}if(mode==='signup'){const eligibility=getAdultEligibility({user_metadata:{dob}});if(!eligibility.ok){message.textContent=eligibility.reason;return;}}if(mode==='signup'&&!document.getElementById('signupAdultTerms')?.checked){message.textContent='Please confirm that you are 18 or older and accept the Terms and Community Guidelines.';return;}if(mode==='signup'&&!document.getElementById('signupGender')?.value){message.textContent='Please select your gender to continue.';return;}
@@ -1426,7 +1440,7 @@ function loadFishArena(){
        const {data,error}=await client.auth.signUp({email,password,options:{data:{account_type:'user',dob:document.getElementById('signupDob')?.value||'',gender:document.getElementById('signupGender')?.value||''}}});if(error)throw error;
        if(data.session){showAuthGate(false);message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
      }else{
-       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!await requireAdultSession(data.user))return;showAuthGate(false);const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
+       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.user?.user_metadata?.dob){document.getElementById('loginAgeCheck').hidden=false;message.textContent='One-time age check required for this existing account.';return;}if(!await requireAdultSession(data.user))return;showAuthGate(false);const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
      }
    }catch(err){message.textContent=err.message||'Authentication failed. Please try again.';}
    finally{submit.disabled=false;}
