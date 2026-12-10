@@ -17,6 +17,9 @@ on:
       - 'supabase-config.js'
       - 'privacy-policy.html'
       - 'delete-account.html'
+      - 'child-safety-standards.html'
+      - 'community-guidelines.html'
+      - 'terms-and-conditions.html'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-build.yml'
@@ -61,7 +64,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html www/
+          cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html child-safety-standards.html community-guidelines.html terms-and-conditions.html www/
           npx esbuild push-notifications.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/push-notifications.bundle.js
           npx esbuild play-billing.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/play-billing.bundle.js
           python3 - <<'PY'
