@@ -2851,3 +2851,27 @@ label{color:#e9d8b5}
 .global-private-call #privateRemoteVideo{width:100%;height:100%;object-fit:cover;background:#111}
 .global-private-call #privateLocalVideo{position:absolute!important;right:14px!important;top:14px!important;width:28%!important;height:22%!important;object-fit:cover!important;border:2px solid #f1d28a;border-radius:14px;z-index:2;transform:scaleX(-1)}
 .global-private-call #endPrivateCall{width:100%;min-height:48px;border-radius:28px}
+
+
+/* Host Live Dashboard — black & gold creator studio */
+.host-dashboard{display:grid;gap:16px;padding:14px 12px 28px;background:linear-gradient(160deg,#100d13,#08070a 70%);color:#fff;min-height:100%;border-radius:18px}
+.host-dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 16px;border:1px solid #4d3a1d;border-radius:18px;background:radial-gradient(circle at 90% 0%,#4a351b 0,transparent 42%),linear-gradient(135deg,#21180f,#100d12)}
+.host-kicker{font-size:10px;letter-spacing:1.6px;color:#d8b56b;font-weight:800}
+.host-dashboard-head h2{font-size:24px;margin:8px 0 6px;color:#f6dfaa}
+.host-dashboard-head p{font-size:12px;color:#d3c7b5;margin:0;line-height:1.5}
+.host-live-pill{white-space:nowrap;border:1px solid #7b5b2b;border-radius:30px;padding:7px 10px;color:#f0cc80;font-size:10px;font-weight:800}
+.host-dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.host-dashboard-stats article{display:grid;gap:5px;padding:13px 10px;border:1px solid #382d20;border-radius:14px;background:linear-gradient(145deg,#211a13,#131015);min-width:0}
+.host-dashboard-stats article span{font-size:18px}.host-dashboard-stats article b{font-size:20px;color:#f4d28e;overflow:hidden;text-overflow:ellipsis}.host-dashboard-stats article small{font-size:10px;color:#b9ad9c}
+.host-dashboard-preview{padding:14px;border:1px solid #49371f;border-radius:18px;background:#151117}
+.host-dashboard-preview-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}
+.host-dashboard-preview-title b{color:#f2d49b}.host-dashboard-preview-title small{font-size:10px;color:#a99b88;text-align:right}
+.host-dashboard-preview .host-live-stage{min-height:240px;border-radius:14px;overflow:hidden;background:#050407;border:1px solid #44331d}
+.host-dashboard-actions{display:flex;gap:10px;margin-top:12px}
+.host-dashboard-actions button{flex:1;min-height:48px;font-weight:800}
+.host-dashboard-actions #goLiveButton{background:linear-gradient(100deg,#f2d28c,#b77d2e);color:#1b1208;border:0}
+.host-dashboard-preview #hostLiveMessage{font-size:12px;line-height:1.5;color:#c7b99f}
+.host-dashboard-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.host-dashboard-tools>div{display:grid;gap:5px;padding:12px 9px;border:1px solid #352a20;border-radius:13px;background:#17131a}
+.host-dashboard-tools span{font-size:19px}.host-dashboard-tools b{font-size:12px;color:#f1d39a}.host-dashboard-tools small{font-size:10px;line-height:1.4;color:#a99e91}
+@media(max-width:380px){.host-dashboard-head h2{font-size:21px}.host-dashboard-stats article{padding:10px 7px}.host-dashboard-stats article b{font-size:17px}.host-dashboard-tools{grid-template-columns:1fr}}
