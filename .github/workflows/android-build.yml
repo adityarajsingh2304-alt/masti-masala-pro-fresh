@@ -85,6 +85,14 @@ jobs:
           PY
       - name: Generate Android project
         run: npx cap add android
+      - name: Increase Gradle wrapper download timeout
+        run: |
+          sed -i 's/-all.zip/-bin.zip/' android/gradle/wrapper/gradle-wrapper.properties
+          if grep -q '^networkTimeout=' android/gradle/wrapper/gradle-wrapper.properties; then
+            sed -i 's/^networkTimeout=.*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties
+          else
+            echo 'networkTimeout=120000' >> android/gradle/wrapper/gradle-wrapper.properties
+          fi
       - name: Sync web app
         run: npx cap sync android
       - name: Add Firebase Android configuration
