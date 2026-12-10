@@ -250,7 +250,7 @@ Deno.serve(async (req: Request) => {
     if (action === "request_call") {
       const hostId = String(body?.host_user_id ?? "");
       const liveId = String(body?.live_room_id ?? "");
-      if (!isUuid(hostId) || !isUuid(liveId)) return json({ error: "Valid host_user_id and live_room_id required" }, 400);
+      if (!isUuid(hostId) || (liveId && !isUuid(liveId))) return json({ error: "Valid host_user_id required; live_room_id is optional" }, 400);
       if (hostId === user.id) return json({ error: "You cannot call your own account" }, 400);
       const { data: callBlock, error: callBlockError } = await db.from("user_blocks").select("blocker_user_id")
         .or("and(blocker_user_id.eq."+user.id+",blocked_user_id.eq."+hostId+"),and(blocker_user_id.eq."+hostId+",blocked_user_id.eq."+user.id+")").limit(1);
@@ -266,11 +266,15 @@ Deno.serve(async (req: Request) => {
         if (walletError) throw walletError;
         if (Number(wallet?.balance_gems || 0) < minimumCallGems) return json({ error: "At least " + minimumCallGems.toLocaleString("en-IN") + " Gems are required to start this private video call. Please recharge first.", required_gems: minimumCallGems }, 402);
       }
-      const { data: live, error: liveError } = await db.from("public_live_rooms").select("id,host_user_id,status")
-        .eq("id", liveId).maybeSingle();
-      if (liveError) throw liveError;
-      if (!live || live.host_user_id !== hostId || live.status !== "live") return json({ error: "Host is not currently available in public live" }, 409);
-      if (!await verifiedHost(hostId)) return json({ error: "Host is not approved and verified" }, 403);
+      let live = null;
+      if (liveId) {
+        const { data, error: liveError } = await db.from("public_live_rooms").select("id,host_user_id,status")
+          .eq("id", liveId).maybeSingle();
+        if (liveError) throw liveError;
+        if (!data || data.host_user_id !== hostId || data.status !== "live") return json({ error: "Selected public Live is no longer available" }, 409);
+        live = data;
+      }
+      if (!await verifiedHost(hostId)) return json({ error: "This account is not an approved and verified host" }, 403);
       const { data: pending } = await db.from("live_call_sessions").select("id")
         .eq("host_user_id", hostId).in("status", ["requested", "accepted"]).maybeSingle();
       if (pending) return json({ error: "Host is already handling another call" }, 409);
@@ -293,18 +297,22 @@ Deno.serve(async (req: Request) => {
       if (call.host_user_id !== user.id) return json({ error: "Only the invited host can accept" }, 403);
       if (call.status !== "requested") return json({ error: "Call is no longer waiting" }, 409);
       if (!await verifiedHost(user.id)) return json({ error: "Host verification required" }, 403);
-      const { data: paused, error: pauseError } = await db.from("public_live_rooms")
-        .update({ status: "paused_for_private_call", updated_at: new Date().toISOString() })
-        .eq("id", call.public_live_room_id).eq("host_user_id", user.id).eq("status", "live").select("id").maybeSingle();
-      if (pauseError) throw pauseError;
-      if (!paused) return json({ error: "Public live is no longer active" }, 409);
+      let paused = null;
+      if (call.public_live_room_id) {
+        const { data, error: pauseError } = await db.from("public_live_rooms")
+          .update({ status: "paused_for_private_call", updated_at: new Date().toISOString() })
+          .eq("id", call.public_live_room_id).eq("host_user_id", user.id).eq("status", "live").select("id").maybeSingle();
+        if (pauseError) throw pauseError;
+        if (!data) return json({ error: "Public live is no longer active" }, 409);
+        paused = data;
+      }
       const { data: updated, error: updateError } = await db.from("live_call_sessions")
         .update({ status: "accepted", accepted_at: new Date().toISOString() })
         .eq("id", sessionId).eq("host_user_id", user.id).eq("status", "requested")
         .select("id,room_name,status").maybeSingle();
       if (updateError) throw updateError;
       if (!updated) {
-        await db.from("public_live_rooms").update({ status: "live", updated_at: new Date().toISOString() })
+        if (paused) await db.from("public_live_rooms").update({ status: "live", updated_at: new Date().toISOString() })
           .eq("id", call.public_live_room_id).eq("status", "paused_for_private_call");
         return json({ error: "Call was already accepted or changed" }, 409);
       }
