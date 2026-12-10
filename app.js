@@ -584,7 +584,7 @@ async function loadHomeCreators(){
   ]);
   if(error)throw error;if(relError)throw relError;
   const followed=new Set((rels||[]).map(x=>x.following_id)),verifiedHosts=new Set((apps||[]).filter(x=>x.gender==='female').map(x=>x.user_id));
-  const liveMap=new Map((liveResult && Array.isArray(liveResult.rooms)?liveResult.rooms:[]).map(r=>[r.host_user_id,r]));
+  const liveMap=new Map((liveResult && Array.isArray((liveResult&&liveResult.rooms)||[])?(liveResult&&liveResult.rooms)||[]:[]).map(r=>[r.host_user_id,r]));
   let list=(profiles||[]).filter(p=>!homeRegionFilter||homeRegionFilter==='all'||(p.region||'').toLowerCase().includes(homeRegionFilter.toLowerCase()));
   if(homeTagFilter==='following')list=list.filter(p=>followed.has(p.id));
   if(homeLanguageFilter&&homeLanguageFilter!=='all')list=list.filter(p=>(p.spoken_languages||[]).some(lang=>String(lang).toLowerCase()===homeLanguageFilter.toLowerCase()));
@@ -607,7 +607,7 @@ async function loadHomePartyRooms(){
 }
 async function loadPartyRooms(){
  const node=document.getElementById('partyRoomsList');if(!node)return;
- try{const data=await callLiveApi({action:'list_party_rooms'});const rooms=data.rooms||[];node.innerHTML=rooms.length?rooms.map(r=>'<article class="list-row"><div class="list-avatar">🎙️</div><div class="list-main"><b>'+escapeLiveText(r.title)+'</b><small>'+escapeLiveText(r.creator_name||'Member')+' · Max '+r.max_participants+' people</small></div><button class="pill-btn" data-join-party="'+r.id+'">Join Room</button></article>').join(''):'<p class="owner-muted">No open party rooms yet. Create one below.</p>';}catch(e){node.textContent=e.message;}
+ try{const data=await callLiveApi({action:'list_party_rooms'});const rooms=(Array.isArray(data&&data.rooms)?data.rooms:[]);node.innerHTML=rooms.length?rooms.map(r=>'<article class="list-row"><div class="list-avatar">🎙️</div><div class="list-main"><b>'+escapeLiveText(r.title)+'</b><small>'+escapeLiveText(r.creator_name||'Member')+' · Max '+r.max_participants+' people</small></div><button class="pill-btn" data-join-party="'+r.id+'">Join Room</button></article>').join(''):'<p class="owner-muted">No open party rooms yet. Create one below.</p>';}catch(e){node.textContent=e.message;}
 }
 async function createPartyRoom(){
  const title=document.getElementById('partyRoomTitle')?.value.trim();if(!title||title.length<3){say('Enter a room name (at least 3 characters).');return;}
@@ -668,7 +668,7 @@ async function sharePartyRoom(){
 async function loadPublicLiveList(){
  const node=document.getElementById('publicLiveList');if(!node)return;
  node.innerHTML='<p class="owner-muted">Finding hosts who are live…</p>';
- try{const data=await callLiveApi({action:'list_live'});const rooms=data.rooms||[];
+ try{const data=await callLiveApi({action:'list_live'});const rooms=(Array.isArray(data&&data.rooms)?data.rooms:[]);
   if(!rooms.length){node.innerHTML='<p class="owner-muted">No hosts are live right now. Check again soon.</p>';return;}
   node.innerHTML=rooms.map(r=>'<article class="list-row live-discovery-row"><div class="list-avatar">🔴</div><div class="list-main"><b>'+escapeLiveText(r.host?.display_name||'Live Host')+'</b><small>Public Live · '+escapeLiveText(r.host?.region||'Masti Masala Pro')+'</small></div><button class="pill-btn" data-watch-live="'+r.id+'" data-host-id="'+r.host_user_id+'" data-host-name="'+escapeLiveText(r.host?.display_name||'Live Host')+'">Watch Live</button></article>').join('');
  }catch(e){node.innerHTML='<p class="owner-muted">Could not load live rooms: '+escapeLiveText(e.message)+'</p>';}
@@ -1796,7 +1796,7 @@ async function loadHomeCreators(){
   if(error)throw error;if(relError)throw relError;if(appError)throw appError;
   const followed=new Set((rels||[]).map(x=>x.following_id));
   const verifiedHosts=new Set((apps||[]).filter(x=>x.gender==='female').map(x=>x.user_id));
-  const liveMap=new Map((liveResult.rooms||[]).map(r=>[r.host_user_id,r]));
+  const liveMap=new Map(((liveResult&&liveResult.rooms)||[]||[]).map(r=>[r.host_user_id,r]));
   const myRegion=String(me?.region||'').trim().toLowerCase();
   const myLanguages=(me?.spoken_languages||[]).map(x=>String(x).toLowerCase());
   let list=(profiles||[]).filter(p=>homeRegionFilter==='all'||!homeRegionFilter||(p.region||'').toLowerCase().includes(homeRegionFilter.toLowerCase()));
