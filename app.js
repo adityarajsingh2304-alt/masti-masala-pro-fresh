@@ -584,7 +584,7 @@ async function loadHomeCreators(){
   ]);
   if(error)throw error;if(relError)throw relError;
   const followed=new Set((rels||[]).map(x=>x.following_id)),verifiedHosts=new Set((apps||[]).filter(x=>x.gender==='female').map(x=>x.user_id));
-  const liveMap=new Map((liveResult.rooms||[]).map(r=>[r.host_user_id,r]));
+  const liveMap=new Map((liveResult && Array.isArray(liveResult.rooms)?liveResult.rooms:[]).map(r=>[r.host_user_id,r]));
   let list=(profiles||[]).filter(p=>!homeRegionFilter||homeRegionFilter==='all'||(p.region||'').toLowerCase().includes(homeRegionFilter.toLowerCase()));
   if(homeTagFilter==='following')list=list.filter(p=>followed.has(p.id));
   if(homeLanguageFilter&&homeLanguageFilter!=='all')list=list.filter(p=>(p.spoken_languages||[]).some(lang=>String(lang).toLowerCase()===homeLanguageFilter.toLowerCase()));
