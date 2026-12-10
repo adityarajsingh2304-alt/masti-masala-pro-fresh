@@ -344,7 +344,7 @@ async function loadChatThread(){
   const rows=data||[];
   node.innerHTML=(await Promise.all(rows.map(async m=>{
    const mine=m.sender_id===u.id;
-   const sender=profileMap.get(m.sender_id)||{display_name:mine?'You':activeChatName};
+   const sender=m.sender_id==='0b239fc0-931b-4fb1-98a9-0b88e4ec8eed'?{display_name:'Masti Masala Pro AI System'}:(profileMap.get(m.sender_id)||{display_name:mine?'You':activeChatName});
    const time=new Date(m.created_at).toLocaleString('en-IN',{hour:'2-digit',minute:'2-digit'});
    const sticker=parseChatSticker(m.body);
    const media=parseChatMedia(m.body);
