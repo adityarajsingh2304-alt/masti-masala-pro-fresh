@@ -1548,20 +1548,20 @@ async function loadOwnerWeeklySettlements(){
  const render=async()=>{
   const start=date.value;if(!start){message.textContent='Select a Monday first.';return;}
   const local=new Date(start+'T12:00:00');if(local.getDay()!==1){message.textContent='Please select a Monday as the week start.';return;}
-  message.textContent='Loading host-wise weekly records…';node.innerHTML='';
+  message.textContent='Loading host-wise 27% / 73% earnings…';node.innerHTML='';
   try{
-   const {data,error}=await window.mastiSupabase.rpc('owner_list_weekly_settlements',{p_week_start:start});if(error)throw error;
+   const {data,error}=await window.mastiSupabase.rpc('owner_weekly_host_earnings_breakdown',{p_week_start:start});if(error)throw error;
    const rows=Array.isArray(data)?data:[];
    const fmt=n=>Number(n||0).toLocaleString('en-IN'),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-   if(!rows.length){message.textContent='No host earnings recorded for this week yet. Generate the report after earnings have been recorded.';return;}
-   const totals=rows.reduce((a,x)=>({gems:a.gems+Number(x.host_total_gems||0),inr:a.inr+Number(x.payout_amount_inr||0)}),{gems:0,inr:0});
-   node.innerHTML='<div class="owner-metric"><span>Total host Gems this week</span><b>'+fmt(totals.gems)+'</b></div><div class="owner-metric"><span>Total amount payable (estimated)</span><b>'+money(totals.inr)+'</b></div><div class="owner-report-scroll"><table class="owner-report-table"><thead><tr><th>Host</th><th>Call Gems</th><th>Live gift Gems</th><th>Party gift Gems</th><th>Host total Gems</th><th>Payable ₹</th><th>Status</th><th>UPI</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHostText(x.host_name||'Host')+'<br><small>'+escapeHostText(x.host_user_id||'')+'</small></td><td>'+fmt(x.call_gems)+'</td><td>'+fmt(x.live_gift_gems)+'</td><td>'+fmt(x.party_gift_gems)+'</td><td>'+fmt(x.host_total_gems)+'</td><td><b>'+money(x.payout_amount_inr)+'</b></td><td>'+escapeHostText(x.status||'pending')+'</td><td>'+escapeHostText(x.payout_upi_id||'Not added')+'</td></tr>').join('')+'</tbody></table></div><p class="owner-muted">Week: '+start+' to '+iso(new Date(new Date(start+'T12:00:00').getTime()+6*86400000))+' · Conversion rate is applied from platform earning settings. Only status “paid” confirms a recorded payout.</p>';
-   message.textContent='Weekly report loaded · '+rows.length+' host records.';
+   if(!rows.length){message.textContent='No host Gems earned during this Monday–Sunday period yet.';return;}
+   const totals=rows.reduce((a,x)=>({gross:a.gross+Number(x.gross_gems||0),host:a.host+Number(x.host_gems||0),platform:a.platform+Number(x.platform_gems||0),inr:a.inr+Number(x.payout_amount_inr||0)}),{gross:0,host:0,platform:0,inr:0});
+   node.innerHTML='<div class="owner-metric"><span>Total gross Gems collected</span><b>'+fmt(totals.gross)+'</b></div><div class="owner-metric"><span>Host payable share · 27%</span><b>'+fmt(totals.host)+' Gems · '+money(totals.inr)+'</b></div><div class="owner-metric"><span>Your platform share · 73%</span><b>'+fmt(totals.platform)+' Gems</b></div><div class="owner-report-scroll"><table class="owner-report-table"><thead><tr><th>Host / Masti ID</th><th>Total collected</th><th>Host 27%</th><th>Platform 73%</th><th>Pay host ₹</th><th>Payment status</th><th>UPI</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><b>'+escapeHostText(x.host_name||'Host')+'</b><br><small>#'+String(x.masti_id||'—').padStart(6,'0')+'</small></td><td>'+fmt(x.gross_gems)+'</td><td>'+fmt(x.host_gems)+'</td><td>'+fmt(x.platform_gems)+'</td><td><b>'+money(x.payout_amount_inr)+'</b></td><td>'+escapeHostText(x.payout_status||'pending')+'</td><td>'+escapeHostText(x.payout_upi_id||'Not added')+'</td></tr>').join('')+'</tbody></table></div><p class="owner-muted">Week: '+start+' to '+iso(new Date(new Date(start+'T12:00:00').getTime()+6*86400000))+' · Gross Gems are split using the actual ledger allocations (27% host / 73% platform). ₹ payable uses the configured Gems-to-INR rate; it is an estimate until payment is recorded.</p>';
+   message.textContent='Weekly report loaded · '+rows.length+' hosts · 27% / 73% split shown.';
   }catch(e){message.textContent='Weekly report unavailable: '+(e.message||'Please try again.');}
  };
  if(!button.dataset.bound){button.dataset.bound='1';button.addEventListener('click',async()=>{
   const start=date.value,local=new Date(start+'T12:00:00');if(!start||local.getDay()!==1){message.textContent='Please select a Monday.';return;}
-  button.disabled=true;button.textContent='Calculating host earnings…';message.textContent='Calculating each host’s 27% earnings and payable amount…';
+  button.disabled=true;button.textContent='Calculating host earnings…';message.textContent='Generating weekly settlement records…';
   try{const {data,error}=await window.mastiSupabase.rpc('owner_generate_weekly_host_settlements',{p_week_start:start});if(error)throw error;message.textContent='Weekly report generated/refreshed for '+Number(data||0)+' host record(s).';await render();}
   catch(e){message.textContent='Could not generate weekly report: '+(e.message||'Please try again.');}
   finally{button.disabled=false;button.textContent='Generate / Refresh Weekly Report';}
