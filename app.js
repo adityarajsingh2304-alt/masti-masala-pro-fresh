@@ -1370,6 +1370,8 @@ function loadFishArena(){
    return {ok:true};
  }
  async function requireAdultSession(user){
+   const dob=String(user?.user_metadata?.dob||'');
+   if(!dob){showAuthGate(true);const agePanel=document.getElementById('loginAgeCheck');if(agePanel)agePanel.hidden=false;message.textContent='One-time age check required for this existing account.';return false;}
    const eligibility=getAdultEligibility(user);
    if(eligibility.ok)return true;
    try{await client.auth.signOut();}catch(e){console.warn('Could not clear ineligible session',e);}
