@@ -2875,3 +2875,6 @@ label{color:#e9d8b5}
 .host-dashboard-tools>div{display:grid;gap:5px;padding:12px 9px;border:1px solid #352a20;border-radius:13px;background:#17131a}
 .host-dashboard-tools span{font-size:19px}.host-dashboard-tools b{font-size:12px;color:#f1d39a}.host-dashboard-tools small{font-size:10px;line-height:1.4;color:#a99e91}
 @media(max-width:380px){.host-dashboard-head h2{font-size:21px}.host-dashboard-stats article{padding:10px 7px}.host-dashboard-stats article b{font-size:17px}.host-dashboard-tools{grid-template-columns:1fr}}
+
+/* Visible safety reporting action in public live viewer controls */
+.video-live-side-actions .video-live-report-button{color:#ffb7b7;border:1px solid rgba(255,120,120,.38);background:rgba(75,18,24,.72);border-radius:14px}.video-live-side-actions .video-live-report-button small{color:#ffd0d0}
