@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "879800853331",
+    "project_id": "masti-masala-pro-cf801",
+    "storage_bucket": "masti-masala-pro-cf801.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:879800853331:android:5cfd9be2d7cdc808e0b7a6",
+        "android_client_info": {
+          "package_name": "com.mastimasala.pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "879800853331-lv49tf6uifet8g1ue8mkn7rt42cgghm0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAi65rdhQcdn3_7Ji6H3Hgmn_YBULojfbw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "879800853331-lv49tf6uifet8g1ue8mkn7rt42cgghm0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
