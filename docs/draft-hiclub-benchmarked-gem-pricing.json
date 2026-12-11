@@ -1,0 +1,46 @@
+{
+  "status": "DRAFT_ONLY_NOT_DEPLOYED",
+  "purpose": "HiiClub-benchmarked private video-call economics for review",
+  "currency": "INR",
+  "assumptions": {
+    "google_play_service_fee_percent": 15,
+    "google_fee_applies_to_gross_customer_price": true,
+    "call_price_gems_per_minute": 1800,
+    "target_customer_revenue_per_1800_gems_inr": 40,
+    "host_beans_conversion": "1000 Beans = INR 1",
+    "host_payout_benchmarks_inr_per_minute": [
+      { "duration_seconds": "30-119", "host_inr_per_minute": 8.7 },
+      { "duration_seconds": "120-299", "host_inr_per_minute": 9.2 },
+      { "duration_seconds": "300-599", "host_inr_per_minute": 9.5 },
+      { "duration_seconds": "600+", "host_inr_per_minute": 10.0 }
+    ],
+    "note": "HiiClub payout figures are an unverified external benchmark and must be confirmed in the current HiiClub host/agency dashboard before launch. Google fee, taxes, refunds, chargebacks, app-store adjustments and operating costs must be validated against actual settlements."
+  },
+  "gem_packages": [
+    { "product_id": "gems_200", "price_inr": 200, "proposed_gems": 9000 },
+    { "product_id": "gems_400", "price_inr": 400, "proposed_gems": 18000 },
+    { "product_id": "gems_800", "price_inr": 800, "proposed_gems": 36000 },
+    { "product_id": "gems_1599", "price_inr": 1599, "proposed_gems": 71955 },
+    { "product_id": "gems_4000", "price_inr": 4000, "proposed_gems": 180000 },
+    { "product_id": "gems_8000", "price_inr": 8000, "proposed_gems": 360000 }
+  ],
+  "per_1800_gems_call_minute": {
+    "gross_customer_revenue_inr": 40,
+    "google_play_fee_inr": 6,
+    "host_tiers": [
+      { "host_inr": 8.7, "host_percent_of_gross": 21.75, "platform_inr": 25.3, "platform_percent_of_gross": 63.25 },
+      { "host_inr": 9.2, "host_percent_of_gross": 23.0, "platform_inr": 24.8, "platform_percent_of_gross": 62.0 },
+      { "host_inr": 9.5, "host_percent_of_gross": 23.75, "platform_inr": 24.5, "platform_percent_of_gross": 61.25 },
+      { "host_inr": 10.0, "host_percent_of_gross": 25.0, "platform_inr": 24.0, "platform_percent_of_gross": 60.0 }
+    ],
+    "percentage_definition": "Google fee + host payout + platform remainder = 100% of gross customer revenue."
+  },
+  "release_gates": [
+    "Confirm HiiClub's current host payout and duration-tier rules from an official/current host dashboard or contract.",
+    "Confirm Google Play's actual applicable service fee and settlement/tax treatment for this account and product.",
+    "Confirm the app's billable-minute rounding and call-duration rules.",
+    "Model refunds, chargebacks, GST/tax, payment settlement, hosting, moderation, agency commissions and withdrawal costs.",
+    "Verify Google Play product IDs and exact price micros against the Play Console product catalogue.",
+    "Do not change production gem_packages or deploy code until all release gates are approved."
+  ]
+}
