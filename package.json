@@ -5,7 +5,8 @@
   "description": "Masti Masala Pro Android wrapper",
   "scripts": {
     "android:add": "cap add android",
-    "android:sync": "cap sync android"
+    "android:sync": "npm run billing:bundle && cap sync android",
+    "billing:bundle": "esbuild billing/play-billing.js --bundle --format=iife --target=es2020 --outfile=play-billing.bundle.js"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
