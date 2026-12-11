@@ -19,6 +19,7 @@ on:
       - 'supabase-config.js'
       - 'privacy-policy.html'
       - 'delete-account.html'
+      - 'data-deletion.html'
       - 'child-safety-standards.html'
       - 'community-guidelines.html'
       - 'terms-and-conditions.html'
@@ -68,7 +69,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html app.js profile-welcome.js profile-welcome.css style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html child-safety-standards.html community-guidelines.html terms-and-conditions.html www/
+          cp index.html app.js profile-welcome.js profile-welcome.css style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html data-deletion.html child-safety-standards.html community-guidelines.html terms-and-conditions.html www/
           npx esbuild push-notifications.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/push-notifications.bundle.js
           npx esbuild play-billing.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/play-billing.bundle.js
           python3 - <<'PY'
@@ -86,7 +87,7 @@ jobs:
           index.write_text(s)
           sw = Path('www/sw.js')
           cache = sw.read_text()
-          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v198';", cache, count=1)
+          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v199';", cache, count=1)
           cache = re.sub(r"const SHELL=[[]([\\s\\S]*?)[]];", lambda m: "const SHELL=[" + m.group(1) + (", './play-billing.bundle.js'" if 'play-billing.bundle.js' not in m.group(1) else '') + (", './push-notifications.bundle.js'" if 'push-notifications.bundle.js' not in m.group(1) else '') + "];", cache, count=1)
           sw.write_text(cache)
           PY
