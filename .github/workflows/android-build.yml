@@ -180,7 +180,22 @@ jobs:
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp android/app/src/main/res/mipmap-$density/ic_launcher.png android/app/src/main/res/mipmap-$density/ic_launcher_round.png; done
       - name: Build debug APK for device testing
         working-directory: android
-        run: ./gradlew assembleDebug
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            echo "Debug APK build attempt $attempt of 4"
+            if ./gradlew assembleDebug --no-daemon --max-workers=2; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              delay=$((attempt * 30))
+              echo "Gradle dependency/build step failed. Retrying after ${delay}s (cached successful downloads will be reused)."
+              sleep "$delay"
+            fi
+          done
+          echo "Debug APK build failed after 4 attempts."
+          exit 1
       - name: Build signed release AAB when upload-key secrets are configured
         working-directory: android
         run: |
