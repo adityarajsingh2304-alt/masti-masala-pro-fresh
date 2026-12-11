@@ -1,0 +1,33 @@
+/* Masti Masala Pro — premium profile and daily welcome */
+.video-me-page.mmp-user-profile,.video-me-page.mmp-host-profile{background:radial-gradient(ellipse at 50% 0%,#302116 0%,#100d12 42%,#08070b 100%);color:#fff8ed}
+.video-me-page.mmp-user-profile .video-me-hero,.video-me-page.mmp-host-profile .video-me-hero{background:radial-gradient(circle at 90% 5%,#76532a66,transparent 38%),linear-gradient(145deg,#241a16 0%,#171017 52%,#0b090d 100%);border-bottom:1px solid #c49a563d}
+.video-me-page.mmp-host-profile .video-me-hero{background:radial-gradient(circle at 88% 8%,#b66b8c55,transparent 40%),linear-gradient(145deg,#291622 0%,#1b101b 55%,#0b090d 100%)}
+.video-me-page.mmp-user-profile .video-me-heading>b,.video-me-page.mmp-host-profile .video-me-heading>b{color:#f4d49a;letter-spacing:.2px}
+.video-me-page.mmp-user-profile .video-me-avatar,.video-me-page.mmp-host-profile .video-me-avatar{border:2px solid #e5bd73!important;box-shadow:0 0 0 4px #d4a65a20,0 0 24px #d4a65a30}
+.video-me-page.mmp-host-profile .video-me-avatar{border-color:#e7a9c6!important;box-shadow:0 0 0 4px #e7a9c620,0 0 24px #e7a9c630}
+.video-me-page .mmp-profile-tagline{margin:13px 0 3px;padding:10px 12px;border:1px solid #d4a65a30;border-radius:13px;background:linear-gradient(100deg,#d4a65a12,#ffffff05);color:#e9d4b2;font-size:11px;line-height:1.5}
+.video-me-page.mmp-host-profile .mmp-profile-tagline{border-color:#e7a9c630;color:#f0cddd;background:linear-gradient(100deg,#e7a9c612,#ffffff05)}
+.video-me-page .mmp-polished-stats,.video-me-page .mmp-profile-card{border:1px solid #d4a65a22;box-shadow:0 8px 22px #00000030}
+.video-me-page.mmp-host-profile .mmp-polished-stats,.video-me-page.mmp-host-profile .mmp-profile-card{border-color:#e7a9c628}
+.video-me-page.mmp-user-profile .video-me-stats{background:linear-gradient(120deg,#211914,#171117)}
+.video-me-page.mmp-host-profile .video-me-stats{background:linear-gradient(120deg,#291722,#171117)}
+.video-me-page.mmp-user-profile .video-me-stats strong,.video-me-page.mmp-user-profile .video-me-services-heading>b,.video-me-page.mmp-user-profile .video-me-menu b{color:#f5d79e}
+.video-me-page.mmp-host-profile .video-me-stats strong,.video-me-page.mmp-host-profile .video-me-services-heading>b{color:#f0bfd5}
+.video-me-page .video-me-menu,.video-me-page .video-me-services,.video-me-page .profile-public-gallery{border-radius:17px}
+.mmp-welcome-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:#050309d9;backdrop-filter:blur(10px);animation:mmpFadeIn .28s ease}
+.mmp-welcome-card{position:relative;width:min(100%,390px);overflow:hidden;padding:30px 23px 23px;border:1px solid #d5ad6c88;border-radius:26px;background:radial-gradient(circle at 50% 0%,#65452270,transparent 45%),linear-gradient(155deg,#211812,#120e15 65%,#09080c);text-align:center;box-shadow:0 24px 80px #0009,0 0 38px #d6a85a20;animation:mmpPopIn .38s cubic-bezier(.2,.8,.2,1)}
+.mmp-welcome-card.is-host{border-color:#e5a8c788;background:radial-gradient(circle at 50% 0%,#793b5b70,transparent 45%),linear-gradient(155deg,#271520,#140e17 65%,#09080c);box-shadow:0 24px 80px #0009,0 0 38px #e5a8c720}
+.mmp-welcome-sparkle{color:#eac77f;font-size:17px;letter-spacing:8px}
+.mmp-welcome-icon{display:grid;place-items:center;width:72px;height:72px;margin:14px auto 12px;border:1px solid #e6c17c77;border-radius:50%;background:#e6c17c18;font-size:34px;box-shadow:0 0 28px #e6c17c22}
+.is-host .mmp-welcome-icon{border-color:#e5a8c777;background:#e5a8c718}
+.mmp-welcome-eyebrow{margin:0 0 8px;color:#e7c27c;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.is-host .mmp-welcome-eyebrow,.is-host .mmp-welcome-signoff{color:#efb9d0}
+.mmp-welcome-card h2{margin:0;color:#fff4df;font-size:25px;line-height:1.25;font-weight:800}
+.mmp-welcome-copy{margin:15px 3px 12px;color:#e9dfd4;font-size:14px;line-height:1.65}
+.mmp-welcome-signoff{margin:0 0 20px;color:#e7c27c;font-size:12px;font-weight:700}
+.mmp-welcome-continue{width:100%;min-height:48px;border:0;border-radius:15px;background:linear-gradient(110deg,#f0d28d,#bd8740);color:#21150d;font-size:14px;font-weight:800;box-shadow:0 8px 24px #bd874033}
+.is-host .mmp-welcome-continue{background:linear-gradient(110deg,#f4c6da,#bd7599)}
+.mmp-welcome-dismiss{margin-top:12px;border:0;background:transparent;color:#b9a99a;font-size:11px;padding:8px 14px}
+@keyframes mmpFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes mmpPopIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.mmp-welcome-overlay,.mmp-welcome-card{animation:none}}
