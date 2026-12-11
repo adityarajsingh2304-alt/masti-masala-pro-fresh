@@ -28,6 +28,7 @@ async function purchase(productIdentifier) {
     productIdentifier,
     productType: PURCHASE_TYPE.INAPP,
     quantity: 1,
+    isConsumable: true,
   });
   if (!transaction?.purchaseToken) {
     throw new Error('Google Play did not return a purchase token. No Gems were credited.');
