@@ -5,6 +5,7 @@ on:
     paths:
       - 'privacy-policy.html'
       - 'delete-account.html'
+      - 'data-deletion.html'
       - '.github/workflows/publish-legal-pages.yml'
   workflow_dispatch:
 permissions:
