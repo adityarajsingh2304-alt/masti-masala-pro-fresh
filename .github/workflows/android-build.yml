@@ -6,6 +6,8 @@ on:
     paths:
       - 'index.html'
       - 'app.js'
+      - 'profile-welcome.js'
+      - 'profile-welcome.css'
       - 'push-notifications.js'
       - 'google-services.json'
       - 'play-billing.js'
@@ -58,13 +60,15 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Validate JavaScript syntax
-        run: node --check app.js
+        run: |
+          node --check app.js
+          node --check profile-welcome.js
       - name: Install Capacitor dependencies
         run: npm install
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html app.js style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html child-safety-standards.html community-guidelines.html terms-and-conditions.html www/
+          cp index.html app.js profile-welcome.js profile-welcome.css style.css supabase-config.js brand-logo.svg brand-logo.jpg manifest.webmanifest sw.js privacy-policy.html delete-account.html child-safety-standards.html community-guidelines.html terms-and-conditions.html www/
           npx esbuild push-notifications.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/push-notifications.bundle.js
           npx esbuild play-billing.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/play-billing.bundle.js
           python3 - <<'PY'
@@ -82,12 +86,44 @@ jobs:
           index.write_text(s)
           sw = Path('www/sw.js')
           cache = sw.read_text()
-          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v196';", cache, count=1)
+          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v198';", cache, count=1)
           cache = re.sub(r"const SHELL=[[]([\\s\\S]*?)[]];", lambda m: "const SHELL=[" + m.group(1) + (", './play-billing.bundle.js'" if 'play-billing.bundle.js' not in m.group(1) else '') + (", './push-notifications.bundle.js'" if 'push-notifications.bundle.js' not in m.group(1) else '') + "];", cache, count=1)
           sw.write_text(cache)
           PY
       - name: Generate Android project
         run: npx cap add android
+      - name: Enable Android screenshot and screen-recording protection
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('android/app/src/main')
+          java_dir = root / 'java/com/mastimasala/pro'
+          java_dir.mkdir(parents=True, exist_ok=True)
+          activity = java_dir / 'MainActivity.java'
+          source = '''package com.mastimasala.pro;
+
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  getWindow().setFlags(
+                      WindowManager.LayoutParams.FLAG_SECURE,
+                      WindowManager.LayoutParams.FLAG_SECURE
+                  );
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          '''
+          activity.write_text(source)
+          manifest = root / 'AndroidManifest.xml'
+          text = manifest.read_text()
+          if 'android:name=".MainActivity"' not in text:
+              raise SystemExit('Expected Capacitor MainActivity declaration was not found')
+          print('FLAG_SECURE enabled for the entire Android app window.')
+          PY
       - name: Sync web app
         run: npx cap sync android
       - name: Add Firebase Android configuration
