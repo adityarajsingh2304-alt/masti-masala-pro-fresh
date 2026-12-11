@@ -33,7 +33,7 @@ Last audited: 10 December 2026
 ## Useful public pages
 - Privacy policy: `https://adityarajsingh2304-alt.github.io/masti-masala-pro-fresh/privacy-policy.html`
 - Account deletion: `https://adityarajsingh2304-alt.github.io/masti-masala-pro-fresh/delete-account.html`
-- Support: `adidriverentals@gmail.com`
+- Support: `mastimasalapro001@gmail.com`
 
 ## Build
 Push to `main` or run the Android workflow manually. It validates JavaScript, builds a debug APK, and builds a signed release AAB when the four Android upload-key secrets are configured. Keep the upload keystore and passwords private and maintain an offline backup.
