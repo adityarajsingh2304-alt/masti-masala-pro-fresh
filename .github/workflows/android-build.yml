@@ -98,18 +98,17 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          mirror = "maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }"
+          nl = chr(10)
           p = Path('android/build.gradle')
           s = p.read_text()
-          mirror = "maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }"
-          # Add the mirror before Maven Central in both buildscript and project repositories.
-          s = s.replace('mavenCentral()', mirror + '\\n        mavenCentral()')
+          s = s.replace('mavenCentral()', mirror + nl + '        mavenCentral()')
           p.write_text(s)
           settings = Path('android/settings.gradle')
           if settings.exists():
               t = settings.read_text()
-              # Plugin marker/dependency resolution repositories.
               if 'pluginManagement {' in t and mirror not in t:
-                  t = t.replace('pluginManagement {', "pluginManagement {\\n    repositories {\\n        " + mirror + "\\n    }", 1)
+                  t = t.replace('pluginManagement {', 'pluginManagement {' + nl + '    repositories {' + nl + '        ' + mirror + nl + '    }', 1)
               settings.write_text(t)
           PY
       - name: Allow Android screenshots and screen recording
