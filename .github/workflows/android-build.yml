@@ -11,6 +11,7 @@ on:
       - 'push-notifications.js'
       - 'google-services.json'
       - 'billing/**'
+      - 'play-billing.js'
       - 'sw.js'
       - 'style.css'
       - 'brand-logo.svg'
