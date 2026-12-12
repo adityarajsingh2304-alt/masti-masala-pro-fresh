@@ -94,6 +94,24 @@ jobs:
           PY
       - name: Generate Android project
         run: npx cap add android
+      - name: Configure Maven Central mirror for Android dependencies
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/build.gradle')
+          s = p.read_text()
+          mirror = "maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }"
+          # Add the mirror before Maven Central in both buildscript and project repositories.
+          s = s.replace('mavenCentral()', mirror + '\\n        mavenCentral()')
+          p.write_text(s)
+          settings = Path('android/settings.gradle')
+          if settings.exists():
+              t = settings.read_text()
+              # Plugin marker/dependency resolution repositories.
+              if 'pluginManagement {' in t and mirror not in t:
+                  t = t.replace('pluginManagement {', "pluginManagement {\\n    repositories {\\n        " + mirror + "\\n    }", 1)
+              settings.write_text(t)
+          PY
       - name: Allow Android screenshots and screen recording
         run: echo 'FLAG_SECURE is not set; screenshots and screen recording are allowed.'
       - name: Sync web app
