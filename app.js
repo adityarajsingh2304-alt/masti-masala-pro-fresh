@@ -1362,6 +1362,7 @@ function loadFishArena(){
  if(window.supabase&&cfg.url&&cfg.anonKey&&!cfg.url.includes('YOUR_')&&!cfg.anonKey.includes('YOUR_')){
    client=window.supabase.createClient(cfg.url,cfg.anonKey);window.mastiSupabase=client;client.auth.onAuthStateChange(()=>{setTimeout(()=>{if(current==='me')refreshProfileCard();},0);});
  }
+ function isTrustedAdmin(user){const role=String(user?.app_metadata?.role||'').toLowerCase();return ['admin','owner','super_admin'].includes(role);}
  function getAdultEligibility(user){
    const dob=String(user?.user_metadata?.dob||'');
    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(dob))return {ok:false,reason:'Your account does not have a verified date of birth. Please contact support for an age-eligibility review.'};
@@ -1374,6 +1375,9 @@ function loadFishArena(){
  }
  async function requireAdultSession(user){
    const dob=String(user?.user_metadata?.dob||'');
+   // Only server-assigned Supabase app_metadata roles bypass the legacy missing-DOB prompt.
+   // If a DOB is present, admins still pass the normal 18+ eligibility check.
+   if(!dob&&isTrustedAdmin(user))return true;
    if(!dob){showAuthGate(true);const agePanel=document.getElementById('loginAgeCheck');if(agePanel)agePanel.hidden=false;message.textContent='One-time age check required for this existing account.';return false;}
    const eligibility=getAdultEligibility(user);
    if(eligibility.ok)return true;
@@ -1445,7 +1449,7 @@ function loadFishArena(){
        const {data,error}=await client.auth.signUp({email,password,options:{data:{account_type:'user',dob:document.getElementById('signupDob')?.value||'',gender:document.getElementById('signupGender')?.value||''}}});if(error)throw error;
        if(data.session){showAuthGate(false);message.textContent='Account created successfully.';}else{message.textContent='Account created. Check your email to confirm your address, then log in.';setMode('login');}
      }else{
-       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.user?.user_metadata?.dob){document.getElementById('loginAgeCheck').hidden=false;message.textContent='One-time age check required for this existing account.';return;}if(!await requireAdultSession(data.user))return;showAuthGate(false);const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
+       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!data.user?.user_metadata?.dob&&!isTrustedAdmin(data.user)){document.getElementById('loginAgeCheck').hidden=false;message.textContent='One-time age check required for this existing account.';return;}if(!await requireAdultSession(data.user))return;showAuthGate(false);const nameNode=document.querySelector('.user-name');if(nameNode)nameNode.textContent=email.split('@')[0];say('Welcome back!');
      }
    }catch(err){message.textContent=err.message||'Authentication failed. Please try again.';}
    finally{submit.disabled=false;}
