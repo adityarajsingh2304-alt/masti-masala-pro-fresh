@@ -94,6 +94,32 @@ jobs:
           PY
       - name: Generate Android project
         run: npx cap add android
+      - name: Set Play Console version code and version name
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('android/app/build.gradle')
+          s = p.read_text()
+          m = re.search(r'defaultConfig\\s*\\{', s)
+          if not m:
+              raise SystemExit('Could not find Android defaultConfig block')
+          start = m.end()
+          depth = 1
+          i = start
+          while i < len(s) and depth:
+              if s[i] == '{': depth += 1
+              elif s[i] == '}': depth -= 1
+              i += 1
+          block = s[m.start():i]
+          block, c1 = re.subn(r'versionCode\\s+\\d+', 'versionCode 2', block, count=1)
+          block, c2 = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.0.1"', block, count=1)
+          if c1 != 1 or c2 != 1:
+              raise SystemExit(f'Could not safely set versionCode/versionName (code={c1}, name={c2})')
+          s = s[:m.start()] + block + s[i:]
+          p.write_text(s)
+          print('Configured versionCode=2, versionName=1.0.1')
+          PY
       - name: Configure Maven Central mirror for Android dependencies
         run: |
           python3 - <<'PY'
