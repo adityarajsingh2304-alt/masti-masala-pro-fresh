@@ -104,7 +104,7 @@ jobs:
               raise SystemExit(f'Expected exactly one MainActivity.java, found {len(files)}')
           p = files[0]
           old = p.read_text()
-          package = re.search(r'^package\\s+([\\w.]+);', old, re.M)
+          package = re.search(r'^package\s+([\w.]+);', old, re.M)
           if not package:
               raise SystemExit('Could not identify MainActivity package')
           content = f'''package {package.group(1)};
