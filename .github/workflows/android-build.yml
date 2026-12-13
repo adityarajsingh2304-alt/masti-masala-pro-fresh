@@ -88,12 +88,48 @@ jobs:
           index.write_text(s)
           sw = Path('www/sw.js')
           cache = sw.read_text()
-          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v202';", cache, count=1)
+          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v203';", cache, count=1)
           cache = re.sub(r"const SHELL=[[]([\\s\\S]*?)[]];", lambda m: "const SHELL=[" + m.group(1) + (", './play-billing.bundle.js'" if 'play-billing.bundle.js' not in m.group(1) else '') + (", './push-notifications.bundle.js'" if 'push-notifications.bundle.js' not in m.group(1) else '') + "];", cache, count=1)
           sw.write_text(cache)
           PY
       - name: Generate Android project
         run: npx cap add android
+      - name: Explicitly allow screenshots and screen recording in Android activity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          files = list(Path('android/app/src/main/java').rglob('MainActivity.java'))
+          if len(files) != 1:
+              raise SystemExit(f'Expected exactly one MainActivity.java, found {len(files)}')
+          p = files[0]
+          old = p.read_text()
+          package = re.search(r'^package\\s+([\\w.]+);', old, re.M)
+          if not package:
+              raise SystemExit('Could not identify MainActivity package')
+          content = f'''package {package.group(1)};
+
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {{
+              @Override
+              public void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+              }}
+
+              @Override
+              public void onResume() {{
+                  super.onResume();
+                  getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+              }}
+          }}
+          '''
+          p.write_text(content)
+          print(f'Updated {p}: FLAG_SECURE explicitly cleared in onCreate/onResume')
+          PY
       - name: Set Play Console version code and version name
         run: |
           python3 - <<'PY'
@@ -112,13 +148,13 @@ jobs:
               elif s[i] == '}': depth -= 1
               i += 1
           block = s[m.start():i]
-          block, c1 = re.subn(r'versionCode\s+\d+', 'versionCode 2', block, count=1)
-          block, c2 = re.subn(r'versionName\s+["\x27][^"\x27]+["\x27]', 'versionName "1.0.1"', block, count=1)
+          block, c1 = re.subn(r'versionCode\s+\d+', 'versionCode 3', block, count=1)
+          block, c2 = re.subn(r'versionName\s+["\x27][^"\x27]+["\x27]', 'versionName "1.0.2"', block, count=1)
           if c1 != 1 or c2 != 1:
               raise SystemExit(f'Could not safely set versionCode/versionName (code={c1}, name={c2})')
           s = s[:m.start()] + block + s[i:]
           p.write_text(s)
-          print('Configured versionCode=2, versionName=1.0.1')
+          print('Configured versionCode=3, versionName=1.0.2')
           PY
       - name: Configure Maven Central mirror for Android dependencies
         run: |
