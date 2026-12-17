@@ -2946,3 +2946,12 @@ label{color:#e9d8b5}
 .page-card #feedbackText{min-height:120px;resize:vertical;}
 .page-card #submitFeedbackButton{display:inline-flex;max-width:100%;margin-top:12px;white-space:normal;}
 .page-card #feedbackStatus{margin-top:14px;}
+
+
+/* VIP / SVIP live-room avatar frames */
+.video-live-host-avatar{position:relative;isolation:isolate;overflow:visible!important;border:2px solid #e8c56e;box-shadow:0 0 0 2px #24172e,0 0 12px #e6bd5c66;}
+.video-live-host-avatar img{border-radius:50%;overflow:hidden;}
+.video-live-host-avatar.frame-vip{border:2px solid #f5c95f;box-shadow:0 0 0 2px #5a3510,0 0 0 4px #f5c95f88,0 0 18px #ffca4d99;}
+.video-live-host-avatar.frame-vip:after{content:'VIP';position:absolute;right:-8px;bottom:-5px;padding:2px 5px;border:1px solid #ffe39b;border-radius:8px;background:linear-gradient(120deg,#f7d978,#b7791f);color:#271707;font:900 7px/1.2 Arial,sans-serif;letter-spacing:.5px;z-index:3;}
+.video-live-host-avatar.frame-svip{border:2px solid #d7a8ff;box-shadow:0 0 0 2px #35145b,0 0 0 4px #c78aff99,0 0 20px #a855f7cc;}
+.video-live-host-avatar.frame-svip:after{content:'SVIP';position:absolute;right:-10px;bottom:-5px;padding:2px 5px;border:1px solid #ead0ff;border-radius:8px;background:linear-gradient(120deg,#e7c7ff,#8b35d5);color:#210d36;font:900 7px/1.2 Arial,sans-serif;letter-spacing:.35px;z-index:3;}
