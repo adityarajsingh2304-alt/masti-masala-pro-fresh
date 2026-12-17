@@ -2955,3 +2955,13 @@ label{color:#e9d8b5}
 .video-live-host-avatar.frame-vip:after{content:'VIP';position:absolute;right:-8px;bottom:-5px;padding:2px 5px;border:1px solid #ffe39b;border-radius:8px;background:linear-gradient(120deg,#f7d978,#b7791f);color:#271707;font:900 7px/1.2 Arial,sans-serif;letter-spacing:.5px;z-index:3;}
 .video-live-host-avatar.frame-svip{border:2px solid #d7a8ff;box-shadow:0 0 0 2px #35145b,0 0 0 4px #c78aff99,0 0 20px #a855f7cc;}
 .video-live-host-avatar.frame-svip:after{content:'SVIP';position:absolute;right:-10px;bottom:-5px;padding:2px 5px;border:1px solid #ead0ff;border-radius:8px;background:linear-gradient(120deg,#e7c7ff,#8b35d5);color:#210d36;font:900 7px/1.2 Arial,sans-serif;letter-spacing:.35px;z-index:3;}
+
+/* Level 7+ Royal Entry and message frame in Live chat */
+.live-chat-line.royal-message-frame{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:5px 0;padding:7px 10px;border:1px solid #e9c76b;border-radius:13px;background:linear-gradient(115deg,#3a260fdd,#17101feF 68%,#3b2450dd);box-shadow:0 0 0 1px #f5d98b33,0 0 13px #dcae4b33,inset 0 0 12px #f4d37a12;}
+.live-chat-line.royal-message-frame>b{color:#ffe6a3;text-shadow:0 0 8px #d49a3c88;}
+.live-chat-line.royal-message-frame>span{flex:1 1 100%;color:#fff5d9;}
+.royal-level-tag{display:inline-flex;align-items:center;margin-left:6px;padding:2px 6px;border:1px solid #f6d77f;border-radius:10px;background:linear-gradient(120deg,#ffe8a1,#b87920);color:#291707;font-size:9px;font-style:normal;font-weight:900;letter-spacing:.35px;}
+.royal-entry-banner{flex:1 1 100%;display:block;padding:4px 7px;border-radius:8px;background:linear-gradient(90deg,#f8d879,#b77b25,#f8d879);color:#241605;text-align:center;font-size:10px;font-weight:1000;letter-spacing:1.2px;animation:royalEntryFlash 1.2s ease-out 2;}
+.live-chat-line.royal-entry-trigger{animation:royalEntryGlow 1.5s ease-out 1;}
+@keyframes royalEntryFlash{0%{opacity:.25;transform:scale(.96);filter:brightness(1.4)}45%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:scale(1);filter:none}}
+@keyframes royalEntryGlow{0%{box-shadow:0 0 0 0 #f6d77f99}100%{box-shadow:0 0 16px 2px #dba84222}}
