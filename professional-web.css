@@ -1,0 +1,86 @@
+/* Masti Masala Pro — professional desktop web experience.
+   Scoped to desktop so the Capacitor/mobile app keeps its existing layout. */
+@media (min-width: 760px) {
+  :root {
+    --bg:#09080d; --card:#15131b; --ink:#f7f1e6; --muted:#a9a1b2;
+    --pink:#211b27; --line:#302938; --orange:#d7a84d; --gold:#f0ca72;
+    --purple:#9b75c9; --blue:#7ba9d9; --green:#64b98b;
+  }
+  html,body { min-height:100%; background:#09080d!important; color:#f7f1e6!important; }
+  body { background:radial-gradient(ellipse at 75% -15%,#33233b 0,transparent 42%),#09080d!important; }
+  .phone-app {
+    width:100%; max-width:none; min-height:100vh; margin:0; padding:0 0 0 236px;
+    overflow:visible; background:transparent; box-shadow:none;
+  }
+  .topbar {
+    position:sticky; top:0; height:76px; padding:0 42px 0 266px;
+    margin-left:-236px; width:calc(100% + 236px); justify-content:flex-end;
+    gap:28px; background:rgba(12,10,16,.9); border-bottom:1px solid #292330;
+    backdrop-filter:blur(18px); z-index:20;
+  }
+  .topbar .brand-mark { position:absolute; left:30px; width:38px; height:38px; }
+  .topbar h1 { position:absolute; left:80px; font:700 20px/1.2 Arial,sans-serif; letter-spacing:.2px; color:#f8edda; }
+  .topbar button { color:#e9d9b9!important; }
+  .top-right { gap:20px; }
+  .top-right button { width:42px; height:42px; border:1px solid #3b3042!important; border-radius:14px; background:#17131d!important; }
+  .screen {
+    width:min(100%,1600px); min-height:calc(100vh - 76px); margin:0 auto;
+    padding:30px clamp(24px,4vw,64px) 60px; color:#f7f1e6;
+  }
+  .bottom-nav {
+    position:fixed; z-index:30; left:0; top:0; bottom:0; transform:none;
+    width:236px; height:100vh; padding:105px 18px 24px; padding-bottom:24px;
+    flex-direction:column; justify-content:flex-start; align-items:stretch; gap:9px;
+    background:rgba(15,12,19,.98); border-top:0; border-right:1px solid #302738;
+  }
+  .bottom-nav:before {
+    content:"MASTI MASALA PRO"; position:absolute; top:35px; left:25px;
+    color:#f0ca72; font-size:13px; font-weight:900; letter-spacing:1.5px;
+  }
+  .bottom-nav button {
+    min-height:52px; width:100%; padding:0 17px; border-radius:14px;
+    flex-direction:row; justify-content:flex-start; gap:15px; text-align:left;
+    color:#a9a1b2; font-size:21px; transition:background .18s ease,color .18s ease;
+  }
+  .bottom-nav button small { font-size:14px; font-weight:650; }
+  .bottom-nav button.active,.bottom-nav button:hover {
+    color:#f3cf7c; background:linear-gradient(100deg,#332638,#211a29);
+  }
+  .page-card,.auth-card,.owner-card,.admin-application {
+    background:#15121b!important; color:#f7f1e6!important;
+    border:1px solid #332a3a!important; border-radius:20px!important;
+    box-shadow:0 14px 38px #0005;
+  }
+  .page-card { padding:24px; margin:16px 0; }
+  .page-card h2,.page-card h3 { color:#f3d58f; font-size:20px; }
+  .page-card p,.owner-muted,.reference-creator-meta>small { color:#aaa1b2!important; }
+  .reference-creator-grid { grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:18px!important; }
+  .reference-creator-card { border:1px solid #352a3b!important; border-radius:18px!important; background:#15121b!important; }
+  .reference-creator-photo { height:clamp(230px,24vw,360px)!important; }
+  .reference-creator-meta { padding:13px!important; }
+  .reference-creator-meta>b { font-size:14px!important; }
+  .reference-creator-meta>small { font-size:11px!important; }
+  .reference-creator-actions button,.pill-btn {
+    border:1px solid #4a3a4c!important; border-radius:12px!important;
+    background:#251d2b!important; color:#f1d58e!important; padding:9px 13px!important;
+  }
+  .reference-watch,.auth-submit { background:linear-gradient(110deg,#f1d58c,#c99a48)!important; color:#24180a!important; }
+  .feed-tabs { color:#c9bdcf; gap:28px; font-size:14px; }
+  .feed-tabs span:first-child { color:#f0ca72!important; border-color:#f0ca72!important; }
+  .auth-gate { background:rgba(7,6,10,.94)!important; backdrop-filter:blur(14px); }
+  .auth-card { width:min(100%,460px)!important; padding:36px!important; }
+  .auth-card h2 { color:#f4d78e; }
+  .auth-card input,.auth-card select { background:#0e0c12!important; color:#fff!important; border:1px solid #413448!important; }
+  .auth-tabs { background:#211a27!important; }
+  .auth-tabs button.selected { background:#3a2a3b!important; color:#f3d58f!important; }
+  .auth-subtitle,.auth-foot,.auth-message { color:#b8adbd!important; }
+  .toast { z-index:100!important; }
+}
+@media (min-width: 760px) and (max-width: 1050px) {
+  .reference-creator-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  .screen { padding-left:24px; padding-right:24px; }
+}
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .reference-creator-card { transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+  .reference-creator-card:hover { transform:translateY(-4px); border-color:#92734b!important; box-shadow:0 18px 38px #0008; }
+}
