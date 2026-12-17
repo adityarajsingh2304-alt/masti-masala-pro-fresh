@@ -2990,3 +2990,48 @@ label{color:#e9d8b5}
 .party-room-luxury{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 10%,#49224c,#130d1b 55%,#08070c);min-height:100%;padding-bottom:18px}.party-room-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 30%,#b45a9b18,transparent 32%),radial-gradient(circle at 90% 45%,#e3b14b15,transparent 30%)}
 .party-room-luxury .party-room-top{border-bottom:1px solid #d1a85c55;background:#110b19d9;backdrop-filter:blur(12px)}.party-room-luxury .party-room-hostline{margin:14px;border:1px solid #9b744b;border-radius:16px;background:linear-gradient(110deg,#38223c,#1a1220);padding:13px;box-shadow:0 8px 20px #0005}.party-room-luxury .party-seat-grid{margin:14px;padding:15px;border:1px solid #856447;border-radius:20px;background:linear-gradient(145deg,#25172d,#100c16);gap:12px}.party-room-luxury .party-seat{border:1px solid #8d6a4c;border-radius:16px;background:radial-gradient(circle at 50% 20%,#56345a,#1a1121 70%);min-height:94px;box-shadow:inset 0 0 20px #d9a74b10}.party-room-luxury .party-room-chat-preview{margin:14px;border:1px solid #76583e;border-radius:16px;background:#100b17e8;padding:13px}.party-room-luxury .party-room-giftbar{margin:12px 14px;padding:9px;border:1px solid #9b744b;border-radius:15px;background:#211629;display:flex;justify-content:space-around}.party-room-luxury .party-room-giftbar button{border:1px solid #6e4f3b;border-radius:12px;background:linear-gradient(145deg,#35243c,#17101c);color:#ffe9b8;padding:8px 11px}.party-room-luxury .party-room-controls{position:sticky;bottom:0;margin:14px;padding:12px;border:1px solid #987347;border-radius:18px;background:#120d1beF;box-shadow:0 0 25px #0009}
 @media(max-width:390px){.party-discovery-grid{gap:8px}.party-card-body{padding:9px}.party-card-body>b{font-size:13px}}
+
+
+/* HiiClub-inspired premium party room finish */
+.party-reference-room{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% -12%,#7960db 0%,#35277f 27%,#17113e 62%,#090817 100%);padding-bottom:calc(18px + env(safe-area-inset-bottom));}
+.party-room-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 30%,#f3c65c20,transparent 24%),radial-gradient(circle at 90% 45%,#c06bff1b,transparent 28%);}
+.party-room-top{position:sticky;top:0;z-index:4;padding:8px 2px 13px;background:linear-gradient(180deg,#17113eeF,#17113eaa);backdrop-filter:blur(14px);}
+.party-room-top>button{width:38px;height:38px;border:1px solid #e5cf8b55;background:linear-gradient(145deg,#ffffff25,#ffffff08);box-shadow:0 5px 18px #0005;}
+.party-room-top b{font-family:Georgia,serif;font-size:15px;color:#fff0cf;}
+.party-room-live{padding:6px 10px;border:1px solid #ff9ba955;border-radius:20px;background:#6d173b88;box-shadow:0 0 18px #ff4c8a22;}
+.party-room-hostline{margin:13px 0 8px;padding:13px;border:1px solid #e6c76a66;border-radius:18px;background:linear-gradient(110deg,#49356dbb,#24194fdd 58%,#5a3a4c99);box-shadow:inset 0 1px #ffffff1c,0 10px 24px #0004;}
+.party-room-hostline>span{width:44px;height:44px;border:1px solid #f2d58a99;background:radial-gradient(circle,#9a6cc6,#42286f);box-shadow:0 0 20px #d9a8ff33;}
+.party-room-hostline b{font:700 14px Georgia,serif;color:#fff0ce;}
+.party-room-hostline small{font-size:10px;color:#e1d4ff;}
+.party-room-hostline button{border-color:#f0d28a;background:linear-gradient(120deg,#ffe7a5,#c98c2c);color:#38200d;font-weight:900;}
+.party-seat-grid{gap:13px 10px;padding:18px 2px 20px;}
+.party-seat{position:relative;min-height:98px;border-color:#b7a4ff66;border-radius:18px;background:linear-gradient(150deg,#6b54bd99,#21184dcc 70%);box-shadow:inset 0 1px #ffffff18,0 8px 18px #0003;transition:transform .18s ease,border-color .18s ease;}
+.party-seat.occupied{border-color:#f4d58a;background:linear-gradient(145deg,#7953a2,#352054);box-shadow:inset 0 1px #fff4,0 0 18px #e7c16a24;}
+.party-seat.occupied>span{width:48px;height:48px;border-color:#f5d88d;background:radial-gradient(circle,#7754a2,#30204f);box-shadow:0 0 16px #eac87538;}
+.party-room-chat-preview{border-color:#bca8ff42;border-radius:18px;background:linear-gradient(145deg,#17113ecc,#0d0a25ed);box-shadow:inset 0 1px #ffffff12,0 10px 24px #0003;}
+.party-room-chat-preview>b{font:700 13px Georgia,serif;color:#ffe9b8;}
+.party-room-chat-messages{max-height:170px;overflow:auto;}
+.party-room-chat-line{padding:7px 8px;border-bottom:1px solid #ffffff0d;}
+.party-room-chat-line b{color:#f3d48c;}
+.party-room-chat-form input{border:1px solid #a995e766;border-radius:24px;background:#08071bcc;color:#fff;}
+.party-room-chat-form button{border:1px solid #f3d68c;border-radius:22px;background:linear-gradient(120deg,#ffe7a5,#c98c2c);color:#321d0b;font-weight:900;}
+.party-room-giftbar{gap:8px;justify-content:space-between;padding:12px 10px;border-color:#e5c46c66;border-radius:18px;background:linear-gradient(120deg,#30204fdd,#17112fef);box-shadow:inset 0 1px #ffffff18,0 8px 22px #0004;}
+.party-room-giftbar button{display:flex;min-width:0;flex:1;flex-direction:column;align-items:center;gap:5px;padding:9px 3px;border:1px solid #d8bb7655;border-radius:13px;background:linear-gradient(145deg,#ffffff17,#ffffff05);color:#fff;font-size:24px;}
+.party-room-giftbar button small{font-size:9px;color:#f7d98f;font-weight:900;}
+#partyGiftStatus{padding:0 5px;color:#ead9ae;font-size:11px;}
+.party-music-panel{padding:13px;border:1px solid #a995e744;border-radius:17px;background:#17113dcc;}
+.party-music-panel>b{color:#ffe8b1;font-family:Georgia,serif;}
+.party-music-panel button{border:1px solid #e2c77a88;border-radius:20px;background:#ffffff12;color:#fff;padding:8px 12px;}
+.party-room-controls{z-index:5;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #d9c17b55;border-radius:19px;background:#100d2df2;box-shadow:0 -8px 28px #0005;backdrop-filter:blur(16px);}
+.party-room-controls button{border-color:#d8c27a44;border-radius:14px;background:linear-gradient(145deg,#ffffff18,#ffffff06);}
+.party-room-controls button[aria-pressed="true"]{border-color:#f2d58a;background:linear-gradient(145deg,#7c5ab4,#38225d);}
+.party-room-controls .leave-party-control{border-color:#e58a9c;background:linear-gradient(145deg,#8b355c,#4b183b);}
+.party-discovery-card{transition:transform .18s ease,box-shadow .18s ease;border-color:#c8a45c77;}
+.party-card-art{height:118px;}
+.party-card-art>span{font-size:52px;filter:drop-shadow(0 8px 14px #0009);}
+.party-card-art>i{color:#ffe6a1;text-shadow:0 0 14px #f2c35a;}
+.party-card-body{background:linear-gradient(160deg,#24172f,#100c17);}
+.party-card-body>b{font-family:Georgia,serif;color:#fff0cf;}
+.party-card-body button{background:linear-gradient(110deg,#ffe6a0,#c88a29);color:#321d0b;border:0;font-weight:900;}
+@media(hover:hover){.party-discovery-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0008;}.party-seat:not(.occupied):hover{border-color:#f1d28a;transform:translateY(-2px);}}
+@media(prefers-reduced-motion:reduce){.party-discovery-card,.party-seat{transition:none;}}
