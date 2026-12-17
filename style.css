@@ -2965,3 +2965,7 @@ label{color:#e9d8b5}
 .live-chat-line.royal-entry-trigger{animation:royalEntryGlow 1.5s ease-out 1;}
 @keyframes royalEntryFlash{0%{opacity:.25;transform:scale(.96);filter:brightness(1.4)}45%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:scale(1);filter:none}}
 @keyframes royalEntryGlow{0%{box-shadow:0 0 0 0 #f6d77f99}100%{box-shadow:0 0 16px 2px #dba84222}}
+
+.apk-download-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;border:1px solid #e4bd63;border-radius:12px;background:linear-gradient(135deg,#f4d77f,#bd7e20);color:#211407!important;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 12px #d49c3a33;}
+.apk-download-link:active{transform:scale(.97)}
+@media(min-width:700px){.apk-download-link{padding:9px 14px;font-size:13px}}
