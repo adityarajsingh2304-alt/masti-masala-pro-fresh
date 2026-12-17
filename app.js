@@ -475,25 +475,25 @@ function closeChatFeatureOverlays(){document.querySelectorAll('#chatGiftOverlay,
 async function openChatGiftPicker(){
  const overlay=document.getElementById('chatGiftOverlay'),grid=document.getElementById('chatGiftGrid'),balance=document.getElementById('chatGiftBalance'),status=document.getElementById('chatGiftStatus'),send=document.getElementById('chatSendGiftButton');
  if(!overlay||!grid)return;
- overlay.hidden=false;grid.innerHTML='Loading gifts…';if(status)status.textContent='Checking host availability…';chatSelectedGiftId=null;chatGiftRecipientLiveRoomId=null;
- if(send){send.disabled=true;send.textContent='Host offline';}
+ overlay.hidden=false;grid.innerHTML='Loading gifts…';if(status)status.textContent='Loading gift catalogue…';chatSelectedGiftId=null;chatGiftRecipientLiveRoomId=null;
+ if(send){send.disabled=true;send.textContent='Select a gift';}
  try{
   const c=window.mastiSupabase,u=await getCurrentUser();
   const [{data:gifts,error},{data:wallet,error:we},live]=await Promise.all([
    c.from('gift_catalog').select('id,name,emoji,gem_cost').eq('is_active',true).order('display_order'),
    c.from('gem_wallets').select('balance_gems').eq('user_id',u.id).maybeSingle(),
-   callLiveApi({action:'list_live'})
+   callLiveApi({action:'list_live'}).catch(()=>({rooms:[]}))
   ]);
   if(error)throw error;if(we)throw we;
   const room=(live.rooms||[]).find(x=>x.host_user_id===activeChatUser);
-  chatGiftRecipientLiveRoomId=room?.id||null;
+  chatGiftRecipientLiveRoomId=room?.id||'offline';
   if(balance)balance.textContent=Number(wallet?.balance_gems||0).toLocaleString('en-IN')+' Gems available';
-  grid.innerHTML=(gifts||[]).map(g=>'<button type="button" class="chat-gift-choice" data-chat-gift-pick="'+escapeUi(g.id)+'" '+(room?'':'disabled')+'><b>'+escapeUi(g.emoji||'🎁')+'</b><span>'+escapeUi(g.name)+'</span><small>'+Number(g.gem_cost).toLocaleString('en-IN')+' Gems</small></button>').join('')||'No gifts available';
-  if(status)status.textContent=room?'Host is LIVE. Select a gift to send.':'This member is offline. Gifts can be sent when they go LIVE.';
-  if(send){send.disabled=true;send.textContent=room?'Select a gift':'Host offline';}
+  grid.innerHTML=(gifts||[]).map(g=>'<button type="button" class="chat-gift-choice" data-chat-gift-pick="'+escapeUi(g.id)+'"><b>'+escapeUi(g.emoji||'🎁')+'</b><span>'+escapeUi(g.name)+'</span><small>'+Number(g.gem_cost).toLocaleString('en-IN')+' Gems</small></button>').join('')||'No gifts available';
+  if(status)status.textContent=room?'Host is LIVE. Select a gift to send.':'Host is offline. You can still send a profile gift; it will appear in their gifts inbox.';
+  if(send){send.disabled=true;send.textContent='Select a gift';}
  }catch(e){
   chatGiftRecipientLiveRoomId=null;grid.textContent=e.message||'Could not load gifts.';
-  if(status)status.textContent='Could not verify host availability. Please try again.';
+  if(status)status.textContent='Could not load gifts. Please try again.';
   if(send){send.disabled=true;send.textContent='Unavailable';}
  }
 }
@@ -502,23 +502,20 @@ async function sendChatGift(){
  if(!chatSelectedGiftId||!activeChatUser||!chatGiftRecipientLiveRoomId)return;
  if(send){send.disabled=true;send.textContent='Sending…';}
  try{
-  const live=await callLiveApi({action:'list_live'});
-  const room=(live.rooms||[]).find(x=>x.host_user_id===activeChatUser);
-  if(!room){chatGiftRecipientLiveRoomId=null;throw new Error('Host has gone offline. Your Gems have not been charged.');}
-  const c=window.mastiSupabase,u=await getCurrentUser(),key='chat-gift-'+crypto.randomUUID();
-  const {data,error}=await c.rpc('send_live_gift',{p_live_room_id:room.id,p_gift_id:chatSelectedGiftId,p_idempotency_key:key});
+  const c=window.mastiSupabase,u=await getCurrentUser(),key='profile-gift-'+crypto.randomUUID();
+  const {data,error}=await c.rpc('send_profile_gift',{p_host_user_id:activeChatUser,p_gift_id:chatSelectedGiftId,p_idempotency_key:key});
   if(error)throw error;
   const result=Array.isArray(data)?data[0]:data;
   if(!result?.event_id)throw new Error('Gift delivery could not be confirmed.');
   const {error:messageError}=await c.from('direct_messages').insert({sender_id:u.id,recipient_id:activeChatUser,body:'🎁 Sent '+result.gift_emoji+' '+result.gift_name+' · '+Number(result.gems_spent).toLocaleString('en-IN')+' Gems'});
   if(messageError)console.warn('Gift delivered but chat receipt could not be saved:',messageError);
-  if(status)status.textContent='Gift sent successfully!';
-  await loadChatThread();setTimeout(()=>{const o=document.getElementById('chatGiftOverlay');if(o)o.hidden=true;},700);
+  if(status)status.textContent='Gift sent! It is saved to the host profile, even when offline.';
+  await loadChatThread();setTimeout(()=>{const o=document.getElementById('chatGiftOverlay');if(o)o.hidden=true;},900);
  }catch(e){
   if(status)status.textContent=e.message||'Gift could not be sent.';
   say(e.message||'Gift could not be sent.');
  }finally{
-  if(send){send.textContent=chatGiftRecipientLiveRoomId?'Send Gift':'Host offline';send.disabled=!chatSelectedGiftId||!chatGiftRecipientLiveRoomId;}
+  if(send){send.textContent='Send Gift';send.disabled=!chatSelectedGiftId||!chatGiftRecipientLiveRoomId;}
  }
 }
 async function startChatVideoCall(){
