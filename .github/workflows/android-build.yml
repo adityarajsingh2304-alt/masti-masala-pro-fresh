@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -291,5 +291,18 @@ jobs:
             play-store-icon-512.png
           if-no-files-found: warn
           retention-days: 14
+      - name: Publish latest signed APK on GitHub Releases
+        if: success() && hashFiles('android/app/build/outputs/apk/release/app-release.apk') != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-android
+          name: Masti Masala Pro – Latest Android APK
+          body: "Latest signed Android APK build. Install on Android after reviewing the app's permissions and terms."
+          files: |
+            android/app/build/outputs/apk/release/app-release.apk
+          overwrite_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 # Rebuild trigger after configuring the four upload-key signing secrets.
