@@ -2928,3 +2928,21 @@ label{color:#e9d8b5}
 .close-friend-row.pending>span{color:#f2c76d}
 .close-friend-row.incoming{align-items:flex-start}
 .close-friend-note{display:block;margin-top:2px}
+
+
+/* Feedback form: keep every label and control in a clean vertical sequence. */
+.page-card #paymentIssueFields{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:18px 0 22px;width:100%;}
+.page-card #paymentIssueFields[hidden]{display:none!important;}
+.page-card #paymentIssueFields h3{margin:4px 0 8px;}
+.page-card #paymentIssueFields label,
+.page-card label[for="feedbackCategory"],
+.page-card label[for="feedbackText"]{display:block!important;width:100%;margin:12px 0 6px;float:none!important;}
+.page-card #paymentIssueFields input,
+.page-card #feedbackCategory,
+.page-card #feedbackText{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 10px!important;}
+.page-card #paymentScreenshot{padding:10px;min-height:48px;overflow:hidden;}
+.page-card #paymentIssueFields input[type="date"],
+.page-card #paymentIssueFields input[type="time"]{min-height:48px;}
+.page-card #feedbackText{min-height:120px;resize:vertical;}
+.page-card #submitFeedbackButton{display:inline-flex;max-width:100%;margin-top:12px;white-space:normal;}
+.page-card #feedbackStatus{margin-top:14px;}
