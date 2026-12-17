@@ -2969,3 +2969,6 @@ label{color:#e9d8b5}
 .apk-download-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;border:1px solid #e4bd63;border-radius:12px;background:linear-gradient(135deg,#f4d77f,#bd7e20);color:#211407!important;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 12px #d49c3a33;}
 .apk-download-link:active{transform:scale(.97)}
 @media(min-width:700px){.apk-download-link{padding:9px 14px;font-size:13px}}
+
+/* Direct UPI Gem recharge */
+.upi-submit-area{margin-top:12px;padding:12px;border:1px solid #8b6b35;border-radius:12px;background:#100b17}.upi-submit-area[hidden]{display:none}.upi-submit-area small{display:block;line-height:1.5;color:#d6c8df;margin-bottom:10px}.upi-submit-area label{display:block;font-size:13px;color:#f2dca9}.upi-submit-area input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border:1px solid #70552f;border-radius:9px;background:#09070d;color:#fff}.upi-submit-area button{width:100%;margin-top:10px}
