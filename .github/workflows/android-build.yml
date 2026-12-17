@@ -2,7 +2,7 @@ name: Build Masti Masala Pro Android
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, hiiclub-masti-final-integration]
     paths:
       - 'index.html'
       - 'app.js'
@@ -88,7 +88,7 @@ jobs:
           index.write_text(s)
           sw = Path('www/sw.js')
           cache = sw.read_text()
-          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v203';", cache, count=1)
+          cache = re.sub(r"const CACHE='[^']+';", "const CACHE='masti-masala-shell-v204';", cache, count=1)
           cache = re.sub(r"const SHELL=[[]([\\s\\S]*?)[]];", lambda m: "const SHELL=[" + m.group(1) + (", './play-billing.bundle.js'" if 'play-billing.bundle.js' not in m.group(1) else '') + (", './push-notifications.bundle.js'" if 'push-notifications.bundle.js' not in m.group(1) else '') + "];", cache, count=1)
           sw.write_text(cache)
           PY
@@ -148,8 +148,8 @@ jobs:
               elif s[i] == '}': depth -= 1
               i += 1
           block = s[m.start():i]
-          block, c1 = re.subn(r'versionCode\s+\d+', 'versionCode 3', block, count=1)
-          block, c2 = re.subn(r'versionName\s+["\x27][^"\x27]+["\x27]', 'versionName "1.0.2"', block, count=1)
+          block, c1 = re.subn(r'versionCode\s+\d+', 'versionCode 4', block, count=1)
+          block, c2 = re.subn(r'versionName\s+["\x27][^"\x27]+["\x27]', 'versionName "1.0.3"', block, count=1)
           if c1 != 1 or c2 != 1:
               raise SystemExit(f'Could not safely set versionCode/versionName (code={c1}, name={c2})')
           s = s[:m.start()] + block + s[i:]
