@@ -350,6 +350,50 @@ Deno.serve(async (req: Request) => {
         p_actor_user_id: user.id,
       });
       if (settlementError) throw settlementError;
+      if (call.status === "accepted") {
+        const { data: claimed, error: claimError } = await db.from("live_call_sessions")
+          .update({ summary_messages_sent_at: new Date().toISOString() })
+          .eq("id", sessionId).is("summary_messages_sent_at", null).select("id").maybeSingle();
+        if (claimError) throw claimError;
+        if (claimed) {
+          const [{ data: ledger, error: ledgerError }, { data: callerProfile, error: callerError },
+            { data: hostProfile, error: hostError }, { data: ownerProfile, error: ownerError }] = await Promise.all([
+            db.from("host_earnings_ledger").select("gross_gems,host_gems,duration_seconds").eq("call_id", sessionId).maybeSingle(),
+            db.from("profiles").select("display_name").eq("id", call.caller_user_id).maybeSingle(),
+            db.from("profiles").select("display_name").eq("id", call.host_user_id).maybeSingle(),
+            db.from("profiles").select("id,display_name").eq("is_owner", true).maybeSingle(),
+          ]);
+          if (ledgerError) throw ledgerError;
+          if (callerError) throw callerError;
+          if (hostError) throw hostError;
+          if (ownerError) throw ownerError;
+          const duration = Math.max(0, Number(ledger?.duration_seconds ?? 0));
+          const durationLabel = duration >= 3600
+            ? `${Math.floor(duration/3600)}h ${Math.floor((duration%3600)/60)}m ${duration%60}s`
+            : `${Math.floor(duration/60)}m ${duration%60}s`;
+          const callerName = String(callerProfile?.display_name ?? "User");
+          const hostName = String(hostProfile?.display_name ?? "Host");
+          const gross = Number(ledger?.gross_gems ?? settlement?.billed_gems ?? 0);
+          const earned = Number(ledger?.host_gems ?? settlement?.host_gems ?? 0);
+          const ownerId = ownerProfile?.id ?? "0b239fc0-931b-4fb1-98a9-0b88e4ec8eed";
+          const ownerName = String(ownerProfile?.display_name ?? "Adi_2304");
+          const messages = [
+            { sender_id: ownerId, recipient_id: call.host_user_id,
+              body: `SYSTEM • 1-to-1 Call Summary\nUser: ${callerName}\nCall duration: ${durationLabel}\nYou earned: ${earned.toLocaleString("en-IN")} Gems.` },
+            { sender_id: ownerId, recipient_id: call.caller_user_id,
+              body: `SYSTEM • 1-to-1 Call Summary\nHost: ${hostName}\nCall duration: ${durationLabel}\nGems used: ${gross.toLocaleString("en-IN")} Gems.` },
+            { sender_id: ownerId, recipient_id: call.host_user_id,
+              body: `💛 ${ownerName}: ${callerName} ke saath aapki mulaqat khushiyon bhari rahi ho. Aapki mehnat aur muskurahat yunhi chamakti rahe. Apna khayal rakhiye! 🌸` },
+            { sender_id: ownerId, recipient_id: call.caller_user_id,
+              body: `💛 ${ownerName}: Umeed hai ${hostName} ke saath aapka waqt achha guzra. Muskurate rahiye, khush rahiye aur apna khayal rakhiye! 🌷` },
+          ];
+          const { error: messageError } = await db.from("direct_messages").insert(messages);
+          if (messageError) {
+            await db.from("live_call_sessions").update({ summary_messages_sent_at: null }).eq("id", sessionId);
+            throw messageError;
+          }
+        }
+      }
       const { data: resumed, error: resumeError } = await db.from("public_live_rooms")
         .update({ status: "live", updated_at: new Date().toISOString() }).eq("id", call.public_live_room_id)
         .eq("host_user_id", call.host_user_id).eq("status", "paused_for_private_call").select("id").maybeSingle();
