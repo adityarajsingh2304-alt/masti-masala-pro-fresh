@@ -2191,3 +2191,19 @@ async function loadHomeCreators(){
   }).join('');
  }catch(e){node.innerHTML='<div class="home-no-creators"><b>Creator list unavailable</b><small>'+escapeLiveText(e.message||'Please try again later.')+'</small></div>';}
 }
+
+
+// v177 — ensure the initial Discover screen is rendered on fresh app startup.
+(function initMastiMasalaHome(){
+  const start=()=>{
+    try {
+      if (typeof render === 'function' && document.getElementById('screen')) render('feed');
+    } catch (error) {
+      console.error('Masti Masala Pro startup render failed:', error);
+      const root=document.getElementById('screen');
+      if(root) root.innerHTML='<div class="home-no-creators"><b>Discover could not load</b><small>Please close and reopen the app. If this continues, contact support.</small></div>';
+    }
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
