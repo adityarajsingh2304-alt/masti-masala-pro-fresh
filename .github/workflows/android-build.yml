@@ -139,7 +139,10 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
+          import os, re
+          run = int(os.environ['GITHUB_RUN_NUMBER'])
+          version_code = 2000 + run
+          version_name = f"2.0.{run}"
           p = Path('android/app/build.gradle')
           s = p.read_text()
           m = re.search(r'defaultConfig\s*\{', s)
@@ -153,13 +156,13 @@ jobs:
               elif s[i] == '}': depth -= 1
               i += 1
           block = s[m.start():i]
-          block, c1 = re.subn(r'versionCode\s+\d+', 'versionCode 3', block, count=1)
-          block, c2 = re.subn(r'versionName\s+["\x27][^"\x27]+["\x27]', 'versionName "1.0.2"', block, count=1)
+          block, c1 = re.subn(r'versionCode\s+\d+', f'versionCode {version_code}', block, count=1)
+          block, c2 = re.subn(r'versionName\s+["\x27][^"\x27]+["\x27]', f'versionName "{version_name}"', block, count=1)
           if c1 != 1 or c2 != 1:
               raise SystemExit(f'Could not safely set versionCode/versionName (code={c1}, name={c2})')
           s = s[:m.start()] + block + s[i:]
           p.write_text(s)
-          print('Configured versionCode=3, versionName=1.0.2')
+          print(f'Configured versionCode={version_code}, versionName={version_name}')
           PY
       - name: Configure Maven Central mirror for Android dependencies
         run: |
