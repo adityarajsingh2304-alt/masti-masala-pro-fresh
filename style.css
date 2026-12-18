@@ -3290,3 +3290,20 @@ body.live-room-open .host-live-stage-full>#hostLiveFiltersPanel,
 body.live-room-open .host-live-stage-full>#hostLiveGameOverlay{
   position:absolute!important;z-index:30!important;
 }
+
+/* WhatsApp-inspired full-screen 1-to-1 video call for host and user */
+.whatsapp-call-screen[hidden]{display:none!important}
+.whatsapp-call-screen{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#080d12!important;color:#fff!important;display:block!important}
+.whatsapp-call-screen .wa-call-remote{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:#101820!important;overflow:hidden!important}
+.whatsapp-call-screen .wa-call-remote video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;background:#101820!important}
+.whatsapp-call-screen .wa-call-peer-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#d9e1e8;background:#111b24;pointer-events:none}
+.whatsapp-call-screen .wa-call-top{position:absolute!important;top:calc(env(safe-area-inset-top) + 8px)!important;left:12px!important;right:12px!important;z-index:20!important;display:flex!important;align-items:center!important;gap:12px!important;padding:12px 14px!important;border-radius:18px!important;background:rgba(5,12,18,.55)!important;backdrop-filter:blur(14px)!important}
+.whatsapp-call-screen .wa-call-top>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.whatsapp-call-screen .wa-call-top b{font-size:15px;color:#fff}
+.whatsapp-call-screen .wa-call-top small,.whatsapp-call-screen .wa-call-duration{font-size:12px;color:#d0d8df}
+.whatsapp-call-screen .wa-call-back{width:38px;height:38px;border:0;border-radius:50%;background:#ffffff20;color:white;font-size:28px}
+.whatsapp-call-screen .wa-call-self{position:absolute!important;right:16px!important;top:calc(env(safe-area-inset-top) + 78px)!important;width:clamp(104px,28vw,142px)!important;aspect-ratio:3/4!important;height:auto!important;object-fit:cover!important;object-position:center!important;border:2px solid #ffffffaa!important;border-radius:18px!important;z-index:22!important;background:#202a33!important;box-shadow:0 5px 20px #0008!important}
+.whatsapp-call-screen .wa-call-controls{position:absolute!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 16px)!important;z-index:25!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:15px 8px!important;border-radius:28px!important;background:rgba(12,23,31,.88)!important;backdrop-filter:blur(18px)!important}
+.whatsapp-call-screen .wa-call-controls button{min-width:40px!important;height:54px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:17px!important;background:#34434d!important;color:white!important;font-size:19px!important;padding:5px!important;flex:1!important}
+.whatsapp-call-screen .wa-call-controls button small{font-size:10px!important;color:#e4ebef!important}
+.whatsapp-call-screen .wa-call-controls .wa-call-end{background:#e53945!important;max-width:64px!important;border-radius:22px!important}
