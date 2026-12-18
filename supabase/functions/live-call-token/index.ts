@@ -40,6 +40,9 @@ Deno.serve(async (req: Request) => {
       const { data: authUser, error: authUserError } = await db.auth.admin.getUserById(userId);
       if (authUserError) throw authUserError;
       if (["admin", "owner"].includes(String(authUser.user?.app_metadata?.role ?? ""))) return true;
+      const { data: profile, error: profileError } = await db.from("profiles").select("is_owner").eq("id", userId).maybeSingle();
+      if (profileError) throw profileError;
+      if (profile?.is_owner === true) return true;
       const { data, error } = await db.from("host_applications").select("user_id,application_status,verification_status,gender")
         .eq("user_id", userId).maybeSingle();
       if (error) throw error;
