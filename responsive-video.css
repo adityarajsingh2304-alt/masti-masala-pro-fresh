@@ -249,3 +249,19 @@ body .private-call-video video:not(#privateLocalVideo):not(#viewerPrivateLocalVi
   object-position:center center!important;
   background:#050505!important;
 }
+
+
+/* v221: immersive full-screen framing for live broadcasts and private calls.
+   Fill the portrait stage without stretching; the browser crops only the overflow.
+   Self-view thumbnails keep their existing cover framing. */
+body.live-room-open .host-live-stage-full>video,
+body.live-room-open .host-live-stage-full video#hostLiveVideo,
+body .host-live-stage:not(.host-live-stage-full)>video,
+body .host-dashboard-preview #hostLiveStage>video,
+body .video-reference-stage>video,
+body .global-private-call #privateRemoteVideo,
+body .private-call-video video:not(#privateLocalVideo):not(#viewerPrivateLocalVideo) {
+  object-fit:cover!important;
+  object-position:center center!important;
+  background:#050505!important;
+}
