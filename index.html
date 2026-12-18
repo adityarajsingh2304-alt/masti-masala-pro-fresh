@@ -1,13 +1,70 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0a16"><meta name="description" content="Meet creators, discover live rooms, connect through video calls and chat on Masti Masala Pro."><meta name="color-scheme" content="dark"><title>Masti Masala Pro | Live, Chat & Connect</title><link rel="icon" type="image/svg+xml" href="brand-logo.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css?v197"><link rel="stylesheet" href="professional-web.css?v1"><link rel="stylesheet" href="profile-welcome.css?v1"><link rel="stylesheet" href="hiiclub-ui.css?v5"><link rel="stylesheet" href="responsive-video.css?v14"><!-- Android screenshot support build refresh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0815">\n<meta name="canonical" content="https://mastimasalapro.com/">\n<link rel="canonical" href="https://mastimasalapro.com/">
+<meta name="description" content="Official Masti Masala Pro portal. Download the Android app, discover live video, private calls, gifts and apply to become a verified host.">
+<title>Masti Masala Pro | Official Live &amp; Creator Platform</title>
+<link rel="icon" type="image/svg+xml" href="./brand-logo.svg">
+<link rel="stylesheet" href="./agency-site.css?v1">
 </head>
-<body><div class="phone-app">
-<header class="topbar"><button class="back" id="backBtn" hidden>‹</button><img class="brand-mark" src="brand-logo.svg" alt="Masti Masala Pro logo" onerror="this.onerror=null;this.src='brand-logo.svg'"><h1 id="pageTitle">For You</h1><div class="top-right"><button id="installAppBtn" hidden aria-label="Install app">↓</button><button id="searchBtn" aria-label="Search">⌕</button><button id="topCoin">✦</button></div></header>
-<div class="site-quick-links"><a class="site-host-link" href="./agency.html">Host Program <span>›</span></a><a id="apkDownloadLink" class="site-download-link" href="https://github.com/adityarajsingh2304-alt/masti-masala-pro-fresh/releases/download/latest-android/app-release.apk" download aria-label="Download latest Android APK">⬇ Download APK</a></div><main id="screen" class="screen"></main>
-<nav class="bottom-nav">
-<button data-tab="feed" class="active"><span>🔥</span><small>Discover</small></button>
-<button data-tab="follow"><span>💗</span><small>Follow</small></button>
-<button data-tab="game"><span>🎮</span><small>Games</small></button>
-<button data-tab="messages"><span>💬</span><small>Chat</small></button>
-<button data-tab="me"><span>👤</span><small>Me</small></button>
-</nav></div><section id="authGate" class="auth-gate" hidden><div class="auth-card"><img class="auth-logo-image" src="brand-logo.svg" alt="Masti Masala Pro"><p class="auth-kicker">WELCOME TO</p><h2>Masti Masala Pro</h2><p class="auth-subtitle">Connect, chat and share good vibes.</p><div class="auth-tabs"><button id="loginTab" class="selected" type="button">Log In</button><button id="signupTab" type="button">Sign Up</button></div><form id="authForm"><div id="signupAccountType" hidden><label for="signupDob">Date of Birth</label><input id="signupDob" type="date" min="1900-01-01" required><label for="signupGender">Gender</label><select id="signupGender" required><option value="">Select gender</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select><small>Masti Masala Pro is strictly for adults aged 18 and over. Your date of birth is checked for 18+ eligibility. Enter your real date of birth; false information may lead to account restriction. This self-declaration is not identity-document verification. Only female accounts can apply to become a host; host access also requires identity and admin verification.</small><label class="adult-confirm-row"><input id="signupAdultTerms" type="checkbox" required> I confirm that I am at least 18 years old and agree to the <a href="./terms-and-conditions.html" target="_blank" rel="noopener">Terms</a>, <a href="./community-guidelines.html" target="_blank" rel="noopener">Community Guidelines</a> and <a href="./privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>, and I agree to follow the <a href="./child-safety-standards.html" target="_blank" rel="noopener">Child Safety Standards</a>.</label></div><label for="authEmail">Email address</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required><label for="authPassword">Password</label><input id="authPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" required><button id="authSubmit" class="auth-submit" type="submit">Log In</button><button id="forgotPasswordLink" class="forgot-password-link" type="button">Forgot password?</button></form><div id="loginAgeCheck" class="login-age-check" hidden><h3>Confirm your age</h3><p>This existing account needs your real date of birth for an 18+ eligibility check before access can continue. This is a self-declaration, not identity-document verification.</p><label for="loginDob">Date of birth</label><input id="loginDob" type="date" min="1900-01-01"><button id="confirmLoginAge" class="auth-submit" type="button">Confirm 18+ eligibility</button></div><p id="authMessage" class="auth-message" aria-live="polite"></p><p class="auth-foot">By continuing, you agree to use the app respectfully.</p></div></section><div id="toast" class="toast"></div><div id="incomingCallPanel" class="incoming-call-panel global-incoming-call" hidden><h3>📹 Incoming private video call</h3><div id="incomingCallList"></div></div><section id="privateCallPanel" class="global-private-call" hidden><div class="global-private-call-card"><div class="global-private-call-title">🔒 Private video call</div><div id="privateCallStatus">Connecting securely…</div><div class="private-call-timer" id="hostPrivateCallTimer">00:00</div><div class="viewer-call-controls host-private-call-controls"><button type="button" class="pill-btn" id="hostPrivateMicToggle">🎙 Mic On</button><button type="button" class="pill-btn" id="hostPrivateCameraToggle">📷 Camera On</button><button type="button" class="pill-btn" id="hostPrivateSwitchCamera">🔄 Flip</button></div><div class="private-call-video"><video id="privateRemoteVideo" autoplay playsinline></video><video id="privateLocalVideo" autoplay playsinline muted></video></div><button id="endPrivateCall" class="pill-btn owner-danger" type="button">End call</button></div></section><script>(function(){const installed=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());if(installed){const link=document.getElementById("apkDownloadLink");if(link)link.remove();}})();</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js?v227"></script><script src="profile-welcome.js?v1"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
+<body>
+<header class="agency-header">
+  <a class="brand" href="./" aria-label="Masti Masala Pro home"><img src="./brand-logo.svg" alt=""><span>Masti Masala <b>PRO</b></span></a>
+  <nav><a href="#host-program">Host Program</a><a href="#how-it-works">How it works</a><a href="#safety">Safety</a><a href="./app.html">Open App</a></nav>
+  <a class="header-download" href="https://github.com/adityarajsingh2304-alt/masti-masala-pro-fresh/releases/latest/download/app-release.apk">↓ <span>Download APK</span></a>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy">
+  <span class="eyebrow"><i></i> OFFICIAL MASTI MASALA PRO</span>
+  <h1>Go Live.<br><em>Connect. Earn.</em></h1>
+  <p class="hero-lead">A place to meet creators, enjoy live moments and build your own audience. Join the Masti Masala Pro host program directly — with one owner-managed platform and no outside agency middlemen.</p>
+  <div class="hero-actions">
+   <a class="button button-gold" href="https://github.com/adityarajsingh2304-alt/masti-masala-pro-fresh/releases/latest/download/app-release.apk">⬇ Download Android APK</a>
+   <a class="button button-outline" href="./app.html">Open Masti Masala Pro <span>↗</span></a>
+  </div>
+  <div class="hero-notes"><span>✓ Official Android build</span><span>✓ Direct host support</span><span>✓ Secure account access</span></div>
+ </div>
+ <div class="hero-art">
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <div class="phone-card">
+   <div class="phone-top"><span>MASTI MASALA</span><span class="live-pill">● LIVE</span></div>
+   <div class="phone-screen"><img src="./brand-logo.svg" alt="Masti Masala Pro"><div class="phone-caption"><b>Your moment. Your audience.</b><small>Live video · Private calls · Gifts</small></div></div>
+   <div class="phone-bottom"><span>◉</span><span>♡</span><span>✦</span><span>▤</span></div>
+  </div>
+  <div class="floating-tag tag-top"><span>✦</span><div><b>Creator-first</b><small>Host program</small></div></div>
+  <div class="floating-tag tag-bottom"><span>◉</span><div><b>Live connection</b><small>Real-time video</small></div></div>
+ </div>
+</section>
+<section class="trust-strip"><div><b>01</b><span>One official platform</span></div><div><b>02</b><span>Owner-managed support</span></div><div><b>03</b><span>Clear host earnings ledger</span></div></section>
+<section class="section host-section" id="host-program">
+ <div class="section-heading"><span class="eyebrow">CREATOR OPPORTUNITY</span><h2>Become a <em>Masti Masala Pro Host</em></h2><p>Apply to host live sessions, connect with viewers and see eligible earnings in your account.</p></div>
+ <div class="host-grid">
+  <article class="host-card host-card-main"><span class="card-icon">✦</span><h3>Your host journey</h3><p>Apply through the official app. Your application is reviewed before host tools and earnings access are enabled.</p><a class="text-link" href="./app.html">Open host application <span>→</span></a></article>
+  <article class="host-card"><span class="card-icon">◷</span><h3>Host earnings</h3><p>Approved hosts can view eligible private-call, public Live gift and Party Room gift earnings in the in-app earnings area.</p><a class="text-link" href="./app.html">Open account <span>→</span></a></article>
+  <article class="host-card"><span class="card-icon">♧</span><h3>Direct support</h3><p>Connect with the platform owner for application, account and payout questions. No third-party agency is placed between you and the platform.</p><a class="text-link" href="mailto:mastimasalapro001@gmail.com">Contact support <span>→</span></a></article>
+ </div>
+ <p class="eligibility"><b>Host eligibility:</b> Applications are currently available to female accounts aged 18 or older. Identity verification and admin approval are required. Submitting an application does not automatically activate hosting or guarantee earnings.</p>
+</section>
+<section class="section steps-section" id="how-it-works">
+ <div class="section-heading"><span class="eyebrow">SIMPLE & CLEAR</span><h2>How the host process works</h2><p>Everything starts inside the official Masti Masala Pro app.</p></div>
+ <div class="steps-grid">
+  <article><b>01</b><h3>Create your account</h3><p>Register with your real details and complete the adult eligibility check.</p></article>
+  <article><b>02</b><h3>Apply to become a host</h3><p>Submit your display name and contact information in the host application screen.</p></article>
+  <article><b>03</b><h3>Complete verification</h3><p>Wait for identity checks and admin review. Host access is enabled only after approval.</p></article>
+  <article><b>04</b><h3>Go Live & track</h3><p>Use approved host tools and review eligible earnings and withdrawal status in your account.</p></article>
+ </div>
+</section>
+<section class="section app-section">
+ <div class="app-panel"><div><span class="eyebrow">GET THE OFFICIAL APP</span><h2>Take Masti Masala Pro with you.</h2><p>Install the latest Android release to access Live, private video calls, chat, gifts and your account features.</p><small>Android APK · Download from the official Masti Masala Pro release page.</small></div><a class="button button-gold" href="https://github.com/adityarajsingh2304-alt/masti-masala-pro-fresh/releases/latest/download/app-release.apk">↓ Download APK</a></div>
+</section>
+<section class="section safety-section" id="safety">
+ <div class="section-heading"><span class="eyebrow">TRUST & SAFETY</span><h2>Respect comes first.</h2><p>Masti Masala Pro requires adult accounts and uses application review, identity verification, moderation and reporting tools to support a safer community.</p></div>
+ <div class="safety-links"><a href="./community-guidelines.html">Community Guidelines ↗</a><a href="./child-safety-standards.html">Child Safety Standards ↗</a><a href="./privacy-policy.html">Privacy Policy ↗</a><a href="./terms-and-conditions.html">Terms & Conditions ↗</a></div>
+</section>
+</main>
+<footer class="agency-footer"><a class="brand" href="./"><img src="./brand-logo.svg" alt=""><span>Masti Masala <b>PRO</b></span></a><span>© 2026 Masti Masala Pro. All rights reserved.</span><a href="mailto:mastimasalapro001@gmail.com">Official Support</a></footer>
+</body>
+</html>
