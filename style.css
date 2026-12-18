@@ -3243,28 +3243,50 @@ body.live-room-open #privateCallPanel #privateLocalVideo,
 
 
 
-/* v214 — WhatsApp-style immersive full-screen host broadcast */
+
+
+/* v215 — definitive host Live layout: edge-to-edge camera with overlay controls */
 body.live-room-open .host-live-page{
- position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
- min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
- margin:0!important;padding:0!important;background:#000!important;
+  position:fixed!important;z-index:100!important;inset:0!important;
+  width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+  max-height:100dvh!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;background:#000!important;
 }
 body.live-room-open .host-live-stage-full{
- position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;
- min-height:100dvh!important;max-height:100dvh!important;aspect-ratio:auto!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- overflow:hidden!important;background:#000!important;display:block!important;
+  position:absolute!important;z-index:1!important;inset:0!important;
+  display:block!important;width:100vw!important;height:100dvh!important;
+  min-height:100dvh!important;max-height:100dvh!important;aspect-ratio:auto!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  overflow:hidden!important;background:#000!important;
 }
 body.live-room-open .host-live-stage-full>video#hostLiveVideo{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
- object-fit:cover!important;object-position:center center!important;
- transform:scaleX(-1)!important;transform-origin:center center!important;background:#000!important;
+  position:absolute!important;display:block!important;inset:0!important;
+  width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+  max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+  object-fit:cover!important;object-position:50% 50%!important;
+  transform:scaleX(-1)!important;clip-path:none!important;background:#000!important;
 }
-body.live-room-open .host-live-topline,
-body.live-room-open .host-live-hostlabel,
-body.live-room-open .host-live-bottom,
-body.live-room-open .host-live-chat-list{z-index:12!important}
-#hostLiveStage video#hostLiveVideo{
- transform:scaleX(-1)!important;object-fit:cover!important;object-position:center 35%!important;
+body.live-room-open .host-live-stage-full>.host-live-topline{
+  position:absolute!important;top:calc(env(safe-area-inset-top) + 12px)!important;
+  left:14px!important;right:14px!important;z-index:20!important;
+}
+body.live-room-open .host-live-stage-full>.host-live-hostlabel{
+  position:absolute!important;top:calc(env(safe-area-inset-top) + 68px)!important;
+  left:16px!important;z-index:20!important;
+}
+body.live-room-open .host-live-stage-full>.host-live-bottom{
+  position:absolute!important;left:12px!important;right:12px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 10px)!important;z-index:25!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  padding:12px!important;border:1px solid #ffffff2b!important;border-radius:22px!important;
+  background:linear-gradient(0deg,rgba(8,6,16,.96),rgba(8,6,16,.72))!important;
+}
+body.live-room-open .host-live-stage-full>.host-live-chat-list{
+  position:absolute!important;left:14px!important;right:14px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 170px)!important;z-index:18!important;
+}
+body.live-room-open .host-live-stage-full>#hostLivePauseOverlay,
+body.live-room-open .host-live-stage-full>#hostLiveFiltersPanel,
+body.live-room-open .host-live-stage-full>#hostLiveGameOverlay{
+  position:absolute!important;z-index:30!important;
 }
