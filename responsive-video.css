@@ -276,3 +276,55 @@ body.live-room-open .host-live-stage-full video#hostLiveVideo {
   object-position:center center!important;
   background:#050505!important;
 }
+
+
+/* v223: spacious two-row host Live controls; Games removed from toolbar. */
+body.live-room-open .host-live-bottom{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  gap:10px!important;
+  width:auto!important;
+  max-height:34dvh!important;
+  height:auto!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  padding:14px!important;
+  border:1px solid rgba(226,190,113,.28)!important;
+  border-radius:24px!important;
+  background:rgba(12,8,18,.88)!important;
+  box-shadow:0 10px 32px rgba(0,0,0,.32)!important;
+  backdrop-filter:blur(16px)!important;
+}
+body.live-room-open .host-live-bottom>button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:54px!important;
+  width:100%!important;
+  max-width:none!important;
+  padding:10px 6px!important;
+  border-radius:17px!important;
+  white-space:normal!important;
+  text-align:center!important;
+  line-height:1.2!important;
+  font-size:clamp(11px,3vw,14px)!important;
+}
+body.live-room-open .host-live-bottom>#hostLiveGamesButton{display:none!important}
+body.live-room-open .host-live-bottom>input{
+  grid-column:span 2!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:54px!important;
+  padding:0 14px!important;
+  border-radius:16px!important;
+}
+body.live-room-open .host-live-bottom>#hostLiveChatSend{grid-column:span 2!important}
+@media(max-width:380px){
+  body.live-room-open .host-live-bottom{gap:7px!important;padding:10px!important}
+  body.live-room-open .host-live-bottom>button{min-height:48px!important;font-size:11px!important}
+}
