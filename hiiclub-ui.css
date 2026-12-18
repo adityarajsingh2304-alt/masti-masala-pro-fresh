@@ -111,11 +111,6 @@ html,body{background:#0d0a16!important;color:var(--ink)!important}
 .video-me-monthly{background:linear-gradient(110deg,#2a1f0a,#5a3d0a)!important;border:1px solid #f5c45399!important;border-radius:22px!important;box-shadow:var(--club-shadow)!important}
 .video-me-monthly *{color:#ffe9a8!important}
 .service-icon{background:#2a1f45!important;color:var(--gold)!important;border:0!important;border-radius:16px!important}
-.me-agency-link{display:flex;align-items:center;gap:12px;margin:12px 0;padding:16px;border-radius:22px;background:linear-gradient(110deg,#5c0a2a,#b90d43 60%,#ed2458);color:#fff!important;text-decoration:none;box-shadow:0 12px 28px rgba(185,13,67,.35)}
-.me-agency-link b{display:block;font-size:15px;color:#fff}
-.me-agency-link small{display:block;font-size:11.5px;color:#ffd6e2;margin-top:3px}
-.me-agency-link span:first-child{font-size:26px}
-.me-agency-link i{margin-left:auto;font-style:normal;font-size:22px}
 
 /* Messages */
 .video-messages-page{color:var(--ink)!important;background:transparent!important}
