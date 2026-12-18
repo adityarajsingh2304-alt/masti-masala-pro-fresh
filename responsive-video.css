@@ -328,3 +328,34 @@ body.live-room-open .host-live-bottom>#hostLiveChatSend{grid-column:span 2!impor
   body.live-room-open .host-live-bottom{gap:7px!important;padding:10px!important}
   body.live-room-open .host-live-bottom>button{min-height:48px!important;font-size:11px!important}
 }
+
+
+/* v224: reliable host Live toolbar layout.
+   Target the actual host-live-page tree directly (not a body-state class).
+   Four compact controls on row one, three on row two, chat composer on row three. */
+#screen .host-live-page .host-live-stage-full .host-live-bottom{
+  position:absolute!important;left:clamp(12px,3vw,22px)!important;right:clamp(12px,3vw,22px)!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;z-index:30!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;
+  align-items:center!important;justify-items:stretch!important;gap:clamp(8px,2vw,12px)!important;
+  width:auto!important;max-height:none!important;height:auto!important;overflow:visible!important;
+  white-space:normal!important;padding:12px!important;border:1px solid rgba(226,190,113,.32)!important;
+  border-radius:22px!important;background:rgba(12,8,18,.90)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)!important;backdrop-filter:blur(16px)!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-bottom>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;flex:initial!important;
+  width:100%!important;min-width:0!important;max-width:none!important;min-height:48px!important;
+  padding:8px 4px!important;margin:0!important;border-radius:15px!important;white-space:nowrap!important;
+  text-align:center!important;font-size:clamp(10px,2.9vw,13px)!important;line-height:1.15!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-bottom>input{
+  grid-column:span 3!important;display:block!important;width:100%!important;min-width:0!important;
+  max-width:none!important;min-height:48px!important;margin:0!important;padding:0 12px!important;border-radius:15px!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-bottom>#hostLiveChatSend{grid-column:span 1!important}
+#screen .host-live-page .host-live-stage-full .host-live-bottom>#hostLiveGamesButton{display:none!important}
+@media(max-width:380px){
+ #screen .host-live-page .host-live-stage-full .host-live-bottom{gap:7px!important;padding:9px!important}
+ #screen .host-live-page .host-live-stage-full .host-live-bottom>button{min-height:44px!important;font-size:10px!important}
+}
