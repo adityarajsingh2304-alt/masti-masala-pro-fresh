@@ -4,3 +4,4 @@ www/
 package-lock.json
 play-store-icon-512.png
 .gradle/
+dist/
