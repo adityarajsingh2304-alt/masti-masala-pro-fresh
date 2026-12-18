@@ -210,7 +210,7 @@ Deno.serve(async (req: Request) => {
         return json({ error: "Call session not found" }, 404);
       if (call.status === "accepted") {
         const billing = await billCall(sessionId, user.id);
-        return json({ session_id: call.id, status: billing.status ?? call.status,
+        return json({ session_id: call.id, status: billing.status ?? call.status, accepted_at: call.accepted_at,
           billed_minutes: billing.billed_minutes ?? 0, billed_gems: billing.billed_gems ?? 0,
           duration_seconds: billing.duration_seconds ?? null,
           host_gems: billing.host_gems ?? null, platform_gems: billing.platform_gems ?? null,
@@ -309,7 +309,7 @@ Deno.serve(async (req: Request) => {
       const { data: updated, error: updateError } = await db.from("live_call_sessions")
         .update({ status: "accepted", accepted_at: new Date().toISOString() })
         .eq("id", sessionId).eq("host_user_id", user.id).eq("status", "requested")
-        .select("id,room_name,status").maybeSingle();
+        .select("id,room_name,status,accepted_at").maybeSingle();
       if (updateError) throw updateError;
       if (!updated) {
         if (paused) await db.from("public_live_rooms").update({ status: "live", updated_at: new Date().toISOString() })
@@ -317,7 +317,7 @@ Deno.serve(async (req: Request) => {
         return json({ error: "Call was already accepted or changed" }, 409);
       }
       return json({ session_id: updated.id, status: updated.status,
-        room_name: updated.room_name, livekit_url: livekitUrl,
+        room_name: updated.room_name, accepted_at: updated.accepted_at, livekit_url: livekitUrl,
         participant_token: await makeToken(updated.room_name, "private_host", updated.id, true) });
     }
 
@@ -325,13 +325,13 @@ Deno.serve(async (req: Request) => {
       const sessionId = String(body?.session_id ?? "");
       if (!isUuid(sessionId)) return json({ error: "Valid session_id required" }, 400);
       const { data: call, error } = await db.from("live_call_sessions")
-        .select("id,room_name,caller_user_id,host_user_id,status").eq("id", sessionId).maybeSingle();
+        .select("id,room_name,caller_user_id,host_user_id,status,accepted_at").eq("id", sessionId).maybeSingle();
       if (error) throw error;
       if (!call || call.status !== "accepted") return json({ error: "Private call has not been accepted" }, 409);
       if (call.caller_user_id !== user.id && call.host_user_id !== user.id) return json({ error: "Not a participant in this call" }, 403);
       const billing = await billCall(sessionId, user.id);
       if (billing.should_end) return json({ error: "Gem balance is exhausted. The call has ended.", billed_gems: billing.billed_gems }, 402);
-      return json({ session_id: call.id, status: call.status, room_name: call.room_name,
+      return json({ session_id: call.id, status: call.status, room_name: call.room_name, accepted_at: call.accepted_at,
         livekit_url: livekitUrl, participant_token: await makeToken(call.room_name,
           call.host_user_id === user.id ? "private_host" : "private_caller", call.id, true) });
     }
