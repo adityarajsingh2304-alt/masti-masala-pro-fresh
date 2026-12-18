@@ -3150,3 +3150,65 @@ label{color:#e9d8b5}
 .host-live-effects-note{display:block;margin-top:14px;color:#a99bac;font-size:10px;line-height:1.55}
 .host-live-sticker-overlay{position:absolute;z-index:4;top:20%;left:50%;transform:translateX(-50%);font-size:clamp(42px,12vw,76px);line-height:1;filter:drop-shadow(0 5px 12px #0008);pointer-events:none}
 @media(max-width:390px){.host-live-filter-options{grid-template-columns:repeat(3,minmax(0,1fr))}.host-live-filters-panel{padding:13px 11px}}
+
+
+/* v183 — responsive portrait-first Live and 1:1 call framing.
+   Camera capture is portrait (480x854); fill the phone stage without the
+   oversized letterbox seen with a landscape 4:3 camera stream. */
+body.live-room-open .host-live-page,
+body.live-room-open .host-live-stage-full{
+  width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+  max-height:100dvh!important;inset:0!important;overflow:hidden!important;
+}
+body.live-room-open .host-live-stage-full>video#hostLiveVideo{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center center!important;
+  transform:scaleX(-1)!important;
+}
+body.live-room-open .host-live-bottom{
+  left:10px!important;right:10px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 8px)!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:7px!important;padding:9px!important;
+}
+body.live-room-open .host-live-bottom button{
+  min-width:0!important;width:100%!important;min-height:42px!important;
+  padding:7px 4px!important;font-size:clamp(10px,2.8vw,13px)!important;
+  white-space:nowrap!important;
+}
+body.live-room-open .host-live-bottom input{
+  grid-column:1 / span 3!important;width:100%!important;min-width:0!important;
+}
+body.live-room-open .host-live-bottom #hostLiveChatSend{grid-column:4!important}
+body.live-room-open .host-live-chat-list{
+  left:12px!important;right:12px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 125px)!important;
+  max-height:22dvh!important;overflow:auto!important;
+}
+body.live-room-open #privateCallPanel:not([hidden]){
+  padding:calc(env(safe-area-inset-top) + 12px) 10px calc(env(safe-area-inset-bottom) + 10px)!important;
+}
+body.live-room-open #privateCallPanel .private-call-video,
+#chatCallOverlay .chat-call-video-stage,
+#viewerPrivateCallPanel .private-call-video{
+  flex:1 1 auto!important;min-height:0!important;width:100%!important;
+  overflow:hidden!important;background:#050505!important;
+}
+body.live-room-open #privateCallPanel .private-call-video video,
+#chatCallRemoteVideo,
+#viewerPrivateRemoteVideo,
+#privateRemoteVideo{
+  object-fit:cover!important;object-position:center center!important;
+  transform:none!important;background:#050505!important;
+}
+body.live-room-open #privateCallPanel #privateLocalVideo,
+#chatCallLocalVideo,
+#privateLocalVideo{
+  object-fit:cover!important;object-position:center center!important;
+  transform:none!important;
+}
+@media(max-height:700px){
+ body.live-room-open .host-live-bottom{gap:5px!important;padding:7px!important}
+ body.live-room-open .host-live-bottom button{min-height:36px!important}
+ body.live-room-open .host-live-chat-list{max-height:17dvh!important}
+}
