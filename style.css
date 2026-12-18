@@ -3337,3 +3337,98 @@ body.live-room-open .host-live-bottom>#hostLiveChatSend{flex:0 0 auto!important}
  .whatsapp-call-screen .wa-call-controls{gap:5px!important;padding:12px 6px!important}
  .whatsapp-call-screen .wa-call-controls button{min-width:52px!important}
 }
+
+
+/* v233 — mobile-first owner dashboard spacing and form layout */
+.admin-panel{
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  padding:clamp(16px,4vw,28px)!important;overflow:hidden!important;
+}
+.admin-panel *{box-sizing:border-box}
+.admin-panel .owner-heading{display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.admin-panel .owner-heading>div{min-width:0}
+.admin-panel #adminPanelMessage{line-height:1.65;margin:12px 0 20px;overflow-wrap:anywhere}
+.admin-panel .owner-stats{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;margin:18px 0 24px!important;
+}
+.admin-panel .owner-stats>div{min-width:0!important;padding:16px!important;border-radius:17px!important}
+.admin-panel .owner-stats small{display:block;line-height:1.45;overflow-wrap:anywhere}
+.admin-panel .owner-stats b{display:block;margin-top:5px;font-size:25px}
+.admin-panel .owner-tabs{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:9px!important;margin:22px 0 28px!important;
+}
+.admin-panel .owner-tabs button{
+ width:100%!important;min-width:0!important;min-height:50px!important;
+ padding:10px 8px!important;white-space:normal!important;line-height:1.35!important;
+ overflow-wrap:anywhere!important;border-radius:14px!important;font-size:13px!important;
+}
+.admin-panel [data-admin-section]{min-width:0!important;margin-top:8px!important}
+.admin-panel [data-admin-section]>h3{font-size:clamp(20px,5vw,25px)!important;line-height:1.25!important;margin:0 0 12px!important}
+.admin-panel [data-admin-section]>p{line-height:1.7!important;margin:0 0 22px!important}
+.admin-panel .owner-content-form{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:15px!important;width:100%!important;margin:22px 0 24px!important;
+ padding:0!important;align-items:stretch!important;
+}
+.admin-panel .owner-content-form>label{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+ font-size:15px!important;line-height:1.4!important;
+}
+.admin-panel .owner-content-form input,
+.admin-panel .owner-content-form select,
+.admin-panel .owner-content-form textarea{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ min-height:50px!important;margin:0!important;padding:13px 14px!important;
+ border-radius:13px!important;font:inherit!important;font-size:16px!important;
+ line-height:1.45!important;
+}
+.admin-panel .owner-content-form textarea{min-height:125px!important;resize:vertical!important}
+.admin-panel .owner-content-form button{
+ width:100%!important;min-height:50px!important;margin:0!important;
+ justify-self:stretch!important;white-space:normal!important;line-height:1.35!important;
+}
+.admin-panel .owner-content-form>span{display:block!important;min-width:0!important;line-height:1.6!important;overflow-wrap:anywhere}
+.admin-panel #ownerContentList{display:grid;gap:13px;min-width:0}
+.admin-panel #ownerContentList .admin-application{
+ min-width:0!important;padding:16px!important;border-radius:16px!important;
+ overflow-wrap:anywhere!important;
+}
+.admin-panel .owner-content-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.admin-panel .owner-content-actions button{flex:1 1 150px;min-height:46px}
+.admin-panel .owner-role-card{margin:12px 0!important;padding:17px!important;line-height:1.65!important;overflow-wrap:anywhere}
+.admin-panel .owner-report-controls{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important;
+ width:100%!important;margin:18px 0!important;
+}
+.admin-panel .owner-report-controls label{
+ display:flex!important;flex-direction:column!important;gap:8px!important;min-width:0!important;
+}
+.admin-panel .owner-report-controls input,
+.admin-panel .owner-report-controls select{
+ width:100%!important;max-width:100%!important;min-width:0!important;min-height:48px!important;
+ padding:11px 12px!important;border-radius:12px!important;font-size:16px!important;
+}
+.admin-panel .owner-report-controls button{width:100%!important;min-height:48px!important;margin:0!important}
+.admin-panel .owner-report-scroll{width:100%!important;max-width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important}
+.admin-panel .owner-report-table{min-width:850px!important;border-collapse:separate!important;border-spacing:0!important}
+.admin-panel .owner-report-table th,.admin-panel .owner-report-table td{padding:12px 10px!important;white-space:nowrap!important}
+.admin-panel .owner-user,.admin-panel .admin-application{margin:12px 0!important;line-height:1.6!important}
+.admin-panel .owner-user>*{overflow-wrap:anywhere}
+@media(min-width:600px){
+ .admin-panel .owner-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .admin-panel .owner-content-form{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .admin-panel .owner-content-form>label:nth-child(2),
+ .admin-panel .owner-content-form>label:nth-child(3),
+ .admin-panel .owner-content-form>span{grid-column:1/-1}
+ .admin-panel .owner-content-form>button{grid-column:1/-1;max-width:260px}
+ .admin-panel .owner-report-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:900px){
+ .admin-panel{padding:30px!important}
+ .admin-panel .owner-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .admin-panel .owner-content-form{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .admin-panel .owner-report-controls{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:end}
+}
