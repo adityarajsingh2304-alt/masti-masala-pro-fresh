@@ -34,6 +34,7 @@ jobs:
         run: |
           mkdir -p www
           find . -maxdepth 1 -mindepth 1 ! -name .git ! -name .github ! -name node_modules ! -name android ! -name www -exec cp -R {} www/ \;
+          cp app.html www/index.html
 
       - name: Generate Android project
         run: npx cap add android
