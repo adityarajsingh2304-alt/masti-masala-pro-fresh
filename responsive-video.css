@@ -145,6 +145,15 @@ body.live-room-open #screen{
 @media(prefers-reduced-motion:reduce){.video-reference-live *,.host-live-page *{scroll-behavior:auto!important}}
 
 
+/* v217 camera framing: video is captured as a natural 3:4 full-sensor frame (widest FOV, no digital
+   zoom) and rendered full-screen with object-fit:cover (no black bars, no stretching). */
+body .host-live-stage-full video#hostLiveVideo,
+body .host-live-stage:not(.host-live-stage-full)>video,
+body .host-dashboard-preview #hostLiveStage>video,
+body .global-private-call #privateRemoteVideo,
+body .private-call-video video:not(#privateLocalVideo):not(#viewerPrivateLocalVideo),
+body .video-reference-stage>video{object-fit:cover!important;object-position:center center!important;background:#050505}
+
 /* Verified hosts get a persistent Go Live action above the app bottom navigation. */
 #verifiedHostGoLive{
   position:fixed!important;
