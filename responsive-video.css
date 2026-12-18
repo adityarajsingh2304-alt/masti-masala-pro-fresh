@@ -216,3 +216,20 @@ body.live-room-open .host-live-bottom>#hostLiveChatSend{flex:0 0 auto!important}
  body.live-room-open .host-live-bottom{gap:5px!important;padding:8px 6px!important}
  body.live-room-open .host-live-bottom>button{padding:8px 10px!important;font-size:11px!important}
 }
+
+
+/* v219: horizontal call-control rows on compact Android screens */
+.global-private-call .host-private-call-controls,
+.chat-call-controls,.viewer-call-controls{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:flex-start!important;gap:6px!important;
+ width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+ white-space:nowrap!important;scrollbar-width:none!important;
+ -webkit-overflow-scrolling:touch!important;
+}
+.global-private-call .host-private-call-controls::-webkit-scrollbar,
+.chat-call-controls::-webkit-scrollbar,.viewer-call-controls::-webkit-scrollbar{display:none!important}
+.global-private-call .host-private-call-controls button,
+.chat-call-controls button,.viewer-call-controls button{
+ flex:0 0 auto!important;min-width:max-content!important;white-space:nowrap!important;
+}
