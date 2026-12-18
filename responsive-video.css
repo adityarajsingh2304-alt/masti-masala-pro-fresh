@@ -452,3 +452,33 @@ body.live-room-open .host-live-bottom>#hostLiveChatSend{grid-column:span 2!impor
  #screen .host-live-page .host-live-stage-full .host-live-controls-panel .host-live-bottom{gap:7px!important}
  #screen .host-live-page .host-live-stage-full .host-live-controls-panel .host-live-bottom>button{min-height:44px!important;font-size:10px!important}
 }
+
+
+/* v227: keep the viewer message composer on the live screen; menu contains controls only. */
+#screen .host-live-page .host-live-stage-full .host-live-chat-composer{
+  position:absolute!important;left:16px!important;right:86px!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 25px)!important;z-index:73!important;
+  display:flex!important;align-items:stretch!important;gap:9px!important;width:auto!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-chat-composer input{
+  display:block!important;flex:1 1 auto!important;width:0!important;min-width:0!important;max-width:none!important;
+  min-height:50px!important;margin:0!important;padding:0 15px!important;border-radius:16px!important;
+  border:1px solid rgba(226,190,113,.42)!important;background:rgba(13,9,19,.88)!important;
+  color:#fff!important;font-size:14px!important;box-sizing:border-box!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-chat-composer #hostLiveChatSend{
+  display:inline-flex!important;flex:0 0 88px!important;width:88px!important;min-width:88px!important;
+  max-width:88px!important;min-height:50px!important;margin:0!important;padding:0 12px!important;
+  align-items:center!important;justify-content:center!important;border-radius:16px!important;
+  font-size:14px!important;box-sizing:border-box!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-controls-panel .host-live-bottom{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@media(max-width:380px){
+ #screen .host-live-page .host-live-stage-full .host-live-chat-composer{left:10px!important;right:76px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 19px)!important;gap:6px!important}
+ #screen .host-live-page .host-live-stage-full .host-live-chat-composer input{min-height:46px!important;padding:0 10px!important;font-size:12px!important}
+ #screen .host-live-page .host-live-stage-full .host-live-chat-composer #hostLiveChatSend{flex-basis:68px!important;width:68px!important;min-width:68px!important;max-width:68px!important;min-height:46px!important;font-size:12px!important}
+}
