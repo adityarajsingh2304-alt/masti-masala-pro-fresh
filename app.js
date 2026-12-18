@@ -567,7 +567,7 @@ screen.addEventListener('click',async e=>{
  if(e.target.closest('#chatGiftButton')){await openChatGiftPicker();return;}
  const pick=e.target.closest('[data-chat-gift-pick]');if(pick){chatSelectedGiftId=pick.dataset.chatGiftPick;document.querySelectorAll('[data-chat-gift-pick]').forEach(x=>x.classList.toggle('selected',x===pick));const send=document.getElementById('chatSendGiftButton');if(send){send.disabled=!chatGiftRecipientLiveRoomId;send.textContent=chatGiftRecipientLiveRoomId==='offline'?'Send Gift · Offline delivery':chatGiftRecipientLiveRoomId?'Send Gift':'Host unavailable';}return;}
  if(e.target.closest('#chatSendGiftButton')){await sendChatGift();return;}
- if(e.target.closest('#chatEndCallButton')){await endChatVideoCall();return;}
+ if(e.target.closest('#chatEndCallButton')){await endChatVideoCall();return;}if(e.target.closest('#endViewerPrivateCall')){await endViewerPrivateCall();return;}
  if(e.target.closest('[data-close-chat-feature]')){if(e.target.closest('#chatCallOverlay')&&chatCallSessionId){await endChatVideoCall();}else closeChatFeatureOverlays();return;}
 });
 
