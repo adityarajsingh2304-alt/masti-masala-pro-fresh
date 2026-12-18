@@ -1090,20 +1090,20 @@ async function liveGameDisconnect(){
  if(viewer)viewer.hidden=true;if(host)host.hidden=true;liveGameViewerMinimized=false;
 }
 
-/* Framing: request the full-sensor 3:4 portrait mode (widest front-camera field of view; 16:9 / 9:16
-   modes crop the sensor and look zoomed-in). No digital zoom is applied anywhere in the pipeline. */
+/* Framing: prefer the phone camera's native 4:3 photo sensor mode (portrait devices may
+   report the rotated equivalent 3:4). Avoid forcing a narrow video aspect preset, which can
+   make Android select a cropped selfie stream. Never apply digital zoom. */
 async function mastiOpenFramedCamera(LK){
- const sizes=[[720,960],[960,1280],[480,640]];let lastError=null,track=null;
+ const sizes=[[1280,960],[960,720],[640,480]];let lastError=null,track=null;
  for(const [w,h] of sizes){
   try{track=await LK.createLocalVideoTrack({facingMode:'user',resolution:{width:w,height:h,frameRate:24}});break;}catch(e){lastError=e;}
  }
  if(!track){try{track=await LK.createLocalVideoTrack({facingMode:'user'});}catch(e){throw lastError||e;}}
- try{
-  const media=track.mediaStreamTrack,s=media?.getSettings?.()||{},ratio=s.width&&s.height?s.width/s.height:0;
-  if(ratio&&(ratio>1.6||ratio<.62))await media.applyConstraints({aspectRatio:{ideal:3/4},resizeMode:'none'}).catch(()=>{});
- }catch(e){console.warn('Aspect correction skipped:',e);}
  await applyAdaptiveSelfieCamera(track);
- try{const s=track.mediaStreamTrack?.getSettings?.()||{};console.info('Framed camera:',s.width+'x'+s.height,'zoom:',s.zoom,'caps:',JSON.stringify(window.__mastiCameraCaps||{}));}catch(e){}
+ try{
+  const media=track.mediaStreamTrack,s=media?.getSettings?.()||{},caps=media?.getCapabilities?.()||{};
+  console.info('Native 4:3 selfie capture:',s.width+'x'+s.height,'zoom:',s.zoom,'zoomRange:',JSON.stringify(caps.zoom||null));
+ }catch(e){}
  return track;
 }
 async function applyAdaptiveSelfieCamera(track){const media=track?.mediaStreamTrack;if(!media)return;try{const caps=media.getCapabilities?.()||{},advanced={};window.__mastiCameraCaps={zoom:caps.zoom||null,width:caps.width||null,height:caps.height||null,aspectRatio:caps.aspectRatio||null,facingMode:caps.facingMode||null};if(caps.zoom&&Number.isFinite(caps.zoom.min)){try{await media.applyConstraints({advanced:[{zoom:caps.zoom.min}]});}catch(zoomError){console.warn('Minimum zoom not applied:',zoomError);}}if(caps.focusMode?.includes?.('continuous'))advanced.focusMode='continuous';if(caps.exposureMode?.includes?.('continuous'))advanced.exposureMode='continuous';if(caps.whiteBalanceMode?.includes?.('continuous'))advanced.whiteBalanceMode='continuous';if(Object.keys(advanced).length)await media.applyConstraints({advanced:[advanced]});}catch(e){console.warn('Adaptive front-camera controls unavailable:',e);}try{const settings=media.getSettings?.();if(settings?.width&&settings?.height)console.info('Front camera active:',settings.width+'x'+settings.height);}catch(e){}}
