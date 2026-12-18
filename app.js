@@ -678,7 +678,10 @@ async function loadHomeCreators(){
   const liveMap=new Map((liveResult && Array.isArray((liveResult&&liveResult.rooms)||[])?(liveResult&&liveResult.rooms)||[]:[]).map(r=>[r.host_user_id,r]));
   let rankedHostIds=[];try{const rankingResult=await c.rpc('get_masti_rankings',{p_live_room_id:null});if(!rankingResult.error)rankedHostIds=(rankingResult.data?.host_rankings||[]).map(x=>x.host_user_id);}catch(rankError){console.warn('Host ranking priority unavailable:',rankError);}
   const rankPriority=new Map(rankedHostIds.map((id,index)=>[id,index]));
-  let list=(profiles||[]).filter(p=>!homeRegionFilter||homeRegionFilter==='all'||(p.region||'').toLowerCase().includes(homeRegionFilter.toLowerCase()));
+  let rankedTopProfiles=[];
+  if(rankedHostIds.length){const {data:rankedRows,error:rankedRowsError}=await c.from('profiles').select('id,display_name,region,spoken_languages,avatar_url,created_at,account_type,level').in('id',rankedHostIds.slice(0,3));if(!rankedRowsError)rankedTopProfiles=rankedRows||[];}
+  const profileMap=new Map([...(profiles||[]),...rankedTopProfiles].map(p=>[p.id,p]));
+  let list=[...profileMap.values()].filter(p=>!homeRegionFilter||homeRegionFilter==='all'||(p.region||'').toLowerCase().includes(homeRegionFilter.toLowerCase()));
   if(homeTagFilter==='following')list=list.filter(p=>followed.has(p.id));
   if(homeLanguageFilter&&homeLanguageFilter!=='all')list=list.filter(p=>(p.spoken_languages||[]).some(lang=>String(lang).toLowerCase()===homeLanguageFilter.toLowerCase()));
   if(homeCategoryState==='live')list=list.filter(p=>liveMap.has(p.id));
