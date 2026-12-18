@@ -233,3 +233,19 @@ body.live-room-open .host-live-bottom>#hostLiveChatSend{flex:0 0 auto!important}
 .chat-call-controls button,.viewer-call-controls button{
  flex:0 0 auto!important;min-width:max-content!important;white-space:nowrap!important;
 }
+
+
+/* v220: natural-distance framing across host live, public live and 1:1 calls.
+   Keep the full camera frame visible; do not enlarge/crop 3:4 capture into 9:16 stages.
+   Self-view thumbnails intentionally remain cover so their small cards stay filled. */
+body.live-room-open .host-live-stage-full>video,
+body.live-room-open .host-live-stage-full video#hostLiveVideo,
+body .host-live-stage:not(.host-live-stage-full)>video,
+body .host-dashboard-preview #hostLiveStage>video,
+body .video-reference-stage>video,
+body .global-private-call #privateRemoteVideo,
+body .private-call-video video:not(#privateLocalVideo):not(#viewerPrivateLocalVideo) {
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#050505!important;
+}
