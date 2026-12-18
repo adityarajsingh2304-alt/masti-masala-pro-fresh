@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live effects proof of concept</title>
+<style>
+body{margin:0;background:#0d0a16;color:#f4eefc;font:14px system-ui,sans-serif;padding:14px}
+h1{font-size:18px;margin:0 0 4px}p{color:#a99dc0;margin:4px 0 12px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.box{flex:1 1 220px;max-width:340px}
+video,canvas{width:100%;border-radius:14px;background:#000}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{background:#2a1f45;color:#e9d5ff;border:1px solid #4b3a78;border-radius:999px;padding:7px 12px;font-weight:700}
+button.on{background:linear-gradient(120deg,#a855f7,#ec4899);color:#fff;border:0}
+pre{background:#14102a;border:1px solid #2a2140;border-radius:12px;padding:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Viewer-visible live effects: proof of concept</h1>
+<p>Camera → canvas (filter + overlay) → <code>canvas.captureStream()</code> → the track you would publish to LiveKit. The right-hand video plays that processed track, which is what viewers would receive.</p>
+<div class="chips" id="chips"></div>
+<div class="row">
+  <div class="box"><small>Raw camera (what is published today)</small><video id="raw" autoplay muted playsinline></video></div>
+  <div class="box"><small>Processed track (what viewers would see)</small><video id="out" autoplay muted playsinline></video></div>
+</div>
+<canvas id="cv" width="640" height="480" hidden></canvas>
+<pre id="result">starting…</pre>
+<script>
+(function(){
+  // Presets use the canvas 2D filter property (supported in Chrome/Android WebView 52+).
+  var FILTERS={
+    None:'none',Beauty:'brightness(1.06) contrast(.96) saturate(1.1) blur(.4px)',Bright:'brightness(1.25)',
+    Glam:'contrast(1.1) saturate(1.3) brightness(1.05)',Warm:'sepia(.35) saturate(1.2)',Cool:'hue-rotate(185deg) saturate(.9)',
+    Vintage:'sepia(.7) contrast(.9)','Black & White':'grayscale(1)',Neon:'saturate(2.2) contrast(1.2) hue-rotate(290deg)'
+  };
+  var OVERLAYS={None:'',Crown:'👑',Hearts:'💖',Sparkles:'✨',Butterfly:'🦋'};
+  var state={filter:'Beauty',overlay:'Crown'};
+  var raw=document.getElementById('raw'),out=document.getElementById('out'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),res=document.getElementById('result');
+  var chips=document.getElementById('chips');
+  function chip(label,group){var b=document.createElement('button');b.textContent=label;if(state[group]===label)b.className='on';
+    b.onclick=function(){state[group]=label;render();};b.dataset.g=group;chips.appendChild(b);}
+  function render(){chips.innerHTML='';Object.keys(FILTERS).forEach(function(k){chip(k,'filter')});Object.keys(OVERLAYS).forEach(function(k){chip(k,'overlay')});
+    [].forEach.call(chips.children,function(b){b.className=state[b.dataset.g]===b.textContent?'on':''});}
+  render();
+
+  // Face anchor: uses the browser FaceDetector when present; otherwise a fixed forehead position.
+  // A real build would replace this with MediaPipe Face Landmarker (needs a ~3 MB model file).
+  var detector=('FaceDetector' in window)?new FaceDetector({fastMode:true,maxDetectedFaces:1}):null;
+  var face=null,detecting=false;
+  function detect(){if(!detector||detecting)return;detecting=true;detector.detect(raw).then(function(f){face=f[0]?f[0].boundingBox:null;detecting=false}).catch(function(){detecting=false});}
+
+  var frames=0,t0=performance.now();
+  function draw(){
+    var w=cv.width,h=cv.height;
+    ctx.filter=FILTERS[state.filter]||'none';
+    ctx.drawImage(raw,0,0,w,h);
+    ctx.filter='none';
+    var o=OVERLAYS[state.overlay];
+    if(o){var x=w/2,y=h*.18,s=h*.16;
+      if(face){x=face.x+face.width/2;y=face.y-face.height*.1;s=face.width*.6;}
+      ctx.font=Math.round(s)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o,x,y);}
+    frames++;detect();
+    (raw.requestVideoFrameCallback?raw.requestVideoFrameCallback.bind(raw):requestAnimationFrame)(draw);
+  }
+
+  function checksum(c){var d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,s=0;for(var i=0;i<d.length;i+=97)s+=d[i]+d[i+1]*3+d[i+2]*7;return s;}
+
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480,frameRate:30},audio:false}).then(function(cam){
+    raw.srcObject=cam;
+    return raw.play().catch(function(){}).then(function(){
+      draw();
+      var processed=cv.captureStream(30);          // <- this is the track LiveKit would publish
+      out.srcObject=processed;
+      return out.play().catch(function(){}).then(function(){return processed;});
+    });
+  }).then(function(processed){
+    // Self-test: the processed track must be live, carry frames, and differ from the raw camera when a filter is on.
+    setTimeout(function(){
+      var tr=processed.getVideoTracks()[0];
+      var rawCv=document.createElement('canvas');rawCv.width=64;rawCv.height=48;rawCv.getContext('2d').drawImage(raw,0,0,64,48);
+      var outCv=document.createElement('canvas');outCv.width=64;outCv.height=48;outCv.getContext('2d').drawImage(out,0,0,64,48);
+      var fps=frames/((performance.now()-t0)/1000);
+      var lines={
+        trackState:tr.readyState,trackKind:tr.kind,trackSettings:JSON.stringify(tr.getSettings()),
+        outputVideoSize:out.videoWidth+'x'+out.videoHeight,framesDrawn:frames,approxFps:fps.toFixed(1),
+        filter:state.filter,overlay:state.overlay,
+        outputDiffersFromRaw:checksum(rawCv)!==checksum(outCv),faceDetectorApi:!!detector
+      };
+      var pass=lines.trackState==='live'&&lines.outputVideoSize==='640x480'&&frames>20&&lines.outputDiffersFromRaw;
+      res.textContent=(pass?'PASS':'FAIL')+'\n'+JSON.stringify(lines,null,2);
+      res.setAttribute('data-pass',pass);
+      if(location.search.indexOf('selftest')>-1)fetch('/__result',{method:'POST',body:res.textContent}).catch(function(){});
+    },2500);
+  }).catch(function(e){res.textContent='FAIL\n'+e;res.setAttribute('data-pass','false');});
+})();
+</script>
+</body>
+</html>
