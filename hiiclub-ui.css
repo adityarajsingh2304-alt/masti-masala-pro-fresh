@@ -1,0 +1,132 @@
+/* Masti Masala Pro - "Club" UI v2 (dark)
+   Matches the reference recording: near-black navy surface, purple-to-pink
+   gradients, gold highlights, 2-column portrait cards, 5-tab bottom nav.
+   Masti Masala Pro's own logo/name/branding is kept. Loaded LAST so it overrides
+   style.css / professional-web.css. No app logic is touched. */
+:root{
+  --bg:#0d0a16;--card:#171224;--ink:#f4eefc;--muted:#9a8fb0;--pink:#ff4d8d;--line:#2a2140;
+  --orange:#ff9a3d;--gold:#f5c453;--purple:#a855f7;--blue:#5aa2ff;--green:#2fd1a0;
+  --club-grad:linear-gradient(120deg,#a855f7,#ec4899 60%,#ff5a7a);
+  --gold-grad:linear-gradient(120deg,#ffe28a,#f5a623);
+  --club-shadow:0 10px 28px rgba(0,0,0,.45);
+}
+html,body{background:#0d0a16!important;color:var(--ink)!important}
+.phone-app{background:linear-gradient(180deg,#14102a,#0d0a16 45%)!important;color:var(--ink)!important;box-shadow:none!important;padding-bottom:92px}
+
+/* Top bar */
+.topbar{background:rgba(13,10,22,.95)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(16px);height:60px}
+.topbar h1{color:var(--ink)!important;font:800 20px/1 Arial,sans-serif!important}
+.topbar .brand-mark{width:34px;height:34px;border-radius:11px;box-shadow:0 4px 14px rgba(168,85,247,.4)}
+.topbar button,.topbar .edit,.topbar a{color:var(--gold)!important}
+.top-right button{border:0!important;background:#211a35!important;border-radius:12px!important;width:36px;height:36px}
+.apk-download-link{background:var(--club-grad)!important;color:#fff!important;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;text-decoration:none}
+
+/* Cards */
+.screen,.page-card h2,.page-card h3{color:var(--ink)!important}
+.stats,.shortcut-grid,.settings,.page-card,.owner-card,.admin-application{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--club-shadow)!important}
+.page-card p,.stats span,.uid,.list-main small,.owner-muted,.setting .sicon{color:var(--muted)!important}
+.list-row,.setting{border-color:var(--line)!important;color:var(--ink)!important}
+.list-avatar{background:var(--club-grad)!important;color:#fff}
+
+/* Buttons */
+.pill-btn,.reference-creator-actions button{background:#2a1f45!important;color:#e9d5ff!important;border:1px solid #4b3a78!important;border-radius:999px!important;font-weight:800}
+.reference-watch,.auth-submit,.primary-btn{background:var(--club-grad)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 8px 22px rgba(236,72,153,.35)}
+
+/* Home tabs (Hot / Live / Party / Match) */
+.feed-tabs{color:var(--muted)!important;gap:22px;font-size:15px;font-weight:800;padding:10px 4px}
+.feed-tabs span:first-child{color:#fff!important;border-bottom:3px solid var(--pink)!important}
+.reference-home-head,.reference-top-tabs{background:transparent!important;color:var(--ink)!important}
+.reference-top-tabs button,.reference-top-tabs span{color:var(--muted)!important;font-weight:800}
+.reference-top-tabs .active,.reference-top-tabs [aria-selected=true]{color:#fff!important;border-color:var(--pink)!important}
+.reference-home-head button{border-radius:999px!important}
+
+/* Portrait live cards, two per row */
+.reference-creator-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.reference-creator-card{background:var(--card)!important;border:0!important;border-radius:16px!important;overflow:hidden;box-shadow:var(--club-shadow)}
+.reference-creator-photo{border-radius:0!important}
+.reference-creator-meta>b{color:#fff!important}
+.reference-creator-meta>small{color:var(--muted)!important}
+.feed-placeholder{background:var(--club-grad)!important;border:0!important;border-radius:20px!important;color:#fff}
+
+/* Wallet, promo, shortcuts */
+.bean-banner,.promo{background:var(--gold-grad)!important;color:#2b1a00!important;border-radius:20px!important}
+.exchange{color:#2b1a00!important;text-decoration:underline}
+.wallet-card{border-radius:20px!important}
+.wallet-card.gems{background:linear-gradient(120deg,#7c3aed,#a855f7)!important}
+.wallet-card.beans{background:linear-gradient(120deg,#ec4899,#ff5a7a)!important}
+.wallet-card b,.wallet-card strong{color:#fff!important}
+.shortcut{color:var(--ink)!important}
+.shortcut .ico{border:0!important;box-shadow:0 6px 14px rgba(0,0,0,.4)!important}
+.ico.orange,.ico.gold{background:var(--gold-grad)!important}
+.ico.purple{background:linear-gradient(145deg,#c58bff,#7c3aed)!important}
+.ico.blue{background:linear-gradient(145deg,#8fd0ff,#2f7de1)!important}
+.ico.green{background:linear-gradient(145deg,#7fe3b5,#0f9d68)!important}
+.avatar{border:3px solid var(--gold)!important;box-shadow:0 0 18px rgba(245,196,83,.35)!important;background:var(--club-grad)!important}
+.tag{background:#5b3cc4!important}
+.game-tile,.game-tile:nth-child(n){background:var(--club-grad)!important;color:#fff!important;border:0!important;border-radius:20px!important}
+.game-tile:nth-child(2){background:linear-gradient(135deg,#5aa2ff,#7c3aed)!important}
+.game-tile:nth-child(3){background:linear-gradient(135deg,#f5c453,#ff7a45)!important}
+.game-tile:nth-child(4){background:linear-gradient(135deg,#2fd1a0,#0f9d68)!important}
+
+/* Bottom nav: For You / Follow / Game / Messages / Me */
+.bottom-nav{left:0!important;transform:none!important;bottom:0!important;width:100%!important;max-width:520px;margin:0 auto;right:0;height:68px!important;
+  background:rgba(13,10,22,.97)!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:blur(16px);padding:0 6px!important}
+.bottom-nav button{color:#7d7096!important;border-radius:14px;font-size:21px}
+.bottom-nav button small{font-size:10.5px;font-weight:800}
+.bottom-nav button.active{color:#fff!important;background:transparent!important}
+.bottom-nav button.active span{filter:drop-shadow(0 0 8px rgba(236,72,153,.8))}
+.bottom-nav button.active small{color:var(--pink)}
+.support{background:var(--club-grad)!important;border-color:#2a2140!important;color:#fff!important}
+.support-label{background:var(--gold)!important;color:#2b1a00!important}
+.toast{background:#f4eefc!important;color:#1a1030!important}
+
+/* Login / sign-up */
+.auth-gate{background:radial-gradient(ellipse at 50% 0,#3a1b63,#0d0a16 65%)!important}
+.auth-card{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:28px!important;box-shadow:var(--club-shadow)!important}
+.auth-card h2{color:#fff!important}
+.auth-kicker{color:var(--gold)!important}
+.auth-subtitle,.auth-foot,.auth-message{color:var(--muted)!important}
+.auth-card input,.auth-card select{background:#0f0b1c!important;color:#fff!important;border:1px solid #3a2d5c!important;border-radius:14px!important}
+.auth-tabs{background:#0f0b1c!important;border-radius:999px!important}
+.auth-tabs button{border-radius:999px!important;color:var(--muted)!important}
+.auth-tabs button.selected{background:var(--club-grad)!important;color:#fff!important}
+.auth-card a{color:var(--gold)}
+
+/* Me tab (video-me-*) */
+.video-me-page{color:var(--ink)!important}
+.video-me-hero{background:linear-gradient(135deg,#1e3a8a,#5b21b6 60%,#9d174d)!important;border:1px solid #f5c45366!important;border-radius:26px!important;padding:16px 16px 22px!important;color:#fff!important;box-shadow:0 14px 34px rgba(91,33,182,.4)!important}
+.video-me-hero *{color:#fff}
+.video-me-hero .tag{background:rgba(255,255,255,.2)!important}
+.video-me-hero .uid{color:#e9d5ff!important}
+.video-me-avatar{border:3px solid var(--gold)!important}
+.video-me-stats,.video-me-activity,.video-me-services,.video-me-menu,.profile-public-gallery{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--club-shadow)!important;color:var(--ink)!important}
+.video-me-stats strong,.video-me-stats span,.video-me-activity button,.video-me-services b,.video-me-menu b,.video-me-menu button,.video-me-services-heading b{color:var(--ink)!important}
+.video-me-services-heading small,.video-me-menu i,.video-me-account-line{color:var(--muted)!important}
+.video-me-beans{background:var(--gold-grad)!important;border:0!important;border-radius:22px!important}
+.video-me-beans *{color:#2b1a00!important}
+.video-me-wallet{border:0!important;border-radius:22px!important}
+.video-me-wallet.gems{background:linear-gradient(120deg,#7c3aed,#a855f7)!important}
+.video-me-wallet.beans{background:linear-gradient(120deg,#ec4899,#ff5a7a)!important}
+.video-me-wallet *{color:#fff!important}
+.video-me-monthly{background:linear-gradient(110deg,#2a1f0a,#5a3d0a)!important;border:1px solid #f5c45399!important;border-radius:22px!important;box-shadow:var(--club-shadow)!important}
+.video-me-monthly *{color:#ffe9a8!important}
+.service-icon{background:#2a1f45!important;color:var(--gold)!important;border:0!important;border-radius:16px!important}
+.me-agency-link{display:flex;align-items:center;gap:12px;margin:12px 0;padding:16px;border-radius:22px;background:linear-gradient(110deg,#5c0a2a,#b90d43 60%,#ed2458);color:#fff!important;text-decoration:none;box-shadow:0 12px 28px rgba(185,13,67,.35)}
+.me-agency-link b{display:block;font-size:15px;color:#fff}
+.me-agency-link small{display:block;font-size:11.5px;color:#ffd6e2;margin-top:3px}
+.me-agency-link span:first-child{font-size:26px}
+.me-agency-link i{margin-left:auto;font-style:normal;font-size:22px}
+
+/* Messages */
+.video-messages-page{color:var(--ink)!important;background:transparent!important}
+.video-messages-heading b{color:#fff!important}
+.video-messages-page .list-row,.video-messages-page [class*=thread],.video-messages-page [class*=item]{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+
+/* Desktop: sidebar layout from professional-web.css, dark theme */
+@media (min-width:760px){
+  .phone-app{padding-bottom:0}
+  .bottom-nav{left:0!important;bottom:0!important;top:0!important;max-width:none;width:236px!important;height:100vh!important;padding:105px 18px 24px!important;border:0!important;border-right:1px solid var(--line)!important;background:#100c1c!important}
+  .bottom-nav:before{color:var(--gold)!important}
+  .bottom-nav button.active,.bottom-nav button:hover{color:#fff!important;background:#241a3d!important}
+  .reference-creator-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
