@@ -19,6 +19,7 @@ const screen=document.getElementById('screen'),title=document.getElementById('pa
   <button class="video-me-wallet beans" data-action="beans"><span>Beans Center　›</span><strong>—</strong><i>🫘</i></button>
  </section>
  <button class="video-me-monthly" data-action="monthly"><span class="monthly-icon">🎟️</span><span><b>Monthly Membership</b><small>Explore available membership details</small></span><strong>VIP</strong></button>
+ <a class="me-agency-link" href="./agency.html"><span>🏢</span><span><b>Agency Centre</b><small>Open an agency, call rates, 27% host share, Monday payouts</small></span><i>›</i></a>
  <div class="video-me-services-heading"><b>My Services</b><small>Account shortcuts</small></div>
  <section class="video-me-services">
   <button data-action="svip"><span class="service-icon svip">♛</span><b>SVIP</b></button>
