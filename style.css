@@ -3241,12 +3241,30 @@ body.live-room-open #privateCallPanel #privateLocalVideo,
 @media(min-width:600px){.official-support-page{max-width:720px;margin:0 auto}.official-support-actions{flex-direction:row}.official-support-actions>*{flex:1}}
 
 
-/* v213 — wider, natural host selfie framing: undo the tight full-screen crop */
-body.live-room-open .host-live-stage-full>video#hostLiveVideo,
+
+
+/* v214 — WhatsApp-style immersive full-screen host broadcast */
+body.live-room-open .host-live-page{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;
+ margin:0!important;padding:0!important;background:#000!important;
+}
+body.live-room-open .host-live-stage-full{
+ position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ min-height:100dvh!important;max-height:100dvh!important;aspect-ratio:auto!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ overflow:hidden!important;background:#000!important;display:block!important;
+}
+body.live-room-open .host-live-stage-full>video#hostLiveVideo{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center center!important;
+ transform:scaleX(-1)!important;transform-origin:center center!important;background:#000!important;
+}
+body.live-room-open .host-live-topline,
+body.live-room-open .host-live-hostlabel,
+body.live-room-open .host-live-bottom,
+body.live-room-open .host-live-chat-list{z-index:12!important}
 #hostLiveStage video#hostLiveVideo{
-  object-fit:contain!important;
-  object-position:center center!important;
-  transform:scaleX(-1) scale(.72)!important;
-  transform-origin:center center!important;
-  background:#050505!important;
+ transform:scaleX(-1)!important;object-fit:cover!important;object-position:center 35%!important;
 }
