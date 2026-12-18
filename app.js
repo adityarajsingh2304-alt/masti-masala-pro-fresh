@@ -1093,7 +1093,7 @@ function bindViewerPrivateControls(room){
  const sound=document.getElementById('viewerPrivateSoundToggle'),mic=document.getElementById('viewerPrivateMicToggle'),gift=document.getElementById('viewerPrivateGiftButton');
  if(sound){sound.textContent=viewerPrivateSoundEnabled?'🔊 Sound On':'🔇 Sound Off';sound.onclick=()=>{viewerPrivateSoundEnabled=!viewerPrivateSoundEnabled;document.querySelectorAll('audio').forEach(a=>{if(a.closest('#viewerPrivateCallPanel')||a.dataset.mastiCallAudio==='1')a.muted=!viewerPrivateSoundEnabled});sound.textContent=viewerPrivateSoundEnabled?'🔊 Sound On':'🔇 Sound Off';};}
  if(mic){mic.textContent=viewerPrivateMicEnabled?'🎙 Mic On':'🎙 Mic Off';mic.onclick=async()=>{try{viewerPrivateMicEnabled=!viewerPrivateMicEnabled;await room.localParticipant.setMicrophoneEnabled(viewerPrivateMicEnabled);mic.textContent=viewerPrivateMicEnabled?'🎙 Mic On':'🎙 Mic Off';}catch(e){viewerPrivateMicEnabled=!viewerPrivateMicEnabled;say('Microphone unavailable: '+(e.message||'permission denied'));}};}
- if(gift)gift.onclick=()=>{if(!selectedPublicLive){say('Host gift is available while connected to Live.');return;}render('giftgallery');};
+ if(gift)gift.onclick=()=>{if(!selectedPublicLive){say('Host gift is available while connected to Live.');return;}previous='watchlive';render('giftgallery');};
 }
 async function joinSelectedPublicLive(){
  const msg=document.getElementById('viewerLiveMessage'),video=document.getElementById('viewerLiveVideo');if(!selectedPublicLive||!msg||!video)return;
@@ -1134,7 +1134,7 @@ async function endViewerPrivateCall(){
  try{if(viewerPrivateRoom){await viewerPrivateRoom.disconnect();viewerPrivateRoom=null;}const billing=await callLiveApi({action:'end_call',session_id:id});
   const panel=document.getElementById('viewerPrivateCallPanel');if(panel)panel.hidden=true;
   const join=await callLiveApi({action:'join_live',live_room_id:selectedPublicLive.id});const LK=await getLiveKit();const room=new LK.Room({adaptiveStream:true,dynacast:true});
-  const video=document.getElementById('viewerLiveVideo');room.on('trackSubscribed',track=>{if(track.kind==='video')track.attach(video);});await room.connect(join.livekit_url,join.participant_token);viewerPublicRoom=room;
+  const video=document.getElementById('viewerLiveVideo');room.on('trackSubscribed',track=>{if(track.kind==='video')track.attach(video);});await room.connect(join.livekit_url,join.participant_token);viewerPublicRoom=room;viewerLiveMicEnabled=false;bindViewerLiveMediaControls();
   const msg=document.getElementById('viewerLiveMessage');if(msg)msg.textContent='Private call ended. '+Number(billing.billed_gems||0).toLocaleString('en-IN')+' Gems charged for '+Number(billing.billed_minutes||0)+' billable minute(s). Public Live resumed.';
  }catch(e){const msg=document.getElementById('viewerLiveMessage');if(msg)msg.textContent='Call ended: '+e.message;}
 }
