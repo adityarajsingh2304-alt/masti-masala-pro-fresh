@@ -3307,3 +3307,33 @@ body.live-room-open .host-live-stage-full>#hostLiveGameOverlay{
 .whatsapp-call-screen .wa-call-controls button{min-width:40px!important;height:54px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:17px!important;background:#34434d!important;color:white!important;font-size:19px!important;padding:5px!important;flex:1!important}
 .whatsapp-call-screen .wa-call-controls button small{font-size:10px!important;color:#e4ebef!important}
 .whatsapp-call-screen .wa-call-controls .wa-call-end{background:#e53945!important;max-width:64px!important;border-radius:22px!important}
+
+
+/* Adaptive camera framing + one-row live controls */
+body.live-room-open .host-live-bottom{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;gap:7px!important;overflow-x:auto!important;
+ overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;
+ -webkit-overflow-scrolling:touch!important;
+}
+body.live-room-open .host-live-bottom::-webkit-scrollbar{display:none!important}
+body.live-room-open .host-live-bottom>button{
+ flex:0 0 auto!important;min-width:max-content!important;width:auto!important;
+ white-space:nowrap!important;padding:10px 13px!important;
+}
+body.live-room-open .host-live-bottom>#hostLiveChatInput{
+ flex:1 0 150px!important;min-width:130px!important;width:auto!important;
+}
+body.live-room-open .host-live-bottom>#hostLiveChatSend{flex:0 0 auto!important}
+.whatsapp-call-screen .wa-call-controls{
+ flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+ white-space:nowrap!important;scrollbar-width:none!important;
+}
+.whatsapp-call-screen .wa-call-controls::-webkit-scrollbar{display:none!important}
+.whatsapp-call-screen .wa-call-controls button{flex:0 0 auto!important;min-width:58px!important}
+@media(max-width:420px){
+ body.live-room-open .host-live-bottom{gap:5px!important;padding:10px 7px!important}
+ body.live-room-open .host-live-bottom>button{padding:9px 10px!important;font-size:12px!important}
+ .whatsapp-call-screen .wa-call-controls{gap:5px!important;padding:12px 6px!important}
+ .whatsapp-call-screen .wa-call-controls button{min-width:52px!important}
+}
