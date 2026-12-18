@@ -29,11 +29,25 @@ jobs:
         shell: bash
         run: |
           mkdir -p www
-          find . -maxdepth 1 -mindepth 1 ! -name .git ! -name .github ! -name node_modules ! -name android ! -name www -exec cp -R {} www/ \;
+          find . -maxdepth 1 -mindepth 1 ! -name .git ! -name .github ! -name node_modules ! -name android ! -name www -exec cp -R {} www/ if: steps.signing.outputs.has_signing != 'true';
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Android project
         run: npm run android:sync
+      - name: Check whether release signing is configured
+        id: signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [[ -n "$ANDROID_KEYSTORE_BASE64" && -n "$ANDROID_KEYSTORE_PASSWORD" && -n "$ANDROID_KEY_ALIAS" && -n "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "has_signing=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_signing=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Configure persistent release signing
         if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
         shell: bash
