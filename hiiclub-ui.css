@@ -125,3 +125,17 @@ html,body{background:#0d0a16!important;color:var(--ink)!important}
   .bottom-nav button.active,.bottom-nav button:hover{color:#fff!important;background:#241a3d!important}
   .reference-creator-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+
+
+/* Final 60/40 host earnings preview and owner revenue dashboard */
+.host-rate-estimate,.owner-revenue-split,.owner-revenue-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.host-rate-estimate>div,.owner-revenue-split>div,.owner-revenue-totals>article{background:linear-gradient(145deg,#17142a,#11101b);border:1px solid #3b3155;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.host-rate-estimate small,.owner-revenue-split small,.owner-revenue-totals small{color:#b9b2c9;font-size:12px}
+.host-rate-estimate b,.owner-revenue-split b,.owner-revenue-totals b{color:#f5d78a;font-size:19px}
+.owner-revenue-source-list{display:grid;gap:8px;margin:12px 0}
+.owner-revenue-source-list>article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #342b49;border-radius:12px;background:#14111f}
+.owner-revenue-source-list>article div{display:flex;flex-direction:column;gap:4px}
+.owner-revenue-source-list small{font-size:12px;color:#aaa2ba}
+.owner-revenue-source-list strong{font-size:13px;color:#e7c77b;text-align:right}
+.owner-revenue-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.owner-revenue-totals{grid-template-columns:repeat(4,minmax(0,1fr))}}
