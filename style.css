@@ -3239,3 +3239,14 @@ body.live-room-open #privateCallPanel #privateLocalVideo,
 .official-support-feedback{background:linear-gradient(110deg,#49305f,#2a1b40)!important;color:#f6eaff!important;border:1px solid #80639d!important}
 .official-support-note{text-align:center;font-size:12px;line-height:1.7;color:#9f91ac;padding:0 12px;margin:0 auto;max-width:450px}
 @media(min-width:600px){.official-support-page{max-width:720px;margin:0 auto}.official-support-actions{flex-direction:row}.official-support-actions>*{flex:1}}
+
+
+/* v213 — wider, natural host selfie framing: undo the tight full-screen crop */
+body.live-room-open .host-live-stage-full>video#hostLiveVideo,
+#hostLiveStage video#hostLiveVideo{
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:scaleX(-1) scale(.72)!important;
+  transform-origin:center center!important;
+  background:#050505!important;
+}
