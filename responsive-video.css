@@ -359,3 +359,35 @@ body.live-room-open .host-live-bottom>#hostLiveChatSend{grid-column:span 2!impor
  #screen .host-live-page .host-live-stage-full .host-live-bottom{gap:7px!important;padding:9px!important}
  #screen .host-live-page .host-live-stage-full .host-live-bottom>button{min-height:44px!important;font-size:10px!important}
 }
+
+
+/* v225: host Live toolbar — compact horizontal rows with breathing room.
+   Explicit stage-tree selector wins over legacy flex/column styles on mobile. */
+#screen .host-live-page .host-live-stage-full .host-live-bottom{
+  position:absolute!important;left:clamp(12px,3vw,22px)!important;right:clamp(12px,3vw,22px)!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;z-index:40!important;
+  display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:14px!important;border:1px solid rgba(226,190,113,.34)!important;border-radius:22px!important;
+  background:rgba(12,8,18,.92)!important;box-shadow:0 10px 30px rgba(0,0,0,.36)!important;
+  backdrop-filter:blur(16px)!important;white-space:normal!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-bottom>button{
+  display:flex!important;flex:1 1 calc(33.333% - 10px)!important;width:auto!important;min-width:0!important;max-width:calc(33.333% - 7px)!important;
+  min-height:50px!important;margin:0!important;padding:9px 6px!important;align-items:center!important;justify-content:center!important;
+  border-radius:16px!important;white-space:nowrap!important;text-align:center!important;
+  font-size:clamp(11px,2.9vw,14px)!important;line-height:1.15!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-bottom>input{
+  display:block!important;flex:1 1 68%!important;width:auto!important;min-width:0!important;max-width:none!important;
+  min-height:50px!important;margin:0!important;padding:0 14px!important;border-radius:15px!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-bottom>#hostLiveChatSend{
+  flex:1 1 25%!important;max-width:none!important;min-width:72px!important;
+}
+#screen .host-live-page .host-live-stage-full #hostLiveViewerCount,
+#screen .host-live-page .host-live-viewers-panel{display:none!important}
+@media(max-width:380px){
+ #screen .host-live-page .host-live-stage-full .host-live-bottom{gap:7px!important;padding:10px!important}
+ #screen .host-live-page .host-live-stage-full .host-live-bottom>button{min-height:46px!important;font-size:10px!important}
+}
