@@ -482,3 +482,23 @@ body.live-room-open .host-live-bottom>#hostLiveChatSend{grid-column:span 2!impor
  #screen .host-live-page .host-live-stage-full .host-live-chat-composer input{min-height:46px!important;padding:0 10px!important;font-size:12px!important}
  #screen .host-live-page .host-live-stage-full .host-live-chat-composer #hostLiveChatSend{flex-basis:68px!important;width:68px!important;min-width:68px!important;max-width:68px!important;min-height:46px!important;font-size:12px!important}
 }
+
+
+/* v228: viewer count and live hourly rank directly beneath the End action. */
+#screen .host-live-page .host-live-stage-full .host-live-topline{
+ display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-end-stack{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ gap:5px!important;margin-left:auto!important;min-width:104px!important;text-align:center!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-end-stack #hostLiveEndButton{
+ width:100%!important;min-width:104px!important;margin:0!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-viewer-count,
+#screen .host-live-page .host-live-stage-full .host-live-hourly-rank{
+ display:block!important;width:100%!important;text-align:center!important;
+ color:#f5e6c7!important;font-size:12px!important;font-weight:600!important;line-height:1.25!important;
+ text-shadow:0 1px 5px rgba(0,0,0,.8)!important;
+}
+#screen .host-live-page .host-live-stage-full .host-live-hourly-rank{color:#f6d58e!important;font-size:11px!important}
