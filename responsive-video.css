@@ -189,3 +189,30 @@ body .video-reference-stage>video{object-fit:cover!important;object-position:cen
  #verifiedHostGoLive>div small{font-size:9px}
  #homeGoLiveButton{padding:0 12px;font-size:11px}
 }
+
+
+/* v218: one horizontal scroll row for all host Live controls */
+body.live-room-open .host-live-bottom{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:flex-start!important;
+ gap:7px!important;max-height:none!important;height:auto!important;
+ overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+ scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+}
+body.live-room-open .host-live-bottom::-webkit-scrollbar{display:none!important}
+body.live-room-open .host-live-bottom>button{
+ flex:0 0 auto!important;width:auto!important;min-width:max-content!important;
+ max-width:none!important;white-space:nowrap!important;min-height:42px!important;
+}
+body.live-room-open .host-live-bottom>input{
+ flex:0 0 160px!important;width:160px!important;min-width:150px!important;
+ max-width:160px!important;
+}
+body.live-room-open .host-live-bottom>#hostLiveChatSend{flex:0 0 auto!important}
+.masti-update-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
+.masti-update-actions .pill-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
+.masti-update-actions .secondary{background:rgba(255,255,255,.08)}
+@media(max-width:420px){
+ body.live-room-open .host-live-bottom{gap:5px!important;padding:8px 6px!important}
+ body.live-room-open .host-live-bottom>button{padding:8px 10px!important;font-size:11px!important}
+}
