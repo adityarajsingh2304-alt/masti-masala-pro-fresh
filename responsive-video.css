@@ -265,3 +265,14 @@ body .private-call-video video:not(#privateLocalVideo):not(#viewerPrivateLocalVi
   object-position:center center!important;
   background:#050505!important;
 }
+
+
+/* v222: host broadcast must preserve the entire 3:4 camera frame.
+   The 9:16 screen is taller than the camera feed; contain avoids face enlargement/cropping.
+   Keep the stage black behind the full-frame feed; UI controls remain overlaid. */
+body.live-room-open .host-live-stage-full>video,
+body.live-room-open .host-live-stage-full video#hostLiveVideo {
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#050505!important;
+}
