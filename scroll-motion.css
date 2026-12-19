@@ -1,18 +1,47 @@
-/* Scroll-driven motion layer for the public landing page only */
-:root{scroll-behavior:smooth}
+/* Masti Masala Pro — cinematic 3D landing motion */
+:root{scroll-behavior:smooth;--motion-gold:#f4ce78}
 html{scroll-padding-top:90px}
 body{overflow-x:hidden}
-.scroll-progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#a9782b,#ffe7a0,#b77b22);z-index:9999;pointer-events:none;box-shadow:0 0 12px #e9bd6270}
-[data-reveal]{opacity:0;transform:translate3d(0,42px,0);filter:blur(5px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
-[data-reveal="left"]{transform:translate3d(-48px,0,0)}
-[data-reveal="right"]{transform:translate3d(48px,0,0)}
-[data-reveal="scale"]{transform:translate3d(0,24px,0) scale(.94)}
-[data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);will-change:auto}
-.hero-art{--scroll-shift:0px}
-.hero-art .phone-card{transform:translate3d(0,var(--scroll-shift),0) rotate(3deg);transition:transform .12s linear}
-.section-heading h2 em{background-size:200% 100%;animation:goldSweep 7s ease-in-out infinite alternate}
+.scroll-progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#9b671f,#fff0b6,#d89c32);z-index:9999;pointer-events:none;box-shadow:0 0 18px #e9bd6280}
+.hero{perspective:1400px;transform-style:preserve-3d}
+.hero-art{position:relative;isolation:isolate;transform-style:preserve-3d}
+.hero-art:before,.hero-art:after{content:"";position:absolute;z-index:0;pointer-events:none;border:1px solid #e8bd6240;border-radius:50%;width: min(84%,520px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 36px #dcae4920,inset 0 0 34px #dcae4910;animation:orbitFloat 13s ease-in-out infinite}
+.hero-art:after{width:min(68%,420px);transform:translate(-50%,-50%) rotateX(68deg) rotateZ(35deg);border-color:#fff0b52b;animation-duration:17s;animation-direction:reverse}
+@keyframes orbitFloat{0%,100%{translate:0 -8px;rotate:0deg}50%{translate:0 10px;rotate:9deg}}
+.hero-3d-stage{transform-style:preserve-3d;filter:drop-shadow(0 18px 48px #d7a94735)}
+.phone-card{transform:translateZ(70px) rotateY(-10deg) rotateX(4deg);transform-style:preserve-3d;box-shadow:0 45px 100px #000e,0 0 55px #dcae4930,inset 0 1px #fff4;animation:phoneFloat 6s ease-in-out infinite}
+@keyframes phoneFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -15px;rotate:1deg}}
+.floating-tag{transform:translateZ(115px);animation:tagFloat 5s ease-in-out infinite}
+.tag-bottom{animation-delay:-2.4s}
+@keyframes tagFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.trust-strip,.host-card,.metric,.feature-band article,.steps-grid article,.app-panel,.faq-list details,.owner-note{transform-style:preserve-3d;backface-visibility:hidden}
+.host-card,.feature-band article,.steps-grid article,.metric,.faq-list details{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.75,.2,1),border-color .35s,box-shadow .45s}
+.host-card:before,.feature-band article:before,.steps-grid article:before,.metric:before,.faq-list details:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,50%),#f6d58b22,transparent 42%);transition:opacity .35s}
+.host-card:hover:before,.feature-band article:hover:before,.steps-grid article:hover:before,.metric:hover:before,.faq-list details:hover:before{opacity:1}
+.host-card:hover,.feature-band article:hover,.steps-grid article:hover,.metric:hover,.faq-list details:hover{border-color:#d3a64e;box-shadow:0 28px 70px #000b,0 0 32px #d7a94720}
+[data-reveal]{opacity:0;transform:translate3d(0,58px,0) rotateX(5deg) scale(.975);filter:blur(7px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+[data-reveal="left"]{transform:translate3d(-65px,0,0) rotateY(8deg)}
+[data-reveal="right"]{transform:translate3d(65px,0,0) rotateY(-8deg)}
+[data-reveal="scale"]{transform:translate3d(0,28px,0) scale(.88) rotateX(9deg)}
+[data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);filter:blur(0);will-change:auto}
+.section-heading h2 em{background-size:220% 100%;animation:goldSweep 6s ease-in-out infinite alternate}
 @keyframes goldSweep{from{background-position:0% 50%}to{background-position:100% 50%}}
-.host-card,.metric,.feature-band article,.steps-grid article{transform-style:preserve-3d}
-.host-card.is-visible:hover,.feature-band article.is-visible:hover,.steps-grid article.is-visible:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 28px 70px #000b,0 0 35px #d7a94718}
-@media(max-width:760px){[data-reveal]{transform:translate3d(0,24px,0);filter:none;transition-duration:.58s}.hero-art .phone-card{transform:rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none;filter:none}.scroll-progress{display:none}}
+.section{perspective:1200px}
+.section-heading{transform-style:preserve-3d}
+.section-heading h2{transform:translateZ(24px)}
+.app-panel{position:relative;overflow:hidden;box-shadow:0 35px 100px #0008,inset 0 1px #ffffff14}
+.app-panel:after{content:"";position:absolute;width:420px;height:420px;right:-100px;top:-180px;border:1px solid #f0c66a45;border-radius:50%;box-shadow:0 0 0 24px #f0c66a08,0 0 0 52px #f0c66a06;pointer-events:none;animation:orbitFloat 12s ease-in-out infinite}
+@media(max-width:760px){
+ html{scroll-padding-top:70px}
+ .hero-art:before{width:95%}.hero-art:after{width:75%}
+ .phone-card{animation-duration:7s;transform:rotateY(-5deg) rotateX(2deg)}
+ .floating-tag{transform:scale(.92)}
+ [data-reveal]{transform:translate3d(0,32px,0) scale(.985);filter:none;transition-duration:.65s}
+ .app-panel:after{width:260px;height:260px;right:-130px;top:-100px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ [data-reveal]{opacity:1;transform:none;filter:none}
+ .scroll-progress{display:none}
+}
