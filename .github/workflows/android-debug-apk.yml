@@ -162,9 +162,18 @@ jobs:
         run: |
           set -euo pipefail
           RES=android/app/src/main/res
+          python - <<'PY'
+          from pathlib import Path
+          import base64, re
+          svg = Path("brand-logo.svg").read_text()
+          match = re.search(r"data:image/jpeg;base64,([A-Za-z0-9+/=]+)", svg)
+          if not match:
+              raise SystemExit("Embedded Masti Masala Pro logo image not found")
+          Path("/tmp/masti-masala-pro-icon.jpg").write_bytes(base64.b64decode(match.group(1)))
+          PY
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do mkdir -p "$RES/mipmap-${density}"; done
           mkdir -p "$RES/mipmap-anydpi-v26" "$RES/drawable"
-          convert -background '#09050f' brand-logo.svg -resize 48x48^ -gravity center -extent 48x48 "$RES/mipmap-mdpi/ic_launcher.png"
+          convert -background '#09050f' /tmp/masti-masala-pro-icon.jpg -resize 48x48^ -gravity center -extent 48x48 "$RES/mipmap-mdpi/ic_launcher.png"
           convert -background '#09050f' brand-logo.svg -resize 72x72^ -gravity center -extent 72x72 "$RES/mipmap-hdpi/ic_launcher.png"
           convert -background '#09050f' brand-logo.svg -resize 96x96^ -gravity center -extent 96x96 "$RES/mipmap-xhdpi/ic_launcher.png"
           convert -background '#09050f' brand-logo.svg -resize 144x144^ -gravity center -extent 144x144 "$RES/mipmap-xxhdpi/ic_launcher.png"
@@ -176,7 +185,7 @@ jobs:
             convert "$base" -modulate 100,125,100 -fill '#8b5cf6' -colorize 18 "$RES/mipmap-${density}/ic_launcher_purple.png"
             convert "$base" -colorspace Gray -fill '#d8d8d8' -colorize 12 "$RES/mipmap-${density}/ic_launcher_classic.png"
           done
-          convert -background none brand-logo.svg -resize 432x432 -gravity center -extent 432x432 "$RES/drawable/ic_launcher_foreground.png"
+          convert -background none /tmp/masti-masala-pro-icon.jpg -resize 432x432 -gravity center -extent 432x432 "$RES/drawable/ic_launcher_foreground.png"
           cat > "$RES/values/ic_launcher_background.xml" <<'XML'
           <resources><color name="ic_launcher_background">#09050f</color></resources>
           XML
