@@ -271,19 +271,6 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Apply explicit compatible APK signatures
-        if: steps.signing.outputs.has_signing == 'true'
-        shell: bash
-        env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          APK=android/app/build/outputs/apk/release/app-release.apk
-          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          "$BUILD_TOOLS/apksigner" sign --ks "$ANDROID_KEYSTORE_PATH" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass "pass:$ANDROID_KEYSTORE_PASSWORD" --key-pass "pass:$ANDROID_KEY_PASSWORD" --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true "$APK"
-
       - name: Verify APK package and signatures
         if: steps.signing.outputs.has_signing == 'true'
         shell: bash
@@ -291,8 +278,10 @@ jobs:
           set -euo pipefail
           APK=android/app/build/outputs/apk/release/app-release.apk
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          # Verify the APK exactly as produced and signed by Gradle; do not re-sign it.
+          "$BUILD_TOOLS/zipalign" -c -v 4 "$APK"
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee /tmp/masti-signature.txt
-          # Android 7+ installs require v2; v1 may be unavailable on modern signing output.
+          grep -q "Verified using v1 scheme (JAR signing): true" /tmp/masti-signature.txt
           grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" /tmp/masti-signature.txt
           "$BUILD_TOOLS/aapt" dump badging "$APK" | tee /tmp/masti-apk-badging.txt
           grep -q "package: name='com.mastimasala.pro'" /tmp/masti-apk-badging.txt
