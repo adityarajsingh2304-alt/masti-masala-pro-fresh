@@ -94,7 +94,15 @@ jobs:
           from pathlib import Path
           p=Path("android/app/src/main/AndroidManifest.xml")
           s=p.read_text()
-          s=s.replace('<application', '<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"', 1)
+          import re
+          m=re.search(r'<application\\b[^>]*>', s)
+          if not m:
+              raise SystemExit("Android application manifest tag not found")
+          tag=m.group(0)
+          tag=re.sub(r'\\s+android:icon="[^"]*"', '', tag)
+          tag=re.sub(r'\\s+android:roundIcon="[^"]*"', '', tag)
+          tag=tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
+          s=s[:m.start()] + tag + s[m.end():]
           p.write_text(s)
           PY
           echo "Official legacy and adaptive launcher icons installed."
