@@ -107,7 +107,7 @@ jobs:
           tag += ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"'
           s=s[:start] + tag + s[end:]
           p.write_text(s)
-          PYY
+          PY
           echo "Official legacy and adaptive launcher icons installed."
 
       - name: Check whether release signing is configured
