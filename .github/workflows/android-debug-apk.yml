@@ -148,26 +148,14 @@ jobs:
                 storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("ANDROID_KEY_ALIAS")
                 keyPassword System.getenv("ANDROID_KEY_PASSWORD")
-              }
-            }
-            buildTypes {
-              release {
-                signingConfig signingConfigs.release
-              }
-            }
-            signingConfigs {
-              release {
                 enableV1Signing = true
                 enableV2Signing = true
                 enableV3Signing = true
               }
             }
-            // Keep legacy JAR signing enabled for wider Android installer compatibility.
-            tasks.configureEach {
-              if (name == "validateSigningRelease") {
-                doLast {
-                  println("Release signing compatibility: V1/V2/V3 enabled")
-                }
+            buildTypes {
+              release {
+                signingConfig signingConfigs.release
               }
             }
           }
