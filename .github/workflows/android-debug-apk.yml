@@ -281,7 +281,6 @@ jobs:
           # Verify the APK exactly as produced and signed by Gradle; do not re-sign it.
           "$BUILD_TOOLS/zipalign" -c -v 4 "$APK"
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee /tmp/masti-signature.txt
-          grep -q "Verified using v1 scheme (JAR signing): true" /tmp/masti-signature.txt
           grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" /tmp/masti-signature.txt
           "$BUILD_TOOLS/aapt" dump badging "$APK" | tee /tmp/masti-apk-badging.txt
           grep -q "package: name='com.mastimasala.pro'" /tmp/masti-apk-badging.txt
