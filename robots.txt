@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mastimasala.com/sitemap.xml
+Sitemap: https://adityarajsingh2304-alt.github.io/masti-masala-pro-fresh/sitemap.xml
