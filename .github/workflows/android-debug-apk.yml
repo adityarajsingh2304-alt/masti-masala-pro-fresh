@@ -110,10 +110,20 @@ jobs:
           JAVA
           MAIN="$JAVA_DIR/MainActivity.java"
           if [ ! -f "$MAIN" ]; then echo "Generated Capacitor MainActivity not found"; exit 1; fi
-          if ! grep -q 'LauncherIconPlugin.class' "$MAIN"; then
-            sed -i '/import com.getcapacitor.BridgeActivity;/a import com.mastimasala.pro.LauncherIconPlugin;' "$MAIN"
-            sed -i '/public class MainActivity extends BridgeActivity {/a\    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(LauncherIconPlugin.class);\n        super.onCreate(savedInstanceState);\n    }' "$MAIN"
-          fi
+          cat > "$MAIN" <<'JAVA'
+          package com.mastimasala.pro;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              registerPlugin(LauncherIconPlugin.class);
+              super.onCreate(savedInstanceState);
+            }
+          }
+          JAVA
           python - <<'PY'
           from pathlib import Path
           import re
