@@ -63,6 +63,86 @@ jobs:
       - name: Sync Android project
         run: npm run android:sync
 
+      - name: Install native launcher icon switching
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAVA_DIR=android/app/src/main/java/com/mastimasala/pro
+          mkdir -p "$JAVA_DIR"
+          cat > "$JAVA_DIR/LauncherIconPlugin.java" <<'JAVA'
+          package com.mastimasala.pro;
+
+          import android.content.ComponentName;
+          import android.content.pm.PackageManager;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          @CapacitorPlugin(name = "LauncherIcon")
+          public class LauncherIconPlugin extends Plugin {
+            @PluginMethod
+            public void setIcon(PluginCall call) {
+              String icon = call.getString("icon");
+              String selected;
+              if ("gold".equals(icon)) selected = "IconGold";
+              else if ("purple".equals(icon)) selected = "IconPurple";
+              else if ("classic".equals(icon)) selected = "IconClassic";
+              else { call.reject("Unknown app icon"); return; }
+
+              PackageManager pm = getContext().getPackageManager();
+              String[] aliases = {"IconGold", "IconPurple", "IconClassic"};
+              try {
+                for (String alias : aliases) {
+                  int state = alias.equals(selected)
+                    ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+                  pm.setComponentEnabledSetting(
+                    new ComponentName(getContext(), "com.mastimasala.pro." + alias),
+                    state, PackageManager.DONT_KILL_APP);
+                }
+                call.resolve();
+              } catch (Exception error) {
+                call.reject("Android could not switch the launcher icon", error);
+              }
+            }
+          }
+          JAVA
+          MAIN="$JAVA_DIR/MainActivity.java"
+          if [ ! -f "$MAIN" ]; then echo "Generated Capacitor MainActivity not found"; exit 1; fi
+          if ! grep -q 'LauncherIconPlugin.class' "$MAIN"; then
+            sed -i '/import com.getcapacitor.BridgeActivity;/a import com.mastimasala.pro.LauncherIconPlugin;' "$MAIN"
+            sed -i '/public class MainActivity extends BridgeActivity {/a\    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(LauncherIconPlugin.class);\n        super.onCreate(savedInstanceState);\n    }' "$MAIN"
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("android/app/src/main/AndroidManifest.xml")
+          s=p.read_text()
+          m=re.search(r'<activity(?=[^>]*android:name="[^"]*MainActivity")[\s\S]*?</activity>',s)
+          if not m: raise SystemExit("MainActivity manifest entry not found")
+          block=m.group(0)
+          block=re.sub(r'<intent-filter>[\s\S]*?</intent-filter>', '', block)
+          block=re.sub(r'android:exported="[^"]+"', 'android:exported="false"', block)
+          s=s[:m.start()]+block+s[m.end():]
+          aliases = '''
+              <activity-alias android:name=".IconGold" android:targetActivity=".MainActivity" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher_gold" android:label="Masti Masala Pro">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity-alias>
+              <activity-alias android:name=".IconPurple" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_purple" android:label="Masti Masala Pro">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity-alias>
+              <activity-alias android:name=".IconClassic" android:targetActivity=".MainActivity" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_classic" android:label="Masti Masala Pro">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity-alias>
+          '''
+          pos=s.rfind('</application>')
+          if pos<0: raise SystemExit("application closing tag missing")
+          s=s[:pos]+aliases+s[pos:]
+          p.write_text(s)
+          PY
+          echo "Native launcher icon plugin and three launcher aliases installed."
+
       - name: Install image conversion tools
         run: sudo apt-get update && sudo apt-get install -y imagemagick
 
