@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#32103f"/><stop offset=".72" stop-color="#13091d"/><stop offset="1" stop-color="#07040c"/></radialGradient>
+ <linearGradient id="gold" x2="0.9" y2="1"><stop stop-color="#fff3a5"/><stop offset=".3" stop-color="#ffd33d"/><stop offset=".65" stop-color="#e99100"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff83d7"/><stop offset="1" stop-color="#d90087"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="256" cy="256" r="246" fill="#08050d" stroke="url(#gold)" stroke-width="13"/>
+<circle cx="256" cy="256" r="230" fill="url(#bg)" stroke="#d58b19" stroke-width="3"/>
+<circle cx="256" cy="256" r="217" fill="none" stroke="#ffdc69" stroke-opacity=".45" stroke-width="2"/>
+<path d="M170 133 L190 72 L230 115 L257 49 L285 115 L326 72 L343 136 Q257 164 170 136Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="7" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M179 147 Q256 164 333 147" fill="none" stroke="#ffda54" stroke-width="8" stroke-linecap="round"/>
+<path d="M86 254 Q125 192 164 242 Q192 280 132 329 Q70 275 86 254Z" fill="none" stroke="#ff36b6" stroke-width="9"/>
+<path d="M359 231 h54 q13 0 13 13 v32 q0 13 -13 13 h-54 q-13 0 -13 -13 v-32 q0 -13 13 -13Z" fill="none" stroke="#ff37b6" stroke-width="9"/>
+<path d="M426 243 l38 -20 v74 l-38 -20Z" fill="none" stroke="#ff37b6" stroke-width="8" stroke-linejoin="round"/>
+<path d="M238 242 l48 28 -48 28Z" fill="#fff4c8" stroke="#ffd54a" stroke-width="4"/>
+<text x="256" y="302" text-anchor="middle" font-family="Georgia,serif" font-size="61" font-style="italic" font-weight="bold" fill="url(#gold)" stroke="#6e2d17" stroke-width="1.4">Masti</text>
+<text x="256" y="354" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-style="italic" font-weight="bold" fill="url(#pink)">Masala</text>
+<path d="M117 371 Q256 405 395 371" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<rect x="177" y="390" width="158" height="59" rx="28" fill="url(#gold)" stroke="#fff0a0" stroke-width="4"/>
+<text x="256" y="431" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" fill="#321329">PRO</text>
+<text x="256" y="478" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#f7e4b3">CONNECT • CHAT • CALL • LIVE</text>
+</svg>
