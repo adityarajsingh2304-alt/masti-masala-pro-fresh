@@ -1,0 +1,19 @@
+/* Scroll-driven motion layer for the public landing page only */
+:root{scroll-behavior:smooth}
+html{scroll-padding-top:90px}
+body{overflow-x:hidden}
+.scroll-progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#a9782b,#ffe7a0,#b77b22);z-index:9999;pointer-events:none;box-shadow:0 0 12px #e9bd6270}
+[data-reveal]{opacity:0;transform:translate3d(0,42px,0);filter:blur(5px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+[data-reveal="left"]{transform:translate3d(-48px,0,0)}
+[data-reveal="right"]{transform:translate3d(48px,0,0)}
+[data-reveal="scale"]{transform:translate3d(0,24px,0) scale(.94)}
+[data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);will-change:auto}
+.hero-copy [data-reveal]{opacity:1;filter:none;transform:none}
+.hero-art{--scroll-shift:0px}
+.hero-art .phone-card{transform:translate3d(0,var(--scroll-shift),0) rotate(3deg);transition:transform .12s linear}
+.section-heading h2 em{background-size:200% 100%;animation:goldSweep 7s ease-in-out infinite alternate}
+@keyframes goldSweep{from{background-position:0% 50%}to{background-position:100% 50%}}
+.host-card,.metric,.feature-band article,.steps-grid article{transform-style:preserve-3d}
+.host-card.is-visible:hover,.feature-band article.is-visible:hover,.steps-grid article.is-visible:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 28px 70px #000b,0 0 35px #d7a94718}
+@media(max-width:760px){[data-reveal]{transform:translate3d(0,24px,0);filter:none;transition-duration:.58s}.hero-art .phone-card{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none;filter:none}.scroll-progress{display:none}}
