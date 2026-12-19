@@ -8,7 +8,6 @@ body{overflow-x:hidden}
 [data-reveal="right"]{transform:translate3d(48px,0,0)}
 [data-reveal="scale"]{transform:translate3d(0,24px,0) scale(.94)}
 [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);will-change:auto}
-.hero-copy [data-reveal]{opacity:1;filter:none;transform:none}
 .hero-art{--scroll-shift:0px}
 .hero-art .phone-card{transform:translate3d(0,var(--scroll-shift),0) rotate(3deg);transition:transform .12s linear}
 .section-heading h2 em{background-size:200% 100%;animation:goldSweep 7s ease-in-out infinite alternate}
