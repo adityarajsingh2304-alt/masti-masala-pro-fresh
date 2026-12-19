@@ -94,17 +94,20 @@ jobs:
           from pathlib import Path
           p=Path("android/app/src/main/AndroidManifest.xml")
           s=p.read_text()
-          import re
-          m=re.search(r'<application\\b[^>]*>', s)
-          if not m:
+          start=s.find("<application")
+          if start < 0:
               raise SystemExit("Android application manifest tag not found")
-          tag=m.group(0)
-          tag=re.sub(r'\\s+android:icon="[^"]*"', '', tag)
-          tag=re.sub(r'\\s+android:roundIcon="[^"]*"', '', tag)
-          tag=tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
-          s=s[:m.start()] + tag + s[m.end():]
+          end=s.find(">", start)
+          if end < 0:
+              raise SystemExit("Android application manifest opening tag is incomplete")
+          tag=s[start:end]
+          import re
+          tag=re.sub(r'\s+android:icon="[^"]*"', '', tag)
+          tag=re.sub(r'\s+android:roundIcon="[^"]*"', '', tag)
+          tag += ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"'
+          s=s[:start] + tag + s[end:]
           p.write_text(s)
-          PY
+          PYY
           echo "Official legacy and adaptive launcher icons installed."
 
       - name: Check whether release signing is configured
