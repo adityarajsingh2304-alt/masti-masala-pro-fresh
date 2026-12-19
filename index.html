@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090812">
 <meta name="description" content="Masti Masala Pro — live video, private video calls, creator profiles, gifts, Gems and host earnings. Download the official Android app.">
-<link rel="canonical" href="https://adityarajsingh2304-alt.github.io/masti-masala-pro-fresh/">
+<link rel="canonical" href="https://mastimasala.com/">
 <link rel="icon" type="image/svg+xml" href="./brand-logo.svg">
 <title>Masti Masala Pro — Live. Connect. Celebrate.</title>
 <link rel="stylesheet" href="./agency-site.css?v2">
@@ -33,6 +33,45 @@ body{background:radial-gradient(ellipse at 80% 0%,#321647 0,transparent 38%),rad
 .section-kicker{color:#e7c5ff;font-size:10px;font-weight:800;letter-spacing:2px}.owner-note{padding:20px;border-radius:16px;background:#201a2a;border:1px solid #56436a;color:#c8bfd1;font-size:12px;line-height:1.8}.owner-note b{color:#f5d58c}
 .faq-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.faq-list details{border:1px solid #3a3049;border-radius:15px;padding:17px;background:#151221}.faq-list summary{font-size:13px;font-weight:700;cursor:pointer}.faq-list p{font-size:12px;color:#b9b0c4;line-height:1.7;margin-bottom:0}
 @media(max-width:760px){.agency-header{height:66px}.agency-header nav{display:none}.hero{padding-top:50px;min-height:0}.hero h1{font-size:54px}.hero-art{min-height:370px}.phone-card{width:220px;height:370px}.trust-strip{margin:0 14px}.metric-grid{grid-template-columns:repeat(2,1fr)}.rate-head{align-items:flex-start;flex-direction:column}.rate-table th,.rate-table td{padding:12px 11px;font-size:11px}.feature-band,.faq-list{grid-template-columns:1fr}.section{padding:68px 18px}}
+
+/* Luxury 3D refresh — landing-page only; app.html and app.js remain untouched. */
+:root{--bg:#070707;--panel:#11100d;--line:#44351b;--gold:#e9bd62;--gold-bright:#ffe6a1;--muted:#b7ad9a}
+body{background:radial-gradient(ellipse at 78% 5%,#49351555 0,transparent 34%),radial-gradient(ellipse at 8% 45%,#2a211255 0,transparent 34%),#070707}
+.agency-header{border-bottom:1px solid #c99a3b2b}
+.brand b{color:#f0c76e}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#d5a64c0b 70%,transparent)}
+.hero h1 em,.section-heading h2 em{background:linear-gradient(100deg,#fff2c4,#e8b94e 48%,#fff0b3);background-clip:text;-webkit-background-clip:text}
+.hero-3d-stage{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+.hero-3d-stage canvas{display:block;width:100%;height:100%}
+.hero-copy,.hero-art>*:not(.hero-3d-stage){position:relative;z-index:1}
+.hero-art{isolation:isolate}
+.phone-card{border-color:#c69a4d;background:linear-gradient(145deg,#282014,#090806);box-shadow:0 35px 100px #000e,0 0 55px #e6b54b20;transform:rotate(3deg);transition:transform .35s ease}
+.phone-card:hover{transform:rotate(0) translateY(-5px)}
+.phone-screen{background:radial-gradient(circle at 50% 25%,#8a6529,#241a0b 60%,#090806)}
+.live-pill{background:#4b2910;color:#ffdc91}
+.floating-tag{border-color:#80612d;background:#100e09ed;box-shadow:0 16px 48px #000b,0 0 25px #d4a64a12}
+.floating-tag>span{background:#352713;color:#ffdc91}
+.trust-strip{border-color:#a17b3b55;background:linear-gradient(110deg,#ffffff08,#d4a94b0b,#ffffff05)}
+.trust-strip b,.steps-grid article>b,.card-icon{color:#f1ca73}
+.host-card,.steps-grid article,.feature-band article,.faq-list details{border-color:#55421f;background:linear-gradient(145deg,#17140e,#0d0c09)}
+.host-card:hover{border-color:#c89b48;box-shadow:0 18px 45px #0008,0 0 28px #d7a94712}
+.card-icon{background:linear-gradient(135deg,#493719,#21190c)}
+.host-card-main{border-color:#b98a39;background:linear-gradient(145deg,#30230f,#171108)}
+.eligibility{border-color:#745727;background:#1b160d;color:#d0c3a9}
+.app-panel{border-color:#9d783b;background:radial-gradient(ellipse at 90% 10%,#6a4b1b,#21190d 58%,#100d08)}
+.button-gold,.header-download{background:linear-gradient(115deg,#fff0b5,#e4b24c 55%,#b77b22);color:#211606}
+.button-outline{border-color:#806333;background:#ffffff05}
+.safety-links a{border-color:#594521}
+.agency-footer{border-color:#ffffff18}
+.metric{border-color:#55421f;background:#15120c}
+.metric strong{color:#f3ce79}
+.rate-box{border-color:#72582d;background:#141109}
+.rate-head{background:linear-gradient(100deg,#3b2b12,#1b150b)}
+.splitbar span:first-child{background:linear-gradient(90deg,#e7b64f,#ffe4a0)}
+@media(max-width:760px){.hero-3d-stage{inset:0 -8% 0 -8%;opacity:.82}.phone-card{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.phone-card,.host-card{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -51,7 +90,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#321647 0,transparent 38%),rad
   <div class="hero-notes"><span>18+ community</span><span>Live video & private calls</span><span>Gifts, Gems & creator tools</span></div>
  </div>
  <div class="hero-art">
-  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <div class="hero-3d-stage" id="hero3d" aria-hidden="true"></div><div class="glow glow-one"></div><div class="glow glow-two"></div>
   <div class="phone-card"><div class="phone-top"><span>MASTI MASALA PRO</span><span class="live-pill">● LIVE</span></div><div class="phone-screen"><img src="./brand-logo.svg" alt="Masti Masala Pro"><div class="phone-caption"><b>Find your people.</b><small>Go Live · Video calls · Gifts</small></div></div><div class="phone-bottom"><span>⌂</span><span>♡</span><span>✦</span><span>▤</span></div></div>
   <div class="floating-tag tag-top"><span>✦</span><div><b>Gifts & Gems</b><small>Send a little love</small></div></div><div class="floating-tag tag-bottom"><span>◉</span><div><b>Creator Live</b><small>Join the moment</small></div></div>
  </div>
@@ -126,5 +165,69 @@ body{background:radial-gradient(ellipse at 80% 0%,#321647 0,transparent 38%),rad
 </section>
 </main>
 <footer class="agency-footer"><a class="brand" href="./"><img src="./brand-logo.svg" alt=""><span>MASTI MASALA <b>PRO</b></span></a><span>© 2026 Masti Masala Pro. All rights reserved.</span><a href="mailto:mastimasalapro001@gmail.com">Official Support</a></footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const mount=document.getElementById('hero3d');
+if(mount && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  try{
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+    camera.position.set(0,0,8.5);
+    const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+    renderer.setSize(mount.clientWidth,mount.clientHeight);
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    mount.appendChild(renderer.domElement);
+    scene.add(new THREE.AmbientLight(0xffe2a0,1.8));
+    const key=new THREE.PointLight(0xffc45e,34,18);key.position.set(3,3,5);scene.add(key);
+    const rim=new THREE.PointLight(0x9b6a25,22,15);rim.position.set(-4,-2,2);scene.add(rim);
+    const group=new THREE.Group();scene.add(group);
+    const gold=new THREE.MeshStandardMaterial({color:0xd6a443,metalness:.92,roughness:.2});
+    const pale=new THREE.MeshStandardMaterial({color:0xffe2a0,metalness:.88,roughness:.16});
+    const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,2),gold);
+    group.add(core);
+    const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.58,.025,12,180),pale);
+    ring1.rotation.set(.9,.25,.3);group.add(ring1);
+    const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.92,.012,10,180),gold);
+    ring2.rotation.set(.25,1.05,.7);group.add(ring2);
+    const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.72,.018,120,8,2,5),pale);
+    knot.rotation.set(.5,.3,0);group.add(knot);
+    const count=260,positions=new Float32Array(count*3);
+    for(let i=0;i<count;i++){
+      const radius=2.15+Math.random()*1.8,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);
+      positions[i*3]=radius*Math.sin(phi)*Math.cos(theta);
+      positions[i*3+1]=radius*Math.sin(phi)*Math.sin(theta);
+      positions[i*3+2]=radius*Math.cos(phi);
+    }
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+    const stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xf5d58d,size:.025,transparent:true,opacity:.8}));
+    group.add(stars);
+    let targetX=0,targetY=0;
+    mount.parentElement.addEventListener('pointermove',e=>{
+      const r=mount.getBoundingClientRect();
+      targetY=((e.clientX-r.left)/r.width-.5)*.34;
+      targetX=((e.clientY-r.top)/r.height-.5)*.24;
+    },{passive:true});
+    let frame=0;
+    const animate=()=>{
+      frame=requestAnimationFrame(animate);
+      group.rotation.y+=(targetY-group.rotation.y)*.025;
+      group.rotation.x+=(targetX-group.rotation.x)*.025;
+      core.rotation.y+=.0025;core.rotation.x+=.001;
+      ring1.rotation.z+=.0013;ring2.rotation.x-=.0009;knot.rotation.z+=.002;
+      stars.rotation.y-=.00035;
+      renderer.render(scene,camera);
+    };
+    const resize=()=>{
+      const w=Math.max(1,mount.clientWidth),h=Math.max(1,mount.clientHeight);
+      camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
+    };
+    new ResizeObserver(resize).observe(mount);animate();
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else animate();});
+  }catch(error){console.warn('3D visual unavailable; showing the lightweight fallback.',error);}
+}
+</script>
+
 </body>
 </html>
