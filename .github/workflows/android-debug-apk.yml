@@ -159,6 +159,12 @@ jobs:
           convert -background '#09050f' brand-logo.svg -resize 144x144^ -gravity center -extent 144x144 "$RES/mipmap-xxhdpi/ic_launcher.png"
           convert -background '#09050f' brand-logo.svg -resize 192x192^ -gravity center -extent 192x192 "$RES/mipmap-xxxhdpi/ic_launcher.png"
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp "$RES/mipmap-${density}/ic_launcher.png" "$RES/mipmap-${density}/ic_launcher_round.png"; done
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            base="$RES/mipmap-${density}/ic_launcher.png"
+            convert "$base" "$RES/mipmap-${density}/ic_launcher_gold.png"
+            convert "$base" -modulate 100,125,100 -fill '#8b5cf6' -colorize 18 "$RES/mipmap-${density}/ic_launcher_purple.png"
+            convert "$base" -colorspace Gray -fill '#d8d8d8' -colorize 12 "$RES/mipmap-${density}/ic_launcher_classic.png"
+          done
           convert -background none brand-logo.svg -resize 432x432 -gravity center -extent 432x432 "$RES/drawable/ic_launcher_foreground.png"
           cat > "$RES/values/ic_launcher_background.xml" <<'XML'
           <resources><color name="ic_launcher_background">#09050f</color></resources>
